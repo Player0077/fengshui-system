@@ -12,7 +12,7 @@
 | `text` | string | 断语正文，通用表述，**80–150 字**（按字符计，含标点）。只写通用表述，**不写具体财运预测，不写吉凶分数**（不写 ★、不写百分制、不写“大吉/大凶”之类定级）。凡 REPORT 未给出、典籍裁决未做的，一律写占位表述（“须以典籍原文与实地勘察为准”之类），不许编。 |
 | `source` | string | 古籍出处。只写能查到的古籍名 + 篇章；查不到写 `待核对`。**不许编页码，不许编篇章**。样本 10 条的出处均未逐条核对到具体篇章，故全部写 `待核对`。 |
 | `school` | string | 流派。飞星 / 九星 / 流年 / 择日条目写 `玄空飞星`；八宅条目写 `八宅`。 |
-| `status` | string | 只能是 `sample`、`待核对` 或 `verified`。`verified` 仅在该条通过 G11 出处原文核对后可用；本轮（2026-11-25）206 条全部为 `待核对`，`verified` 为 0 条。样本 10 条全部为 `sample`。 |
+| `status` | string | 只能是 `sample`、`待核对` 或 `verified`。`verified` 仅在该条通过 G11 出处原文核对后可用；2026-11-25 出处核对轮后 130 条 `verified`、76 条 `待核对`（见 `../library/VERIFICATION-REPORT.md`）。样本 10 条全部为 `sample`，未改。 |
 | `verified_against` | string | 该条组合数值的核对依据，写 REPORT 具体节，如 `REPORT §3.2 A1 表`、`REPORT §3.3 表`、`REPORT §3.4`。数值与该节表格不一致即为不合格。 |
 
 ## `combination` 按类型结构
@@ -164,3 +164,11 @@
 3. **F-5**：明确八宅条目按命卦 × 游年方位键控；`gender`/`birthdate`
    是起盘入参、不是条目字段，样本中不适用的字段要求去掉，不往条目里编数据；
    `ming_gua_note` 保留空字符串字段（无换算时写 `""`）。
+
+## 出处核对轮记录（2026-11-25，库版本 v0.3.0-verification）
+
+206 条逐条核对数值依据与古籍出处：CEO 复核后 130 条 verified（verified 34 + revise_verified 96）、76 条待核对
+（其中 42 条因《玄空秘旨》引文定位在 CEO 复核时无法再开且未获佐证而降回待核对，见核对报告 CEO 复核节）。
+verified 仅指该条断语出处原文核对通过，不代表产品已验证准确；G9 命卦外部对照、G1 许可证澄清仍未绿，
+G11 全量出处未满。逐条判定与证据定位见 `../library/verification-results.json` 与 `../library/VERIFICATION-REPORT.md`。
+样本 10 条 status 未改（仍为 `sample`）。

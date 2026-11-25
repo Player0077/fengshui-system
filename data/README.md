@@ -1,8 +1,8 @@
 # 断语库说明（data/）
 
-- 版本：`v0.2.0`（SCHEMA v0.2.0，2026-11-25 升版）
+- 版本：库 `v0.3.0-verification`（SCHEMA v0.2.0 字段定义不变，2026-11-25 出处核对轮）
 - 状态：**全量 206 条已建**（见 `library/`：飞星 81 + 格局 10 + 八宅 64 + 九星/流年/择日 51），
-  206 条 status 全部为“待核对”，verified 0 条；`samples/flying-stars-10.json` 仍为 10 条样本。
+  出处核对轮后 130 条 verified、76 条待核对（见 `library/VERIFICATION-REPORT.md`）；`samples/flying-stars-10.json` 仍为 10 条样本，status 未改。
 - 格式：JSON，字段定义见 `samples/SCHEMA.md`。每条断语必须有全部 8 个字段：
   `id`、`type`、`combination`、`text`、`source`、`school`、`status`、`verified_against`。
 
@@ -21,9 +21,9 @@
 
 - 每条断语标注古籍出处（`source`）与流派（`school`）。
 - 抽查 20 条可追溯到原文。
-- 当前状态：🔴 未做（G11 未绿）。206 条 `source`/`status` 全部为“待核对”，verified 0 条。
+- 当前状态：🟡 部分（G11 未全绿）。130 条已标注出处并改 verified，76 条保持待核对；抽查 20 条可追溯清单见 `library/VERIFICATION-REPORT.md`；全量出处未满。
 - 样本条目的 `source` 凡未核对到具体篇章者一律写“待核对”，**不许编页码、不许编篇章**；
-  `status` 只能是 `sample`、`待核对` 或 `verified`（`verified` 仅 G11 出处核对通过后可用，本轮 0 条）。
+  `status` 只能是 `sample`、`待核对` 或 `verified`（`verified` 仅 G11 出处核对通过后可用，本轮 130 条）。
 
 ## 已知未决事项（P0，样本库不掩盖）
 
@@ -44,8 +44,8 @@
 
 按 REPORT §4 估算，MVP 约 160–200 条；实际建成 206 条：飞星山向组合 81 条、
 九星本义 9 条、八宅游年 64 条、格局 10 条、流年 19 条、择日 23 条。
-正式条目在样本字段基础上，须补齐出处原文摘录方可把 `status` 改为 `verified`；
-在 G11 全绿、G9 外部对照完成之前，不得向用户交付断语库，不得对外宣称“已验证准确”。
+2026-11-25 出处核对轮已逐条核对：130 条补齐出处改 verified，76 条保持待核对（缺口见 `library/VERIFICATION-REPORT.md`）；
+在 G11 全绿、G9 外部对照完成之前，不得对外宣称“已验证准确”。
 2026-11-25 集成测试 F-1 修正记录见 `library/DATA-REPORT-B.md` §8；
 206 条自验命令与结果见 `library/DATA-REPORT.md` §8 与 `DATA-REPORT-B.md` §9。
 
