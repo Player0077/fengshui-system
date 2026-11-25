@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风水排盘（原型）</title>
+<style>
+:root{--paper:#F7F2E7;--ink:#26221B;--ink-soft:#6B6252;--cinnabar:#B03A2E;--gold:#9A7B2D;--pine:#2F5D50;--line:rgba(154,123,45,.45);--card:#FFFDF6;--on-light:#FFFFFF;--tint-cinnabar:#FDF0EE;--tint-gold:#F3EAD2;--radius:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:16px;line-height:1.7}
+button,input,select{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+h1,h2,h3{font-family:"Songti SC","Noto Serif SC",serif;line-height:1.4}
+h1{font-size:24px;margin:8px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}
+p{margin:6px 0}.small{font-size:14px;color:var(--ink-soft)}.caption{font-size:12px;color:var(--ink-soft)}
+a{color:var(--cinnabar)}
+:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+button{font-size:16px;cursor:pointer;min-height:44px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cinnabar);color:var(--on-light);padding:8px 12px;z-index:99}
+.skip:focus{left:8px;top:8px;color:var(--on-light)}
+header.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--cinnabar);color:var(--on-light);font-weight:700;border-radius:4px}
+nav.mainnav{display:flex;gap:4px;flex-wrap:wrap}
+nav.mainnav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.mainnav a[aria-current="page"]{background:var(--cinnabar);color:var(--on-light);font-weight:700}
+.toplink{margin-left:auto;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:8px 10px}
+#current-chart{font-size:14px;color:var(--ink-soft)}
+main{max-width:1080px;margin:0 auto;padding:16px 16px 110px}
+.page{display:none}.page.active{display:block;animation:fade .3s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.demo{border:1px solid var(--cinnabar);background:var(--tint-cinnabar);color:var(--ink);padding:10px 12px;border-radius:8px;font-weight:700;margin:10px 0}
+.warn{border:1px solid var(--cinnabar);background:var(--tint-cinnabar);padding:10px 12px;border-radius:8px;margin:10px 0}
+.warn-red{background:var(--cinnabar);color:var(--on-light);padding:10px 12px;border-radius:8px;font-weight:700;margin:10px 0}
+.note{border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(38,34,27,.12)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--cinnabar);color:var(--on-light);border:1px solid var(--cinnabar);border-radius:8px;padding:10px 16px;font-weight:500;text-decoration:none;min-height:44px}
+.btn.secondary{background:var(--card);color:var(--ink);border-color:var(--gold)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.badge{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:2px 10px;font-size:14px}
+.badge.red{background:var(--cinnabar);color:var(--on-light);border-color:var(--cinnabar)}
+.badge.green{border-color:var(--pine);color:var(--pine)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+.flabel{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--gold);border-radius:8px;background:var(--on-light);color:var(--ink);min-height:44px}
+input[aria-invalid="true"]{border-color:var(--cinnabar);border-width:2px}
+.err{color:var(--cinnabar);font-size:14px;font-weight:700;margin:4px 0}
+.helper{font-size:14px;color:var(--ink-soft)}
+.mtn-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}
+.mtn-grid button{padding:8px 4px;min-height:48px;background:var(--on-light);border:1px solid var(--gold);border-radius:8px;font-size:15px;line-height:1.3}
+.mtn-grid button[aria-pressed="true"]{background:var(--cinnabar);color:var(--on-light);border-color:var(--cinnabar);font-weight:700}
+.mtn-grid button small{display:block;font-size:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.seg button{padding:8px 14px;background:var(--on-light);border:1px solid var(--gold);border-radius:999px}
+.seg button[aria-pressed="true"]{background:var(--cinnabar);color:var(--on-light);border-color:var(--cinnabar);font-weight:700}
+.radio-row{display:flex;gap:16px;align-items:center}
+.radio-row label{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin:0}
+.radio-row input{width:20px;height:20px;accent-color:var(--cinnabar)}
+/* 九宫：北上南下（设计稿 §5.2 / 附决策 4，与地图一致）。顶行 乾/坎/艮，中行 兑/中/震，底行 坤/离/巽 */
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;margin:12px auto;border:2px solid var(--gold);border-radius:12px;overflow:hidden;background:var(--card)}
+.cell{border:1px solid var(--line);padding:8px 4px;min-width:0;text-align:center;cursor:pointer;background:var(--card)}
+.cell:hover{background:var(--tint-gold)}.cell[aria-pressed="true"]{outline:3px solid var(--cinnabar);outline-offset:-3px;background:var(--tint-cinnabar)}
+.cell .pal{font-size:14px;font-weight:700}.cell .dir{font-size:12px;color:var(--ink-soft)}
+.cell .stars{font-variant-numeric:tabular-nums;line-height:1.35}
+.cell .yun{font-size:14px;color:var(--ink-soft)}
+.cell .shan{font-size:clamp(20px,6vw,28px);font-weight:700;line-height:1.2}
+.cell .xiang{font-size:14px}
+.cell .lbl{font-size:12px;color:var(--ink-soft)}
+.legend{max-width:560px;margin:8px auto;font-size:14px;color:var(--ink-soft);text-align:center}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--tint-gold)}
+.mini9{display:grid;grid-template-columns:repeat(3,1fr);max-width:480px;margin:12px auto;border:2px solid var(--gold);border-radius:12px;overflow:hidden}
+.mini9 div{border:1px solid var(--line);padding:14px 4px;text-align:center;min-width:0;background:var(--card)}
+.mini9 .good{color:var(--pine);font-weight:700}.mini9 .bad{color:var(--cinnabar);font-weight:700}
+.compass-wrap{max-width:560px;margin:12px auto;text-align:center}
+.compass-wrap svg{width:100%;height:auto;display:block}
+input[type=range]{width:100%;accent-color:var(--cinnabar)}
+.bottomnav{display:none}
+dialog{border:1px solid var(--gold);border-radius:16px;padding:20px;max-width:520px;width:calc(100vw - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(38,34,27,.5)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:var(--on-light);padding:10px 16px;border-radius:8px;z-index:50;display:none;max-width:calc(100vw - 32px)}
+.toast.show{display:block}
+.palace-row.sel{background:var(--tint-cinnabar);outline:2px solid var(--cinnabar);outline-offset:-2px;border-radius:8px;padding:6px 8px}
+.drawer-list{display:grid;gap:10px;margin:12px 0}
+.drawer-list button{text-align:left;padding:12px;border:1px solid var(--gold);border-radius:8px;background:var(--on-light);min-height:44px}
+.drawer-list button[aria-pressed="true"]{border:2px solid var(--cinnabar);font-weight:700}
+footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--ink-soft);font-size:14px}
+.backlink{display:inline-block;margin:6px 0;text-decoration:none;font-weight:700}
+@media(max-width:1023px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:639px){
+ body{font-size:16px}.grid3{grid-template-columns:1fr}
+ .mtn-grid{grid-template-columns:repeat(4,1fr)}
+ main{padding:12px 12px 120px}
+ nav.mainnav{overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+ .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+ .bottomnav a{flex:1;text-align:center;padding:10px 2px;text-decoration:none;color:var(--ink);font-size:13px;min-height:52px;display:flex;flex-direction:column;justify-content:center}
+ .bottomnav a[aria-current="page"]{color:var(--cinnabar);font-weight:700}
+ .cell .shan{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="#/home"><span class="seal">堪</span>堪舆 · 排盘</a>
+<nav class="mainnav" aria-label="主导航" id="topnav">
+<a href="#/home" data-nav="home">总览</a><a href="#/input" data-nav="input">起盘</a><a href="#/flying-stars" data-nav="flying-stars">九宫</a><a href="#/bazhai" data-nav="bazhai">命卦</a><a href="#/compass" data-nav="compass">罗盘</a>
+</nav><a class="toplink" href="#/date" data-nav="date">择日</a><span id="current-chart">当前盘：A1 · 八运坐子向午</span><button type="button" class="btn ghost" id="btn-archive">我的档案</button></div></header>
+<main id="main">
+<!-- P1 首页 -->
+<section class="page" id="page-home" aria-labelledby="h-home">
+<h1 id="h-home">风水排盘（原型）</h1>
+<p class="demo">原型演示数据，非真实排盘结果。</p>
+<div class="card"><h2>新建排盘</h2>
+<p>坐向（24 山 / 度数）、建造 / 入住年份、出生日期 + 性别</p>
+<p class="small">来源：REPORT §4 架构图输入层。</p>
+<div class="btnrow"><a class="btn" href="#/input">新建排盘</a></div></div>
+<h2>已排过的盘档案</h2>
+<div class="grid3">
+<article class="card"><p><span class="badge green">两库一致</span> <span class="caption">演示数据</span></p><h3>A1 · 八运坐子向午</h3><p>格局：双星到向</p><div class="btnrow"><a class="btn secondary" href="#/flying-stars/A1">查看九宫盘</a><a class="btn ghost" href="#/report/A1">查看解读</a></div></article>
+<article class="card"><p><span class="badge green">两库一致</span> <span class="caption">演示数据</span></p><h3>A3 · 八运坐乾向巽</h3><p>格局：旺山旺向</p><div class="btnrow"><a class="btn secondary" href="#/flying-stars/A3">查看九宫盘</a><a class="btn ghost" href="#/report/A3">查看解读</a></div></article>
+<article class="card"><p><span class="badge red">山星口径待裁决</span> <span class="caption">演示数据</span></p><h3>A2 · 九运坐子向午</h3><p>格局（Skill 口径）：双星到坐（+ 山星反吟）</p><div class="warn">山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决。</div><div class="btnrow"><a class="btn secondary" href="#/flying-stars/A2">查看九宫盘</a><a class="btn ghost" href="#/report/A2">查看解读</a></div></article>
+</div>
+<div class="warn">本页档案仅为原型演示数据，非真实排盘结果。A2 九运坐子向午的山星仅展示 Skill 口径，Calc 该盘有 P0 分歧未解决，最终口径待《沈氏玄空学》典籍裁决（报告 INC-1）。</div>
+<div class="btnrow"><a class="btn ghost" href="#/flying-stars">九宫盘</a><a class="btn ghost" href="#/bazhai">命卦 / 八宅</a><a class="btn ghost" href="#/compass">罗盘</a><a class="btn ghost" href="#/date">择日</a><a class="btn ghost" href="#/report">解读报告</a></div>
+</section>
+
+<!-- P2 起盘输入 -->
+<section class="page" id="page-input" aria-labelledby="h-input">
+<a class="backlink" href="#/home">‹ 返回总览</a>
+<h1 id="h-input">起盘输入</h1>
+<p class="demo">原型演示数据，非真实排盘结果。</p>
+<div class="warn">统一以坐山编码入参，内部再换算向首，防止镜像盘（报告 INC-4）</div>
+<div id="form-error" class="err" role="alert" tabindex="-1" hidden></div>
+<form id="input-form" novalidate>
+<div class="card"><h2>坐向</h2>
+<label id="lbl-mtn">坐山（24 山）</label>
+<div class="mtn-grid" id="mtn-grid" role="group" aria-labelledby="lbl-mtn"></div>
+<p class="helper">以坐山编码入参；向首由系统内部换算，请勿直接填向首编码。</p>
+<div class="warn" id="inc4-box">统一以坐山编码入参，内部再换算向首，防止镜像盘（报告 INC-4）<br><span class="small">注意：Calc 以向首编码入参，与中文“坐山”表述错位；误传即得镜像盘，9 宫中山向互换 8 宫。本系统入口统一以坐山编码，内部再换算向首。</span><br><button type="button" class="btn ghost" id="btn-facing">我只有朝向，帮我换算</button></div>
+<div id="facing-box" hidden>
+<label for="facing-select">朝向（24 山）</label>
+<select id="facing-select"></select>
+<p class="helper">选朝向后自动换算为对面坐山并回填。</p>
+<p id="facing-result" class="small" aria-live="polite"></p>
+</div>
+<p class="err" id="err-mtn" hidden>请先选坐山。</p>
+<label for="degree">度数（0–360，不含 360）</label>
+<input type="number" id="degree" min="0" max="359.9" step="0.1" placeholder="请输入度数" inputmode="decimal">
+<p class="helper">选坐山后自动填该山中心度；改度数后坐山自动跳到对应山。</p>
+<p id="jianxiang" class="small" aria-live="polite"></p>
+<p class="err" id="err-degree" hidden>请输入 0–360 的度数（不含 360）。</p>
+</div>
+<div class="card"><h2>房屋</h2>
+<label for="build-year">建造 / 入住年份</label>
+<input type="text" id="build-year" placeholder="[年份，4 位数字]" inputmode="numeric" autocomplete="off">
+<p class="helper">填房屋建成年份，用于定元运。初始为空，不预填任何年份。</p>
+<p class="err" id="err-year" hidden>请输入 1900–2043 的 4 位数字年份。</p>
+</div>
+<div class="card"><h2>家人（用于命卦）</h2>
+<label for="birth">出生日期</label>
+<input type="date" id="birth" placeholder="请选择出生日期">
+<p class="helper">用于命卦计算。立春当日凌晨出生者，年份划分见下方提示。</p>
+<p class="err" id="err-birth" hidden>请选择出生日期（不晚于今天）。</p>
+<span class="flabel" id="lbl-gender">性别</span>
+<div class="radio-row" role="radiogroup" aria-label="性别"><label><input type="radio" name="gender" value="男"> 男</label><label><input type="radio" name="gender" value="女"> 女</label></div>
+<p class="err" id="err-gender" hidden>请选择性别。</p>
+<div class="warn">提示：立春分年按时刻判定。Skill 按日翻年，立春当日 00:00–04:02 约 4 小时窗口可能错划一年（以 2026 年立春 04:02:08 为例）。立春当日凌晨出生者，请以精确时刻复核年份划分。</div>
+</div>
+<div class="note">单日信息不可用：历法依赖缺失时，单日查询不可用并明确提示；命卦按 2 月 4 日近似立春降级处理并明确标注。</div>
+<div class="btnrow"><button type="submit" class="btn">开始排盘</button><a class="btn secondary" href="#/home">返回首页</a><button type="button" class="btn ghost" id="btn-clear">清空表单</button></div>
+<p class="small">开始排盘仅做页面跳转演示，不做真实计算。</p>
+</form>
+</section>
+
+<!-- P3 九宫 -->
+<section class="page" id="page-flying-stars" aria-labelledby="h-fs">
+<a class="backlink" href="#/home">‹ 返回总览</a>
+<h1 id="h-fs">玄空飞星九宫盘</h1>
+<p class="demo">原型演示数据，非真实排盘结果。</p>
+<div class="seg" role="group" aria-label="盘切换器" id="chart-seg">
+<button type="button" data-chart="A1" aria-pressed="true">A1 · 八运坐子向午</button>
+<button type="button" data-chart="A3" aria-pressed="false">A3 · 八运坐乾向巽</button>
+<button type="button" data-chart="A2" aria-pressed="false">A2 · 九运坐子向午</button>
+</div>
+<div id="a2-warn" hidden>
+<p class="warn-red">山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决</p>
+<p class="warn">本盘只展示 Skill 的山星值，不展示 Calc 的山星值，不把两者平均或混用。运星 9/9 一致，向星 9/9 一致，山星仅中宫一致、其余 8 宫不一致（报告 INC-1，P0）。</p>
+</div>
+<p id="chart-consistency" class="note">本盘九宫两库全部一致，格局以 REPORT §3.2 为准。</p>
+<h2><span id="chart-title">A1 · 八运坐子向午</span> <span class="badge" id="pattern-badge">格局：双星到向</span> <button type="button" class="btn ghost" id="btn-pattern">查看格局说明</button></h2>
+<div class="grid9" id="grid9" role="grid" aria-label="九宫盘，坎北在上，离南在下"></div>
+<p class="legend">图例（常驻盘下）：上行数字 = 运星　中行大字 = 山星　下行数字 = 向星。九宫方位按北上南下排布：坎北在上、离南在下、乾西北、兑西、艮东北、坤西南、震东、巽东南，中宫居中。点任一宫，下方解读联动展开对应行。</p>
+<div class="card"><h2>逐宫解读（点宫联动）</h2><div id="palace-detail"><p>请点上方九宫格任一宫查看。</p></div>
+<div id="palace-rows"></div></div>
+<div class="card"><h2>2026 年流年飞星</h2>
+<p class="small">2026 年流年 · 演示数据</p>
+<p>中宫 1（一白贪狼）</p>
+<div class="seg" role="group" aria-label="流年年份切换" id="year-seg">
+<button type="button" data-year="2024" aria-pressed="false">2024</button>
+<button type="button" data-year="2025" aria-pressed="false">2025</button>
+<button type="button" data-year="2026" aria-pressed="true">2026</button>
+<button type="button" data-year="2027" aria-pressed="false">2027</button>
+</div>
+<div id="annual-out"></div>
+<p>太岁南（午山）、岁破北（子山）、三煞北（亥子丑）、五黄南、二黑西北</p>
+<p class="note">2026 年流年飞星两库一致。</p></div>
+<div class="card"><h2>节气时刻口径</h2>
+<p>立春 2026-02-04 04:02:08（lunar_python 口径，与香港天文台差 +8 秒）</p>
+<p>本原型节气展示用 lunar_python 口径，不用 Calc 偏早的 Meeus 值。</p>
+<div class="warn">提示：Skill 按日翻年，立春当日 00:00–04:02 约 4 小时窗口可能错划一年，原型里要提示。立春当日凌晨出生者，年份划分请以精确时刻复核。</div></div>
+<div class="btnrow"><a class="btn secondary" href="#/bazhai">查看命卦 ›</a><a class="btn secondary" href="#/compass">查看罗盘 ›</a><a class="btn secondary" href="#/date">择日 ›</a><a class="btn" href="#/report">解读报告 ›</a></div>
+</section>
+
+<!-- P4 命卦 -->
+<section class="page" id="page-bazhai" aria-labelledby="h-bz">
+<a class="backlink" href="#/flying-stars">‹ 返回九宫盘</a>
+<h1 id="h-bz">八宅 / 命卦</h1>
+<p class="demo">原型演示数据，非真实排盘结果。</p>
+<div class="warn">命卦 4 例仅 Skill 单实现，Calc 全库无命卦 / 八宅，无法交叉核对；命卦公式与外部权威口径的对照未验证（报告 §3.3、INC-5）。</div>
+<div class="seg" role="group" aria-label="示例选择器" id="mingua-seg">
+<button type="button" data-case="0" aria-pressed="true">男 1990-07-01</button>
+<button type="button" data-case="1" aria-pressed="false">女 1990-07-01</button>
+<button type="button" data-case="2" aria-pressed="false">男 1985-02-20</button>
+<button type="button" data-case="3" aria-pressed="false">女 1985-02-20</button>
+</div>
+<div class="card"><p class="small">演示数据 · 出生日期为示例</p><h2 id="mg-title">命卦：1 坎 ｜ 东四命</h2><p id="mg-case" class="small">男 1990-07-01</p>
+<table aria-label="四吉四凶方位表"><thead><tr><th>类别</th><th>方位名</th><th>方位</th></tr></thead><tbody id="mg-table"></tbody></table>
+<p>四吉：生气、延年、天医、伏位　　四凶：祸害、六煞、五鬼、绝命</p></div>
+<div class="card"><h2>八宅小九宫（只标吉凶名）</h2>
+<p class="small">方位与九宫盘一致：坎北在上、离南在下，中宫居中。点宫查看该方位的吉凶名。</p>
+<div class="mini9" id="mini9" role="grid" aria-label="八宅小九宫"></div>
+<p id="mini9-detail" aria-live="polite">请点小九宫任一宫查看。</p>
+<p class="note">本页四吉四凶方照 REPORT §3.3 表抄录。东西四宅、命宅匹配的完整八宅内容，待断语库建成后补充。</p></div>
+<div class="note">本页只展示命卦与四吉四凶方位，不作具体宜忌断语；凡不确定的写“待断语库建成后补充”。</div>
+<div class="btnrow"><a class="btn secondary" href="#/flying-stars">返回九宫盘</a><a class="btn" href="#/report">查看解读报告 ›</a></div>
+</section>
+
+<!-- P5 罗盘 -->
+<section class="page" id="page-compass" aria-labelledby="h-cp">
+<a class="backlink" href="#/flying-stars">‹ 返回九宫盘</a>
+<h1 id="h-cp">罗盘</h1>
+<p class="demo">原型演示数据，非真实排盘结果。</p>
+<p class="warn-red">不作实地定向依据</p>
+<div class="warn">本页只展示，不做真实定向。罗盘不含任何风水排盘计算，各层数据全部由调用方自备；24 山与计算层输出逐山一致待验证（报告 §6 G10 未绿）。</div>
+<p>原型罗盘不调用硬件指南针，不用于实地定向。</p>
+<div class="compass-wrap">
+<svg id="compass-svg" viewBox="0 0 400 400" role="img" aria-label="三层罗盘：外环24山，中环八卦，内环九星，可拖动旋转">
+<g id="compass-rotor" style="transform-origin:200px 200px">
+<circle cx="200" cy="200" r="192" style="fill:var(--card);stroke:var(--gold)" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" fill="none" style="stroke:var(--gold)" stroke-width="1"/>
+<circle cx="200" cy="200" r="108" fill="none" style="stroke:var(--gold)" stroke-width="1"/>
+<circle cx="200" cy="200" r="62" style="fill:var(--paper);stroke:var(--gold)" stroke-width="1"/>
+<g id="ring24"></g><g id="ring8"></g><g id="ring9"></g>
+<text x="200" y="206" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--ink)">中</text>
+</g>
+<g pointer-events="none"><line x1="200" y1="8" x2="200" y2="30" style="stroke:var(--cinnabar)" stroke-width="3"/><text x="200" y="46" text-anchor="middle" font-size="12" style="fill:var(--cinnabar)">▲ 北 / 子 0°</text></g>
+</svg>
+<p>当前指向：<strong id="compass-reading">子山 0°</strong></p>
+<p class="small">旋转：拖动罗盘旋转查看各层　缩放：双指 / 滚轮缩放　点击：点击罗盘层查看该层说明　以上为展示交互说明，罗盘各层数据由本系统计算层自备。</p>
+</div>
+<div class="btnrow"><button type="button" class="btn" id="btn-to-sitting">旋转到坐山</button><button type="button" class="btn secondary" id="btn-reset-rot">复位 0°</button></div>
+<label for="rot-slider">旋转滑杆（0–360°）</label>
+<input type="range" id="rot-slider" min="0" max="360" step="1" value="0" aria-label="罗盘旋转角度">
+<div class="card"><h2>24 山点选</h2>
+<div class="seg" id="compass-mtn" role="group" aria-label="24山点选"></div>
+<p id="compass-mtn-detail" aria-live="polite">请点任一山查看对应宫位。</p>
+<div class="mini9" id="compass-mini9" aria-label="点选联动小九宫"></div></div>
+<div class="card"><h2>罗盘各层</h2><p>[待填入：罗盘各层名称与内容 — 由计算层自备后填入]</p>
+<p>罗盘 24 山与计算层输出逐山一致待验证（报告 §6 G10 未绿）。本页不做真实定向。</p>
+<p>罗盘渲染组件：FengShuiCompass（Vue 3 + TypeScript，MIT），只作渲染，不含任何风水排盘计算。</p>
+<p class="small">演示展示，非真实定向结果</p></div>
+<div class="btnrow"><a class="btn secondary" href="#/flying-stars">返回九宫盘</a></div>
+</section>
+
+<!-- P6 择日 -->
+<section class="page" id="page-date" aria-labelledby="h-date">
+<a class="backlink" href="#/flying-stars">‹ 返回九宫盘</a>
+<h1 id="h-date">择日</h1>
+<p class="demo">原型演示数据，非真实排盘结果。</p>
+<div class="warn">择日与单日历法强依赖第三方 lunar_python；缺依赖时单日信息不可用，并明确报错提示（报告 §1.1、F-6）。11 类事项名称清单待核对，本页不编造事项名称与打分。</div>
+<div class="card"><h2>单日通书</h2><p class="small">演示数据 · 单日信息为占位</p>
+<label for="almanac-date">日期</label><input type="date" id="almanac-date" placeholder="请选择日期">
+<p>[待填入：单日通书信息 — 依赖 lunar_python，缺依赖时单日信息不可用并明确提示]</p>
+<button type="button" class="btn secondary" id="btn-almanac">查询单日通书</button>
+<p id="almanac-out" aria-live="polite"></p></div>
+<div class="card"><h2>事项筛选</h2><p>11 类事项筛选</p>
+<div class="btnrow"><button type="button" class="btn" id="btn-zeri">选择事项</button></div>
+<p id="zeri-out" aria-live="polite">[待核对：11 类事项名称清单 — 需查 Skill zeri.py / almanac.py 原文后补]</p></div>
+<div class="card"><h2>节气提示</h2>
+<p>立春 2026-02-04 04:02:08（lunar_python 口径，与香港天文台差 +8 秒）</p>
+<p>本原型节气展示用 lunar_python 口径，不用 Calc 偏早的 Meeus 值。</p>
+<div class="warn">提示：Skill 按日翻年，立春当日 00:00–04:02 约 4 小时窗口可能错划一年，原型里要提示。立春当日凌晨出生者，年份划分请以精确时刻复核。</div></div>
+<p class="note">本页只有单日通书 + 事项筛选入口，无完整通书日历与择日月历（Skill 路线图未完成，报告 §2.2）。</p>
+<p class="note">未装 lunar_python 时：单日查询直接失败并提示安装；命卦降级为 2 月 4 日近似立春（CLI 明确标注）。属有提示的退化，不是静默错误（报告 F-6）。</p>
+</section>
+
+<!-- P7 解读 -->
+<section class="page" id="page-report" aria-labelledby="h-rp">
+<a class="backlink" href="#/home">‹ 返回总览</a>
+<h1 id="h-rp">解读 / 报告</h1>
+<p class="demo">原型演示数据，非真实排盘结果。</p>
+<div class="warn">本页解读文案只能写基于已核对格局的通用表述，不编造具体断语、吉凶分数、财运预测。凡不确定的写“待断语库建成后补充”。断语库没有任何现成开源可用，必须自建（报告 §4、§5.5）。</div>
+<div class="seg" role="group" aria-label="盘选择器" id="report-seg">
+<button type="button" data-chart="A1" aria-pressed="true">A1 · 八运坐子向午</button>
+<button type="button" data-chart="A3" aria-pressed="false">A3 · 八运坐乾向巽</button>
+<button type="button" data-chart="A2" aria-pressed="false">A2 · 九运坐子向午</button>
+</div>
+<div id="report-a2-warn" hidden><p class="warn-red">山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决</p></div>
+<div class="card"><p class="small">演示数据 · 解读文案为通用表述，非具体断语</p><h2>免费区</h2><p id="report-summary"></p>
+<h3>逐宫解读</h3><div id="report-palaces"></div></div>
+<div class="card"><h2>吉凶与建议</h2><p>吉凶与建议，待断语库建成后补充。断语库须逐条标注古籍出处与流派，抽查可追溯到原文（报告 §6 G11）。</p></div>
+<div class="card"><p class="small">UI 展示 · 不实现支付</p><h2>解锁完整解读</h2>
+<p>一次付费解锁一盘</p><p>[价格待定 — REPORT 未给出风水定价，不得编造]</p>
+<p>本页免费展示格局通用表述；逐宫完整解读为付费解锁内容，范围以断语库建成后为准。</p>
+<div class="btnrow"><button type="button" class="btn" id="btn-unlock">解锁本盘完整解读</button></div>
+<p class="note">只画 UI，不实现支付。一次付费解锁一盘为形态展示，价格待定。</p></div>
+</section>
+</main>
+<nav class="bottomnav" aria-label="底部导航" id="bottomnav">
+<a href="#/home" data-nav="home">总览</a><a href="#/input" data-nav="input">起盘</a><a href="#/flying-stars" data-nav="flying-stars">九宫</a><a href="#/compass" data-nav="compass">罗盘</a><a href="#/report" data-nav="report">报告</a>
+</nav>
+<dialog id="dlg-unlock" aria-labelledby="dlg-unlock-t"><h2 id="dlg-unlock-t">解锁本盘完整解读</h2><p>一次付费解锁一盘</p><p>[价格待定 — REPORT 未给出风水定价，不得编造]</p><p>[支付未实现 — 原型只画 UI，不实现支付]</p><div class="btnrow"><button type="button" class="btn" id="btn-unlock-demo">确认（演示）</button><button type="button" class="btn secondary" data-close>取消</button></div><p id="unlock-result" aria-live="polite"></p></dialog>
+<dialog id="dlg-pattern" aria-labelledby="dlg-pattern-t"><h2 id="dlg-pattern-t">格局说明</h2><p id="pattern-text"></p><p id="pattern-warn" class="warn-red" hidden>山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决。</p><p>[待断语库建成后补充]</p><div class="btnrow"><button type="button" class="btn secondary" data-close>关闭</button></div></dialog>
+<dialog id="dlg-archive" aria-labelledby="dlg-archive-t"><h2 id="dlg-archive-t">我的档案</h2><p class="small">仅 3 个演示档案。点一行切换当前盘并跳转九宫盘。</p><div class="drawer-list" id="archive-list"></div><div class="btnrow"><a class="btn" href="#/input" id="archive-new">+ 新建盘</a><button type="button" class="btn secondary" data-close>关闭</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer>仅供学习参考 · 门禁状态：REPORT §6 12 项中 11 项未绿，0 项可交付，不得对外宣称“已验证准确”。</footer>
+<script>
+"use strict";
+/* 数据照 prototype-data.json / REPORT §3.2–§3.4 转抄，不手改数字 */
+const CHARTS={
+ A1:{title:"A1 · 八运坐子向午",pattern:"双星到向",consistency:"两库一致",palaces:{ "中":{yun:8,shan:4,xiang:3,dir:"C"},"乾":{yun:9,shan:5,xiang:2,dir:"NW"},"兑":{yun:1,shan:6,xiang:1,dir:"W"},"艮":{yun:2,shan:7,xiang:9,dir:"NE"},"离":{yun:3,shan:8,xiang:8,dir:"S"},"坎":{yun:4,shan:9,xiang:7,dir:"N"},"坤":{yun:5,shan:1,xiang:6,dir:"SW"},"震":{yun:6,shan:2,xiang:5,dir:"E"},"巽":{yun:7,shan:3,xiang:4,dir:"SE"}}},
+ A3:{title:"A3 · 八运坐乾向巽",pattern:"旺山旺向",consistency:"两库一致",palaces:{ "中":{yun:8,shan:9,xiang:7,dir:"C"},"乾":{yun:9,shan:8,xiang:6,dir:"NW"},"兑":{yun:1,shan:7,xiang:5,dir:"W"},"艮":{yun:2,shan:6,xiang:4,dir:"NE"},"离":{yun:3,shan:5,xiang:3,dir:"S"},"坎":{yun:4,shan:4,xiang:2,dir:"N"},"坤":{yun:5,shan:3,xiang:1,dir:"SW"},"震":{yun:6,shan:2,xiang:9,dir:"E"},"巽":{yun:7,shan:1,xiang:8,dir:"SE"}}},
+ A2:{title:"A2 · 九运坐子向午",pattern:"双星到坐（+ 山星反吟）",patternLabel:"格局（Skill 口径）：双星到坐（+ 山星反吟）",consistency:"运星 9/9 一致，向星 9/9 一致，山星仅中宫一致、其余 8 宫不一致（INC-1，P0）",palaces:{ "中":{yun:9,shan:5,xiang:4,dir:"C"},"乾":{yun:1,shan:4,xiang:5,dir:"NW"},"兑":{yun:2,shan:3,xiang:6,dir:"W"},"艮":{yun:3,shan:2,xiang:7,dir:"NE"},"离":{yun:4,shan:1,xiang:8,dir:"S"},"坎":{yun:5,shan:9,xiang:9,dir:"N"},"坤":{yun:6,shan:8,xiang:1,dir:"SW"},"震":{yun:7,shan:7,xiang:2,dir:"E"},"巽":{yun:8,shan:6,xiang:3,dir:"SE"}}}
+};
+/* 九宫顺序：北上南下（设计稿 §5.2）。顶行乾/坎/艮，中行兑/中/震，底行坤/离/巽 */
+const GRID_ORDER=["乾","坎","艮","兑","中","震","坤","离","巽"];
+const DIR_CN={"巽":"东南","离":"南","坤":"西南","震":"东","中":"中宫","兑":"西","艮":"东北","坎":"北","乾":"西北"};
+const MINGUA=[
+ {c:"男 1990-07-01",g:"1 坎",ew:"东四",rows:[["生气","巽（东南）"],["延年","离（南）"],["天医","震（东）"],["伏位","坎（北）"],["祸害","兑（西）"],["六煞","乾（西北）"],["五鬼","艮（东北）"],["绝命","坤（西南）"]]},
+ {c:"女 1990-07-01",g:"8 艮（raw 5，女命五寄艮）",ew:"西四",rows:[["生气","坤（西南）"],["延年","兑（西）"],["天医","乾（西北）"],["伏位","艮（东北）"],["祸害","离（南）"],["六煞","震（东）"],["五鬼","坎（北）"],["绝命","巽（东南）"]]},
+ {c:"男 1985-02-20",g:"6 乾",ew:"西四",rows:[["生气","兑（西）"],["延年","坤（西南）"],["天医","艮（东北）"],["伏位","乾（西北）"],["祸害","巽（东南）"],["六煞","坎（北）"],["五鬼","震（东）"],["绝命","离（南）"]]},
+ {c:"女 1985-02-20",g:"9 离",ew:"东四",rows:[["生气","震（东）"],["延年","坎（北）"],["天医","巽（东南）"],["伏位","离（南）"],["祸害","艮（东北）"],["六煞","坤（西南）"],["五鬼","兑（西）"],["绝命","乾（西北）"]]}
+];
+const ANNUAL_2026={"中":1,"乾":2,"兑":3,"艮":4,"离":5,"坎":6,"坤":7,"震":8,"巽":9};
+const ANNUAL_CENTER={2024:3,2025:2,2026:1,2027:9};
+const MTNS=[["子",0],["癸",15],["丑",30],["艮",45],["寅",60],["甲",75],["卯",90],["乙",105],["辰",120],["巽",135],["巳",150],["丙",165],["午",180],["丁",195],["未",210],["坤",225],["申",240],["庚",255],["酉",270],["辛",285],["戌",300],["乾",315],["亥",330],["壬",345]];
+const TRIGRAMS=[["乾","NW"],["坎","N"],["艮","NE"],["震","E"],["巽","SE"],["离","S"],["坤","SW"],["兑","W"]];
+let chart="A1", mgIndex=0, year=2026, selectedPalace=null, rotation=0, selectedMtn=null, compassMtn=null, lastFocus=null;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3000);}
+function showPage(name,param){
+ $$(".page").forEach(p=>p.classList.remove("active"));
+ const el=$("#page-"+name); if(el) el.classList.add("active");
+ $$("[data-nav]").forEach(a=>{const on=a.getAttribute("data-nav")===name; if(on)a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");});
+ if(name==="flying-stars"&&param&&CHARTS[param]) setChart(param);
+ if(name==="report"&&param&&CHARTS[param]) setChart(param);
+ window.scrollTo(0,0);
+}
+function route(){
+ const h=location.hash||"#/home"; const m=h.match(/^#\/([^\/\?]+)(?:\/([A-Za-z0-9]+))?/);
+ const map={home:"home",input:"input","flying-stars":"flying-stars",bazhai:"bazhai",compass:"compass",date:"date",report:"report"};
+ const name=map[m?m[1]:"home"]||"home"; showPage(name,m?m[2]:null);
+}
+window.addEventListener("hashchange",route);
+function setChart(id){
+ chart=id;
+ $$("#chart-seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.chart===id)));
+ $$("#report-seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.chart===id)));
+ const c=CHARTS[id];
+ $("#chart-title").textContent=c.title;
+ $("#current-chart").textContent="当前盘："+c.title;
+ $("#pattern-badge").textContent=(id==="A2"?"格局（Skill 口径）：":"格局：")+c.pattern;
+ $("#a2-warn").hidden=id!=="A2";
+ $("#report-a2-warn").hidden=id!=="A2";
+ $("#chart-consistency").textContent=id==="A2"?"本盘只展示 Skill 的山星值，不展示 Calc 的山星值，不把两者平均或混用。运星 9/9 一致，向星 9/9 一致，山星仅中宫一致、其余 8 宫不一致（报告 INC-1，P0）。":"本盘九宫两库全部一致，格局以 REPORT §3.2 为准。";
+ renderGrid(); renderReport(); renderPalaceRows();
+}
+function renderGrid(){
+ const g=$("#grid9"); g.innerHTML="";
+ for(let r=0;r<3;r++){
+  const row=document.createElement("div"); row.setAttribute("role","row"); row.style.display="contents";
+  for(let i=0;i<3;i++){
+  const p=GRID_ORDER[r*3+i];
+  const v=CHARTS[chart].palaces[p];
+  const b=document.createElement("button"); b.type="button"; b.className="cell"; b.setAttribute("role","gridcell");
+  b.setAttribute("aria-pressed",String(selectedPalace===p)); b.setAttribute("aria-label",p+"宫 "+DIR_CN[p]+"，运星"+v.yun+"，山星"+v.shan+"，向星"+v.xiang);
+  b.innerHTML='<div class="pal">'+p+'宫</div><div class="dir">'+DIR_CN[p]+' · '+v.dir+'</div><div class="stars"><div><span class="lbl">运 </span><span class="yun">'+v.yun+'</span></div><div><span class="lbl">山 </span><span class="shan">'+v.shan+'</span></div><div><span class="lbl">向 </span><span class="xiang">'+v.xiang+'</span></div></div>';
+  b.addEventListener("click",()=>{selectedPalace=p; renderGrid(); showPalace(p);});
+  row.appendChild(b);
+  }
+  g.appendChild(row);
+ }
+}
+function gridArrowNav(e){
+ const cells=Array.from($("#grid9").querySelectorAll(".cell"));
+ const i=cells.indexOf(document.activeElement); if(i<0) return;
+ let j=null;
+ if(e.key==="ArrowRight") j=Math.min(i+1,cells.length-1);
+ else if(e.key==="ArrowLeft") j=Math.max(i-1,0);
+ else if(e.key==="ArrowDown") j=Math.min(i+3,cells.length-1);
+ else if(e.key==="ArrowUp") j=Math.max(i-3,0);
+ else if(e.key==="Home") j=0;
+ else if(e.key==="End") j=cells.length-1;
+ if(j!==null){e.preventDefault(); cells[j].focus();}
+}
+function showPalace(p){
+ const v=CHARTS[chart].palaces[p];
+ $("#palace-detail").innerHTML="<p><strong>"+p+"宫（"+DIR_CN[p]+"）：</strong>运星 "+v.yun+"、山星 "+v.shan+"、向星 "+v.xiang+"。</p><p>[待断语库建成后补充]</p>";
+ $$("#palace-rows .palace-row").forEach(el=>el.classList.toggle("sel",el.dataset.palace===p));
+}
+function renderPalaceRows(){
+ const box=$("#palace-rows"); box.innerHTML="";
+ GRID_ORDER.forEach(p=>{const d=document.createElement("p"); d.className="palace-row"; d.dataset.palace=p; d.textContent=p+"宫：[待断语库建成后补充]"; box.appendChild(d);});
+}
+function renderAnnual(){
+ const out=$("#annual-out");
+ $$("#year-seg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.year===year)));
+ if(year===2026){
+  let html='<table aria-label="2026年流年飞星分布"><thead><tr><th>宫</th><th>流年星</th></tr></thead><tbody>';
+  GRID_ORDER.forEach(p=>{html+="<tr><td>"+p+"（"+DIR_CN[p]+"）</td><td>"+ANNUAL_2026[p]+"</td></tr>";});
+  html+="</tbody></table><p>中宫 1（一白贪狼）。分布：中 1、乾 2、兑 3、艮 4、离 5、坎 6、坤 7、震 8、巽 9。</p>";
+  out.innerHTML=html;
+ }else{
+  out.innerHTML="<p>"+year+" 年流年：中宫 "+ANNUAL_CENTER[year]+"。</p><p>其余宫位流年分布待核对</p>";
+ }
+}
+function renderReport(){
+ const c=CHARTS[chart];
+ const sum=chart==="A1"?"A1 格局：双星到向。其余逐宫解读，待断语库建成后补充。":chart==="A3"?"A3 格局：旺山旺向。其余逐宫解读，待断语库建成后补充。":"A2 格局（Skill 口径）：双星到坐（+ 山星反吟）。山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决。其余逐宫解读，待断语库建成后补充。";
+ $("#report-summary").textContent=sum;
+ const box=$("#report-palaces"); box.innerHTML="";
+ GRID_ORDER.forEach(p=>{const d=document.createElement("p"); d.textContent=p+"宫：[待断语库建成后补充]"; box.appendChild(d);});
+}
+function renderMingua(){
+ const c=MINGUA[mgIndex];
+ $$("#mingua-seg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.case===mgIndex)));
+ $("#mg-title").textContent="命卦："+c.g+" ｜ "+c.ew+"命";
+ $("#mg-case").textContent=c.c;
+ const tb=$("#mg-table"); tb.innerHTML="";
+ c.rows.forEach(r=>{const tr=document.createElement("tr"); const good=["生气","延年","天医","伏位"].includes(r[0]); tr.innerHTML="<td>"+(good?"四吉":"四凶")+"</td><td>"+r[0]+"</td><td>"+r[1]+"</td>"; tb.appendChild(tr);});
+ const map={}; c.rows.forEach(r=>{const pal=r[1].split("（")[0]; map[pal]=r[0];});
+ const mini=$("#mini9"); mini.innerHTML="";
+ for(let r=0;r<3;r++){
+  const row=document.createElement("div"); row.setAttribute("role","row"); row.style.display="contents";
+  for(let i=0;i<3;i++){
+  const p=GRID_ORDER[r*3+i];
+  const d=document.createElement("div"); d.setAttribute("role","gridcell"); d.tabIndex=0;
+  if(p==="中"){d.innerHTML="<strong>中宫</strong><br><span class='small'>—</span>";}
+  else{const name=map[p]; const good=["生气","延年","天医","伏位"].includes(name); d.innerHTML="<strong>"+p+"宫</strong><br><span class='"+(good?"good":"bad")+"'>"+name+"</span><br><span class='small'>"+DIR_CN[p]+"</span>";}
+  d.addEventListener("click",()=>{$("#mini9-detail").textContent=p==="中"?"中宫：无四吉四凶方位名。":p+"宫（"+DIR_CN[p]+"）："+map[p]+"。";});
+  d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();d.click();}});
+  row.appendChild(d);
+  }
+  mini.appendChild(row);
+ }
+}
+/* P2 24山 */
+function mtnForDegree(d){d=((d%360)+360)%360; let best=MTNS[0],bd=999; MTNS.forEach(m=>{let diff=Math.abs(d-m[1]); diff=Math.min(diff,360-diff); if(diff<bd){bd=diff;best=m;}}); return best;}
+function setMtn(name,fromDegree){
+ selectedMtn=name;
+ $$("#mtn-grid button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mtn===name)));
+ const m=MTNS.find(x=>x[0]===name); if(m&&!fromDegree) $("#degree").value=m[1];
+ $("#err-mtn").hidden=true;
+}
+function buildMtn(){
+ const g=$("#mtn-grid"); MTNS.forEach(m=>{const b=document.createElement("button"); b.type="button"; b.dataset.mtn=m[0]; b.setAttribute("aria-pressed","false"); b.innerHTML=m[0]+"<small>"+m[1]+"°</small>"; b.addEventListener("click",()=>setMtn(m[0])); g.appendChild(b);});
+ const fs=$("#facing-select"); MTNS.forEach(m=>{const o=document.createElement("option"); o.value=m[0]; o.textContent=m[0]+"（"+m[1]+"°）"; fs.appendChild(o);});
+ fs.addEventListener("change",()=>{
+  const f=fs.value; const idx=MTNS.findIndex(x=>x[0]===f); const opp=MTNS[(idx+12)%24][0];
+  setMtn(opp); $("#facing-result").textContent="已按朝向“"+f+"”换算为坐山“"+opp+"”。";
+ });
+}
+$("#btn-facing").addEventListener("click",()=>{$("#facing-box").hidden=false; $("#facing-select").focus();});
+$("#degree").addEventListener("input",e=>{
+ const raw=e.target.value.trim();
+ const v=parseFloat(raw); if(raw===""||isNaN(v)){$("#jianxiang").textContent="";$("#err-degree").hidden=true;return;}
+ if(v<0||v>=360){$("#err-degree").hidden=false;return;} $("#err-degree").hidden=true;
+ const m=mtnForDegree(v); setMtn(m[0],true);
+ /* 兼向边界在中心度 ±7.5°，两侧都要查（原只查 +7.5 一侧，352.5° 等下侧边界漏报） */
+ const bd=Math.min(...[(m[1]+7.5)%360,(m[1]-7.5+360)%360].map(b=>{let d=Math.abs(v-b); return Math.min(d,360-d);}));
+ $("#jianxiang").textContent=bd<=1.5?"接近兼向，请核对实测度数。":"";
+});
+$("#btn-clear").addEventListener("click",()=>{$("#input-form").reset(); selectedMtn=null; $$("#mtn-grid button").forEach(b=>b.setAttribute("aria-pressed","false")); $("#degree").value=""; $("#facing-box").hidden=true; $("#facing-result").textContent=""; $("#jianxiang").textContent=""; toast("表单已清空");});
+$("#input-form").addEventListener("submit",e=>{
+ e.preventDefault(); let first=null;
+ const deg=parseFloat($("#degree").value);
+ const yearTxt=$("#build-year").value.trim();
+ const yearNum=/^\d{4}$/.test(yearTxt)?+yearTxt:NaN;
+ const yearOk=yearNum>=1900&&yearNum<=2043;
+ const birthVal=$("#birth").value;
+ const today=new Date(); const todayStr=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+ const birthOk=!!birthVal&&birthVal<=todayStr; const genderOk=!!document.querySelector('input[name="gender"]:checked');
+ $("#err-mtn").hidden=!!selectedMtn; if(!selectedMtn) first=first||$("#mtn-grid button");
+ $("#err-degree").hidden=!(isNaN(deg)||deg<0||deg>=360); if(isNaN(deg)||deg<0||deg>=360) first=first||$("#degree");
+ $("#err-year").hidden=yearOk; if(!yearOk) first=first||$("#build-year");
+ $("#err-birth").hidden=birthOk; if(!birthOk) first=first||$("#birth");
+ $("#err-gender").hidden=genderOk; if(!genderOk) first=first||document.querySelector('input[name="gender"]');
+ const errBox=$("#form-error");
+ if(first){errBox.hidden=false; errBox.textContent="请补全必填项：坐山、度数、建造 / 入住年份、出生日期、性别。"; errBox.focus(); if(first.focus) first.focus(); return;}
+ errBox.hidden=true; toast("演示：不做真实计算，已跳转九宫盘（示例盘 A1）"); location.hash="#/flying-stars/A1";
+});
+/* 切换器 */
+$$("#chart-seg button").forEach(b=>b.addEventListener("click",()=>setChart(b.dataset.chart)));
+$$("#report-seg button").forEach(b=>b.addEventListener("click",()=>setChart(b.dataset.chart)));
+$$("#year-seg button").forEach(b=>b.addEventListener("click",()=>{year=+b.dataset.year; renderAnnual();}));
+$$("#mingua-seg button").forEach(b=>b.addEventListener("click",()=>{mgIndex=+b.dataset.case; renderMingua();}));
+$("#btn-pattern").addEventListener("click",e=>{lastFocus=e.currentTarget; $("#pattern-text").textContent=CHARTS[chart].title+"："+(chart==="A2"?"格局（Skill 口径）：":"格局：")+CHARTS[chart].pattern+"。"; $("#pattern-warn").hidden=chart!=="A2"; const d=$("#dlg-pattern"); d.showModal();});
+$("#btn-unlock").addEventListener("click",e=>{lastFocus=e.currentTarget; $("#unlock-result").textContent=""; const d=$("#dlg-unlock"); d.showModal();});
+$("#btn-unlock-demo").addEventListener("click",()=>{$("#unlock-result").textContent="[支付未实现 — 原型只画 UI，不实现支付]";});
+$$("dialog [data-close]").forEach(b=>b.addEventListener("click",()=>{b.closest("dialog").close(); if(lastFocus) lastFocus.focus();}));
+$$("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d){d.close(); if(lastFocus) lastFocus.focus();}}));
+/* Esc 关闭 dialog 时也把焦点还给触发按钮（原生 close 事件，含 Esc 与 backdrop 点击） */
+$$("dialog").forEach(d=>d.addEventListener("close",()=>{if(lastFocus&&document.contains(lastFocus)) lastFocus.focus();}));
+$("#btn-almanac").addEventListener("click",()=>{
+ const v=$("#almanac-date").value;
+ $("#almanac-out").textContent=v?"[待填入：单日通书信息 — 依赖 lunar_python，缺依赖时单日信息不可用并明确提示]":"请先选择日期。";
+});
+$("#btn-zeri").addEventListener("click",()=>{$("#zeri-out").textContent="[待核对：11 类事项名称清单 — 需查 Skill zeri.py / almanac.py 原文后补]"; toast("11 类事项名称清单待核对");});
+/* 罗盘 */
+const NS="http://www.w3.org/2000/svg";
+function polar(cx,cy,r,deg){const a=(deg-90)*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)];}
+function buildCompass(){
+ const r24=$("#ring24"), r8=$("#ring8"), r9=$("#ring9");
+ MTNS.forEach(m=>{
+  const [x,y]=polar(200,200,171,m[1]);
+  const t=document.createElementNS(NS,"text"); t.setAttribute("x",x); t.setAttribute("y",y+4); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","13"); t.style.fill="var(--ink)"; t.setAttribute("data-mtn",m[0]); t.textContent=m[0];
+  t.style.cursor="pointer"; t.setAttribute("tabindex","0"); t.setAttribute("role","button"); t.setAttribute("aria-label",m[0]+"山 "+m[1]+"°");
+  t.addEventListener("click",()=>selectCompassMtn(m[0]));
+  t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCompassMtn(m[0]);}});
+  r24.appendChild(t);
+ });
+ TRIGRAMS.forEach(tg=>{
+  const deg={乾:315,坎:0,艮:45,震:90,巽:135,离:180,坤:225,兑:270}[tg[0]];
+  const [x,y]=polar(200,200,129,deg);
+  const t=document.createElementNS(NS,"text"); t.setAttribute("x",x); t.setAttribute("y",y+5); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","15"); t.setAttribute("font-weight","700"); t.style.fill="var(--pine)"; t.textContent=tg[0]; r8.appendChild(t);
+ });
+ for(let i=1;i<=9;i++){const deg=(i-1)*40; const [x,y]=polar(200,200,85,deg); const t=document.createElementNS(NS,"text"); t.setAttribute("x",x); t.setAttribute("y",y+4); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","13"); t.style.fill="var(--ink-soft)"; t.textContent=i; r9.appendChild(t);}
+ const cm=$("#compass-mtn"); MTNS.forEach(m=>{const b=document.createElement("button"); b.type="button"; b.textContent=m[0]; b.setAttribute("aria-pressed","false"); b.addEventListener("click",()=>selectCompassMtn(m[0])); cm.appendChild(b);});
+ const mini=$("#compass-mini9"); GRID_ORDER.forEach(p=>{const d=document.createElement("div"); d.dataset.palace=p; d.innerHTML="<strong>"+p+"宫</strong><br><span class='small'>"+DIR_CN[p]+"</span>"; mini.appendChild(d);});
+}
+function setRotation(deg,fromSlider){
+ rotation=((deg%360)+360)%360;
+ $("#compass-rotor").style.transform="rotate("+rotation+"deg)";
+ if(!fromSlider) $("#rot-slider").value=Math.round(rotation);
+ const m=mtnForDegree(rotation);
+ $("#compass-reading").textContent=m[0]+"山 "+Math.round(rotation)+"°";
+}
+function selectCompassMtn(name){
+ compassMtn=name;
+ $$("#compass-mtn button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===name)));
+ $$("#ring24 text").forEach(t=>{t.style.fill=t.dataset.mtn===name?"var(--cinnabar)":"var(--ink)";});
+ const palMap={子:"坎",癸:"坎",丑:"艮",艮:"艮",寅:"艮",甲:"震",卯:"震",乙:"震",辰:"巽",巽:"巽",巳:"巽",丙:"离",午:"离",丁:"离",未:"坤",坤:"坤",申:"坤",庚:"兑",酉:"兑",辛:"兑",戌:"乾",乾:"乾",亥:"乾",壬:"坎"};
+ const pal=palMap[name];
+ $("#compass-mtn-detail").textContent=name+"山属"+pal+"宫（"+DIR_CN[pal]+"），向星见九宫盘。";
+ $$("#compass-mini9 div").forEach(d=>{d.style.outline=d.dataset.palace===pal?"3px solid var(--cinnabar)":"none";});
+ const m=MTNS.find(x=>x[0]===name); setRotation(m[1]);
+}
+let dragging=false, zoom=1;
+const svg=$("#compass-svg");
+svg.addEventListener("pointerdown",e=>{dragging=true; svg.setPointerCapture(e.pointerId);});
+svg.addEventListener("wheel",e=>{e.preventDefault(); zoom=Math.min(2,Math.max(1,zoom+(e.deltaY<0?0.2:-0.2))); svg.style.transform="scale("+zoom.toFixed(1)+")"; svg.style.transformOrigin="center";},{passive:false});
+svg.addEventListener("pointermove",e=>{
+ if(!dragging) return; const r=svg.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2;
+ const ang=Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI+90; setRotation(ang);
+});
+svg.addEventListener("pointerup",()=>{dragging=false;});
+$("#rot-slider").addEventListener("input",e=>setRotation(+e.target.value,true));
+$("#btn-reset-rot").addEventListener("click",()=>{setRotation(0); zoom=1; svg.style.transform=""; toast("已复位 0°，缩放已还原");});
+$("#btn-to-sitting").addEventListener("click",()=>{
+ if(!selectedMtn){toast("请先在起盘页选坐山"); location.hash="#/input"; return;}
+ const m=MTNS.find(x=>x[0]===selectedMtn); setRotation(m[1]); toast("已旋转到坐山"+selectedMtn+" "+m[1]+"°");
+});
+/* 档案抽屉：仅 3 个演示档案，点一行切换当前盘并跳九宫盘 */
+function buildArchive(){
+ const list=$("#archive-list"); list.innerHTML="";
+ ["A1","A3","A2"].forEach(id=>{
+  const b=document.createElement("button"); b.type="button"; b.setAttribute("aria-pressed",String(chart===id));
+  b.innerHTML="<strong>"+CHARTS[id].title+"</strong><br><span class='small'>格局："+(id==="A2"?"格局（Skill 口径）：":"")+CHARTS[id].pattern+" · "+CHARTS[id].consistency+"</span>";
+  b.addEventListener("click",()=>{ $("#dlg-archive").close(); setChart(id); location.hash="#/flying-stars/"+id; toast("已切换到"+CHARTS[id].title); });
+  list.appendChild(b);
+ });
+}
+$("#btn-archive").addEventListener("click",e=>{lastFocus=e.currentTarget; buildArchive(); $("#dlg-archive").showModal();});
+$("#archive-new").addEventListener("click",()=>{$("#dlg-archive").close();});
+/* 九宫格 / 八宅小九宫方向键导航（设计稿 §5.2 / §13） */
+$("#grid9").addEventListener("keydown",gridArrowNav);
+$("#mini9").addEventListener("keydown",e=>{
+ const cells=Array.from($("#mini9").querySelectorAll("[role='gridcell']"));
+ const i=cells.indexOf(document.activeElement); if(i<0) return;
+ let j=null;
+ if(e.key==="ArrowRight") j=Math.min(i+1,cells.length-1);
+ else if(e.key==="ArrowLeft") j=Math.max(i-1,0);
+ else if(e.key==="ArrowDown") j=Math.min(i+3,cells.length-1);
+ else if(e.key==="ArrowUp") j=Math.max(i-3,0);
+ if(j!==null){e.preventDefault(); cells[j].focus();}
+});
+buildMtn(); buildCompass(); setChart("A1"); renderAnnual(); renderMingua(); setRotation(0); route();
+</script>
+</body>
+</html>

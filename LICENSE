@@ -1,0 +1,36 @@
+MIT License
+
+Copyright (c) 2026 voidforall
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+适用范围说明（中文，非许可证正文）：
+
+- 本仓库的 MIT 许可证适用于引擎代码部分。引擎源自 voidforall/fengshui.skill
+  的 lib/kanyu/（MIT，Copyright 2026 voidforall，commit
+  a17780098a4a6bfb5336d044d79f96f0151e32fc），引入时须保留原 LICENSE 和出处，
+  逐文件注明 commit hash。引擎门禁未全绿前，仓库内暂不含引擎代码副本，
+  引擎以上游仓库为准（见 code/engine/README.md）。
+- 数据部分（断语库、样本数据等）的许可与出处见 data/README.md，另行说明。
+- 古籍原文（《葬书》《青囊经》《沈氏玄空学》等）为古代公版（public domain），
+  无版权问题；据其整理而成的断语条目须标注出处与流派。
+- 本仓库未并入 FengShuiCalculators 的代码：其 LICENSE（Apache-2.0）与
+  README（MIT）存在矛盾未澄清，在作者书面确认之前不得引入其代码。
