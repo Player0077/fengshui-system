@@ -1,0 +1,58 @@
+/* ============================================================================
+ * 风水排盘 · 设计 tokens
+ * ----------------------------------------------------------------------------
+ * 来源（唯一口径）：~/workspace/fengshui-eval/prototype.html（771 行本地定稿）
+ * 抽取方法：open-claude-design-system（references/tokens.md）
+ *  - 全部色值、字栈、圆角、断点均逐字转抄原型 :root 与 CSS，不编新值。
+ *  - 原型 :root 块即权威来源；本文件只做“抽取 + 命名”，不改任何数值。
+ *  - 原型中无 token 名的布局字面量（容器宽、九宫宽、弹窗宽）同样照抄，
+ *    命名为 --layout-*，并在下方注明来源位置。
+ * 配色：宣纸 #F7F2E7 / 墨 #26221B / 朱砂 #B03A2E / 古金 #9A7B2D /
+ *       松绿 #2F5D50（原型 :root 原值）。
+ * ========================================================================== */
+:root {
+  /* --- 品牌 / 语义色（原型 :root） --- */
+  --paper: #F7F2E7;            /* 宣纸底 */
+  --ink: #26221B;              /* 墨（正文） */
+  --ink-soft: #6B6252;         /* 淡墨（次要文字） */
+  --cinnabar: #B03A2E;         /* 朱砂（主色 / 警告 / CTA） */
+  --gold: #9A7B2D;             /* 古金（边框 / 徽章 / 次按钮） */
+  --pine: #2F5D50;             /* 松绿（肯定 / 吉方） */
+  --line: rgba(154, 123, 45, .45); /* 古金 45% 透明分隔线 */
+  --card: #FFFDF6;             /* 卡片底 */
+  --on-light: #FFFFFF;         /* 朱砂底上的白字 */
+  --tint-cinnabar: #FDF0EE;    /* 朱砂浅底（警告条） */
+  --tint-gold: #F3EAD2;        /* 古金浅底（表头 / 悬停） */
+
+  /* --- 圆角（原型 :root --radius） --- */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --radius-dialog: 16px;
+
+  /* --- 字栈（原型 body / button,input,select / h1-h3） --- */
+  --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  /* --- 字阶（原型 body/h1/h2/h3/.small/.caption） --- */
+  --font-size-base: 16px;
+  --font-size-h1: 24px;
+  --font-size-h2: 18px;
+  --font-size-h3: 16px;
+  --font-size-small: 14px;
+  --font-size-caption: 12px;
+  --line-height-base: 1.7;
+  --line-height-heading: 1.4;
+
+  /* --- 布局（原型 CSS 字面量照抄） --- */
+  --layout-max: 1080px;        /* .topbar-in / main / footer */
+  --layout-grid9-max: 560px;   /* .grid9 / .legend / .compass-wrap / .terrain-map */
+  --layout-mini9-max: 480px;   /* .mini9 */
+  --layout-dialog-max: 520px;  /* dialog */
+  --shadow-card: 0 1px 3px rgba(38, 34, 27, .12);
+  --overlay: rgba(38, 34, 27, .5); /* dialog::backdrop */
+
+  /* --- 断点（原型 @media） --- */
+  --bp-tablet: 1023px;
+  --bp-mobile: 639px;
+}

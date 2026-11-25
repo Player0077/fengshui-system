@@ -1,0 +1,720 @@
+{
+  "meta": {
+    "title": "风水排盘产品前端数据层（演示数据）",
+    "date": "2026-11-25",
+    "source": "prototype-data.json / REPORT §3.2-§3.4",
+    "notes": [
+      "示例盘仅 A1、A3、A2 三个，不许编第 4 个。",
+      "A2 只含 Skill 山星值；本文件不含 Calc 的 A2 山星值，不平均、不混用。",
+      "解读文案不在本 JSON 内；凡不确定的写“待断语库建成后补充”。"
+    ]
+  },
+  "demo_label": "原型演示数据，非真实排盘结果",
+  "grid_order": [
+    "乾",
+    "坎",
+    "艮",
+    "兑",
+    "中",
+    "震",
+    "坤",
+    "离",
+    "巽"
+  ],
+  "palace_direction_cn": {
+    "乾": "西北",
+    "坎": "北",
+    "艮": "东北",
+    "兑": "西",
+    "中": "中宫",
+    "震": "东",
+    "坤": "西南",
+    "离": "南",
+    "巽": "东南"
+  },
+  "charts": {
+    "A1": {
+      "id": "A1",
+      "yun": "八运",
+      "sitting_facing": "坐子向午",
+      "consistency": "两库一致",
+      "palaces": [
+        {
+          "palace": "中",
+          "direction": "C",
+          "yun_star": 8,
+          "facing_star": 3,
+          "mountain_star": 4
+        },
+        {
+          "palace": "乾",
+          "direction": "NW",
+          "yun_star": 9,
+          "facing_star": 2,
+          "mountain_star": 5
+        },
+        {
+          "palace": "兑",
+          "direction": "W",
+          "yun_star": 1,
+          "facing_star": 1,
+          "mountain_star": 6
+        },
+        {
+          "palace": "艮",
+          "direction": "NE",
+          "yun_star": 2,
+          "facing_star": 9,
+          "mountain_star": 7
+        },
+        {
+          "palace": "离",
+          "direction": "S",
+          "yun_star": 3,
+          "facing_star": 8,
+          "mountain_star": 8
+        },
+        {
+          "palace": "坎",
+          "direction": "N",
+          "yun_star": 4,
+          "facing_star": 7,
+          "mountain_star": 9
+        },
+        {
+          "palace": "坤",
+          "direction": "SW",
+          "yun_star": 5,
+          "facing_star": 6,
+          "mountain_star": 1
+        },
+        {
+          "palace": "震",
+          "direction": "E",
+          "yun_star": 6,
+          "facing_star": 5,
+          "mountain_star": 2
+        },
+        {
+          "palace": "巽",
+          "direction": "SE",
+          "yun_star": 7,
+          "facing_star": 4,
+          "mountain_star": 3
+        }
+      ],
+      "pattern": "双星到向"
+    },
+    "A2": {
+      "id": "A2",
+      "yun": "九运",
+      "sitting_facing": "坐子向午",
+      "consistency": "运星 9/9 一致，向星 9/9 一致，山星仅中宫一致、其余 8 宫不一致（INC-1，P0）",
+      "palaces": [
+        {
+          "palace": "中",
+          "direction": "C",
+          "yun_star": 9,
+          "facing_star": 4,
+          "mountain_star_skill": 5
+        },
+        {
+          "palace": "乾",
+          "direction": "NW",
+          "yun_star": 1,
+          "facing_star": 5,
+          "mountain_star_skill": 4
+        },
+        {
+          "palace": "兑",
+          "direction": "W",
+          "yun_star": 2,
+          "facing_star": 6,
+          "mountain_star_skill": 3
+        },
+        {
+          "palace": "艮",
+          "direction": "NE",
+          "yun_star": 3,
+          "facing_star": 7,
+          "mountain_star_skill": 2
+        },
+        {
+          "palace": "离",
+          "direction": "S",
+          "yun_star": 4,
+          "facing_star": 8,
+          "mountain_star_skill": 1
+        },
+        {
+          "palace": "坎",
+          "direction": "N",
+          "yun_star": 5,
+          "facing_star": 9,
+          "mountain_star_skill": 9
+        },
+        {
+          "palace": "坤",
+          "direction": "SW",
+          "yun_star": 6,
+          "facing_star": 1,
+          "mountain_star_skill": 8
+        },
+        {
+          "palace": "震",
+          "direction": "E",
+          "yun_star": 7,
+          "facing_star": 2,
+          "mountain_star_skill": 7
+        },
+        {
+          "palace": "巽",
+          "direction": "SE",
+          "yun_star": 8,
+          "facing_star": 3,
+          "mountain_star_skill": 6
+        }
+      ],
+      "pattern_skill_only": "双星到坐（+ 山星反吟）",
+      "mountain_star_source": "Skill 口径（仅此口径）",
+      "warning": "山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决",
+      "warning_detail": "本盘只展示 Skill 的山星值，不展示 Calc 的山星值，不把两者平均或混用。"
+    },
+    "A3": {
+      "id": "A3",
+      "yun": "八运",
+      "sitting_facing": "坐乾向巽",
+      "consistency": "两库一致",
+      "palaces": [
+        {
+          "palace": "中",
+          "direction": "C",
+          "yun_star": 8,
+          "facing_star": 7,
+          "mountain_star": 9
+        },
+        {
+          "palace": "乾",
+          "direction": "NW",
+          "yun_star": 9,
+          "facing_star": 6,
+          "mountain_star": 8
+        },
+        {
+          "palace": "兑",
+          "direction": "W",
+          "yun_star": 1,
+          "facing_star": 5,
+          "mountain_star": 7
+        },
+        {
+          "palace": "艮",
+          "direction": "NE",
+          "yun_star": 2,
+          "facing_star": 4,
+          "mountain_star": 6
+        },
+        {
+          "palace": "离",
+          "direction": "S",
+          "yun_star": 3,
+          "facing_star": 3,
+          "mountain_star": 5
+        },
+        {
+          "palace": "坎",
+          "direction": "N",
+          "yun_star": 4,
+          "facing_star": 2,
+          "mountain_star": 4
+        },
+        {
+          "palace": "坤",
+          "direction": "SW",
+          "yun_star": 5,
+          "facing_star": 1,
+          "mountain_star": 3
+        },
+        {
+          "palace": "震",
+          "direction": "E",
+          "yun_star": 6,
+          "facing_star": 9,
+          "mountain_star": 2
+        },
+        {
+          "palace": "巽",
+          "direction": "SE",
+          "yun_star": 7,
+          "facing_star": 8,
+          "mountain_star": 1
+        }
+      ],
+      "pattern": "旺山旺向"
+    }
+  },
+  "mingua": {
+    "auspicious_four": [
+      "生气",
+      "延年",
+      "天医",
+      "伏位"
+    ],
+    "cases": [
+      {
+        "case": "男 1990-07-01",
+        "east_west": "东四",
+        "fuwei": "坎（北）",
+        "huohai": "兑（西）",
+        "jueming": "坤（西南）",
+        "liusha": "乾（西北）",
+        "minggua": "1 坎",
+        "shengqi": "巽（东南）",
+        "tianyi": "震（东）",
+        "wugui": "艮（东北）",
+        "yannian": "离（南）"
+      },
+      {
+        "case": "女 1990-07-01",
+        "east_west": "西四",
+        "fuwei": "艮（东北）",
+        "huohai": "离（南）",
+        "jueming": "巽（东南）",
+        "liusha": "震（东）",
+        "minggua": "8 艮（raw 5，女命五寄艮）",
+        "shengqi": "坤（西南）",
+        "tianyi": "乾（西北）",
+        "wugui": "坎（北）",
+        "yannian": "兑（西）"
+      },
+      {
+        "case": "男 1985-02-20",
+        "east_west": "西四",
+        "fuwei": "乾（西北）",
+        "huohai": "巽（东南）",
+        "jueming": "离（南）",
+        "liusha": "坎（北）",
+        "minggua": "6 乾",
+        "shengqi": "兑（西）",
+        "tianyi": "艮（东北）",
+        "wugui": "震（东）",
+        "yannian": "坤（西南）"
+      },
+      {
+        "case": "女 1985-02-20",
+        "east_west": "东四",
+        "fuwei": "离（南）",
+        "huohai": "艮（东北）",
+        "jueming": "乾（西北）",
+        "liusha": "坤（西南）",
+        "minggua": "9 离",
+        "shengqi": "震（东）",
+        "tianyi": "巽（东南）",
+        "wugui": "兑（西）",
+        "yannian": "坎（北）"
+      }
+    ],
+    "caveat": "仅 Skill 有此功能，Calc 全库无命卦/八宅，无法交叉核对；命卦公式与外部权威口径的对照未验证（INC-5）。Skill 自带测试的已知值表与上述 4 例逐项相符（内部一致性旁证，非独立核对）。",
+    "inauspicious_four": [
+      "祸害",
+      "六煞",
+      "五鬼",
+      "绝命"
+    ],
+    "source": "REPORT §3.3 案例 b"
+  },
+  "annual": {
+    "centers": {
+      "2024": 3,
+      "2025": 2,
+      "2026": 1,
+      "2027": 9
+    },
+    "year_2026": {
+      "center_star": 1,
+      "center_star_name": "一白贪狼",
+      "consistency": "两库一致",
+      "distribution": [
+        {
+          "palace": "中",
+          "star": 1
+        },
+        {
+          "palace": "乾",
+          "star": 2
+        },
+        {
+          "palace": "兑",
+          "star": 3
+        },
+        {
+          "palace": "艮",
+          "star": 4
+        },
+        {
+          "palace": "离",
+          "star": 5
+        },
+        {
+          "palace": "坎",
+          "star": 6
+        },
+        {
+          "palace": "坤",
+          "star": 7
+        },
+        {
+          "palace": "震",
+          "star": 8
+        },
+        {
+          "palace": "巽",
+          "star": 9
+        }
+      ],
+      "distribution_text": "中1 乾2 兑3 艮4 离5 坎6 坤7 震8 巽9",
+      "erhei": "西北",
+      "sansha": "北（亥子丑）",
+      "source": "REPORT §3.4 案例 c",
+      "suipo": "北（子山）",
+      "taisui": "南（午山）",
+      "wuhuang": "南",
+      "year": 2026
+    }
+  },
+  "mountains24": [
+    {
+      "name": "子",
+      "center": 0
+    },
+    {
+      "name": "癸",
+      "center": 15
+    },
+    {
+      "name": "丑",
+      "center": 30
+    },
+    {
+      "name": "艮",
+      "center": 45
+    },
+    {
+      "name": "寅",
+      "center": 60
+    },
+    {
+      "name": "甲",
+      "center": 75
+    },
+    {
+      "name": "卯",
+      "center": 90
+    },
+    {
+      "name": "乙",
+      "center": 105
+    },
+    {
+      "name": "辰",
+      "center": 120
+    },
+    {
+      "name": "巽",
+      "center": 135
+    },
+    {
+      "name": "巳",
+      "center": 150
+    },
+    {
+      "name": "丙",
+      "center": 165
+    },
+    {
+      "name": "午",
+      "center": 180
+    },
+    {
+      "name": "丁",
+      "center": 195
+    },
+    {
+      "name": "未",
+      "center": 210
+    },
+    {
+      "name": "坤",
+      "center": 225
+    },
+    {
+      "name": "申",
+      "center": 240
+    },
+    {
+      "name": "庚",
+      "center": 255
+    },
+    {
+      "name": "酉",
+      "center": 270
+    },
+    {
+      "name": "辛",
+      "center": 285
+    },
+    {
+      "name": "戌",
+      "center": 300
+    },
+    {
+      "name": "乾",
+      "center": 315
+    },
+    {
+      "name": "亥",
+      "center": 330
+    },
+    {
+      "name": "壬",
+      "center": 345
+    }
+  ],
+  "trigrams": [
+    {
+      "name": "乾",
+      "degree": 315
+    },
+    {
+      "name": "坎",
+      "degree": 0
+    },
+    {
+      "name": "艮",
+      "degree": 45
+    },
+    {
+      "name": "震",
+      "degree": 90
+    },
+    {
+      "name": "巽",
+      "degree": 135
+    },
+    {
+      "name": "离",
+      "degree": 180
+    },
+    {
+      "name": "坤",
+      "degree": 225
+    },
+    {
+      "name": "兑",
+      "degree": 270
+    }
+  ],
+  "mountain_to_palace": {
+    "子": "坎",
+    "癸": "坎",
+    "丑": "艮",
+    "艮": "艮",
+    "寅": "艮",
+    "甲": "震",
+    "卯": "震",
+    "乙": "震",
+    "辰": "巽",
+    "巽": "巽",
+    "巳": "巽",
+    "丙": "离",
+    "午": "离",
+    "丁": "离",
+    "未": "坤",
+    "坤": "坤",
+    "申": "坤",
+    "庚": "兑",
+    "酉": "兑",
+    "辛": "兑",
+    "戌": "乾",
+    "乾": "乾",
+    "亥": "乾",
+    "壬": "坎"
+  },
+  "lichun2026": {
+    "calibre": "lunar_python 口径（Skill / lunar_python）；不用 Calc 偏早的 Meeus 值",
+    "date_time_lunar_python": "2026-02-04 04:02:08",
+    "diff_vs_hko": "+8 秒",
+    "hko_published": "2026-02-04 04:02",
+    "source": "REPORT §3.4 节气表（立春行）及 INC-3",
+    "term": "立春",
+    "year_boundary_warning": "Skill 按日翻年，立春当日 00:00-04:02 约 4 小时窗口可能错划一年，原型里要提示。"
+  },
+  "entry_convention": {
+    "detail": "Calc 以向首编码入参，与中文“坐山”表述错位；误传即得镜像盘，9 宫中山向互换 8 宫。本系统入口统一以坐山编码，内部再换算向首。",
+    "source": "REPORT §3.1（INC-4）、§3.5 INC-4、§4 输入层",
+    "ui_text": "统一以坐山编码入参，内部再换算向首，防止镜像盘（报告 INC-4）"
+  },
+  "placeholders": {
+    "compass_layers": "[待填入：罗盘各层名称与内容 — 由计算层自备后填入]",
+    "interpretation_per_palace": "待断语库建成后补充",
+    "pay_per_use_price": "[价格待定 — REPORT 未给出风水定价，不得编造]",
+    "zeri_11_categories": "[待核对：11 类事项名称清单 — 需查 Skill zeri.py / almanac.py 原文后补]"
+  },
+  "terrain": {
+    "contexts": {
+      "A1": {
+        "title": "A1 · 八运坐子向午",
+        "pattern": "双星到向"
+      },
+      "A3": {
+        "title": "A3 · 八运坐乾向巽",
+        "pattern": "旺山旺向"
+      }
+    },
+    "markers": [
+      {
+        "id": "ridge",
+        "label": "龙脉疑似走向",
+        "detail": "龙脉疑似走向：系统按 30 米 DEM 提取的山脊线疑似走向，未经人工复核，不进正式报告。地形事实 [待核对]，断语 [待断语库补充]。"
+      },
+      {
+        "id": "lailong",
+        "label": "来龙去脉",
+        "detail": "来龙去脉：来龙去脉 [待核对]，断语 [待断语库补充]。"
+      },
+      {
+        "id": "mouth",
+        "label": "水口",
+        "detail": "水口：疑似水口，须人工复核确认。地形事实 [待核对]，断语 [待断语库补充]。"
+      },
+      {
+        "id": "shashui",
+        "label": "砂水",
+        "detail": "砂水：砂水环绕情况 [待核对]，断语 [待断语库补充]。"
+      },
+      {
+        "id": "mingtang",
+        "label": "明堂",
+        "detail": "明堂：明堂开阔与否 [待核对]，断语 [待断语库补充]。"
+      },
+      {
+        "id": "anshan",
+        "label": "案山",
+        "detail": "案山：案山朝山 [待核对]，断语 [待断语库补充]。"
+      },
+      {
+        "id": "sha",
+        "label": "煞气",
+        "detail": "煞气：煞气布局 [待核对]，断语 [待断语库补充]。不编具体煞形与吉凶。"
+      },
+      {
+        "id": "caiyun",
+        "label": "财运穴位候选区",
+        "detail": "财运穴位候选区：[待断语库补充]，不编位置、分数、价格；须人工复核后才进正式报告。"
+      },
+      {
+        "id": "jiexue",
+        "label": "疑似结穴",
+        "detail": "疑似结穴：30 米 DEM 看不了小区级结穴，此处仅为人工标注候选，不自动定穴。断语 [待断语库补充]。"
+      }
+    ],
+    "items": [
+      {
+        "id": "ridge",
+        "title": "龙脉走向",
+        "status": "疑似，须人工复核",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]",
+        "note": "系统按 30 米 DEM 提取山脊线，只给疑似走向 + 高程剖面，不自动判定龙脉吉凶。",
+        "status_badge": true
+      },
+      {
+        "id": "lailong",
+        "title": "来龙去脉",
+        "status": "[待核对]",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]",
+        "note": null
+      },
+      {
+        "id": "mouth",
+        "title": "水口",
+        "status": "疑似，须人工复核",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]",
+        "note": null,
+        "status_badge": true
+      },
+      {
+        "id": "shashui",
+        "title": "砂水",
+        "status": "[待核对]",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]",
+        "note": null
+      },
+      {
+        "id": "mingtang",
+        "title": "明堂",
+        "status": "[待核对]",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]",
+        "note": null
+      },
+      {
+        "id": "anshan",
+        "title": "案山朝山",
+        "status": "[待核对]",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]",
+        "note": null
+      },
+      {
+        "id": "sha",
+        "title": "煞气布局",
+        "status": "[待核对]",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]",
+        "note": "不编具体煞形与吉凶。"
+      },
+      {
+        "id": "caiyun",
+        "title": "财运穴位",
+        "status": "[待断语库补充]",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]，不编位置、分数、价格。",
+        "note": null
+      },
+      {
+        "id": "jiexue",
+        "title": "结穴",
+        "status": "做不了：30 米 DEM 看不了小区级结穴，只做大势参考 + 人工标注",
+        "fact": "[待核对]",
+        "reading": "[待断语库补充]",
+        "note": null
+      }
+    ],
+    "review_steps": [
+      "系统给疑似走向 + 高程剖面。",
+      "人确认主脉 / 结穴 / 财运穴位候选区。",
+      "复核后才进正式报告；未经复核的走向只标“疑似”，不进正式报告。"
+    ],
+    "sources": [
+      {
+        "name": "高德",
+        "quota": "个人认证每月免费 15 万次（基础 LBS），免费权益 1 年",
+        "use": "国内地址转坐标 + 底图；无高程数据，算不了山脉走向"
+      },
+      {
+        "name": "Copernicus DEM GLO-30",
+        "quota": "30 米，全球，AWS 公开桶免账号，免费含商用",
+        "use": "地形分析：坡度、坡向、山脊线、分水岭"
+      },
+      {
+        "name": "OpenTopography",
+        "quota": "免费 key，单点高程点查",
+        "use": "单个穴位、山头的高程补充"
+      }
+    ]
+  }
+}

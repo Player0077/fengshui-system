@@ -1,0 +1,157 @@
+{
+  "count": 10,
+  "entries": [
+    {
+      "combination": {
+        "case": "A3 八运坐乾向巽",
+        "direction": "NW",
+        "palace": "乾宫",
+        "pattern": "旺山旺向"
+      },
+      "id": "FS-92",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "格局名旺山旺向，见于八运坐乾向巽之盘（REPORT §3.2 A3 表）。该盘坐山乾宫山星八白、向首巽宫向星八白，当运之星分居山向，故有此名。本条只记录格局名称与所据盘式，不作吉凶分数与财运预测；成立条件与应验口径须以典籍原文裁决为准，目前待核对。",
+      "type": "pattern",
+      "verified_against": "REPORT §3.2 A3 表（格局：旺山旺向）"
+    },
+    {
+      "combination": {
+        "case": "A1 八运坐子向午",
+        "direction": "S",
+        "palace": "离宫",
+        "pattern": "双星到向"
+      },
+      "id": "FS-93",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "格局名双星到向，见于八运坐子向午之盘（REPORT §3.2 A1 表）。该盘向首离宫山星八白、向星八白，当运之星同聚向方，故有此名。本条只记录格局名称与所据盘式，不作吉凶分数与财运预测；成立条件与应验口径须以典籍原文裁决为准，目前待核对。",
+      "type": "pattern",
+      "verified_against": "REPORT §3.2 A1 表（格局：双星到向）"
+    },
+    {
+      "combination": {
+        "case": "A2 九运坐子向午",
+        "direction": "N",
+        "palace": "坎宫",
+        "pattern": "双星到坐"
+      },
+      "id": "FS-94",
+      "school": "玄空飞星",
+      "source": "《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "待核对",
+      "text": "格局名双星到坐，见于九运坐子向午之盘（G6 裁决）。该盘坐宫坎宫山星九紫、向星九紫，当运之星同聚坐方，故有此名。山星五入中借坐山子（阴）逆飞，见《沈氏玄空学》卷四掌诀原文。本条不作吉凶分数与财运预测。",
+      "type": "pattern",
+      "verified_against": "G6_RULING §3.1 Q2/Q3 + REPORT §3.2 A2 表（Skill 山星）"
+    },
+    {
+      "combination": {
+        "case": "A2 九运坐子向午",
+        "direction": "C",
+        "palace": "中宫",
+        "pattern": "山星反吟"
+      },
+      "id": "FS-95",
+      "school": "玄空飞星",
+      "source": "《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "待核对",
+      "text": "格局名山星反吟，见于九运坐子向午之盘（G6 裁决）。该盘山星五入中，借坐山子（阴）逆飞，裁决称此即山星反吟。原文见《沈氏玄空学》卷四「九宫挨星掌诀」：子山午向，飞星遇五则为己阴土而逆行。本条不作吉凶分数与财运预测。",
+      "type": "pattern",
+      "verified_against": "G6_RULING §3.1 Q2/Q3 + §4.5"
+    },
+    {
+      "combination": {
+        "case": "A2 九运坐子向午",
+        "direction": "待核对",
+        "palace": "待核对",
+        "pattern": "上山下水"
+      },
+      "id": "FS-96",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "格局名上山下水。Calc 曾据顺飞山星将九运坐子向午 A2 盘判为上山下水，G6 已裁决 Skill 逆飞为对、Calc 顺飞为错，该判定作废；九运下卦二十四山本无上山下水。本条只记录格局名称与裁决结果，不作吉凶分数与财运预测。",
+      "type": "pattern",
+      "verified_against": "G6_RULING §4.5/§5 + REPORT §3.2 A2 表"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "palace": "待核对",
+        "pattern": "伏吟"
+      },
+      "id": "FS-97",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "格局名伏吟，属飞星格局名目之一，名目见 REPORT §2.2（funfwo/Fengshui 实现清单）。其成立条件、所指宫位与应验口径未见于已核对表，须以《沈氏玄空学》等典籍原文裁决为准，目前待核对。本条不作吉凶分数与财运预测。",
+      "type": "pattern",
+      "verified_against": "REPORT §2.2（名目见 funfwo/Fengshui 实现清单；定义与成立条件待核对）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "palace": "待核对",
+        "pattern": "合十"
+      },
+      "id": "FS-98",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "格局名合十，属飞星格局名目之一，名目见 REPORT §2.2（funfwo/Fengshui 实现清单）。其成立条件、所指宫位与应验口径未见于已核对表，须以《沈氏玄空学》等典籍原文裁决为准，目前待核对。本条不作吉凶分数与财运预测。",
+      "type": "pattern",
+      "verified_against": "REPORT §2.2（名目见 funfwo/Fengshui 实现清单；定义与成立条件待核对）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "palace": "待核对",
+        "pattern": "打劫"
+      },
+      "id": "FS-99",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "格局名打劫，属飞星格局名目之一，名目见 REPORT §2.2（funfwo/Fengshui 实现清单）。其成立条件、所指宫位与应验口径未见于已核对表，须以《沈氏玄空学》等典籍原文裁决为准，目前待核对。本条不作吉凶分数与财运预测。",
+      "type": "pattern",
+      "verified_against": "REPORT §2.2（名目见 funfwo/Fengshui 实现清单；定义与成立条件待核对）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "palace": "待核对",
+        "pattern": "连珠"
+      },
+      "id": "FS-100",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "格局名连珠，属飞星格局名目之一，名目见 REPORT §2.2（funfwo/Fengshui 实现清单）。其成立条件、所指宫位与应验口径未见于已核对表，须以《沈氏玄空学》等典籍原文裁决为准，目前待核对。本条不作吉凶分数与财运预测。",
+      "type": "pattern",
+      "verified_against": "REPORT §2.2（名目见 funfwo/Fengshui 实现清单；定义与成立条件待核对）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "palace": "待核对",
+        "pattern": "父母三般卦"
+      },
+      "id": "FS-101",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "格局名父母三般卦，属飞星格局名目之一，名目见 REPORT §2.2（funfwo/Fengshui 实现清单）。其成立条件、所指宫位与应验口径未见于已核对表，须以《沈氏玄空学》等典籍原文裁决为准，目前待核对。本条不作吉凶分数与财运预测。",
+      "type": "pattern",
+      "verified_against": "REPORT §2.2（名目见 funfwo/Fengshui 实现清单；定义与成立条件待核对）"
+    }
+  ],
+  "note": "格局 10 条：3 条见于 REPORT §3.2 已核对盘（旺山旺向 A3、双星到向 A1、双星到坐 A2），1 条山星反吟与 1 条上山下水（A2 判定已作废）见 G6 裁决，5 条通用名目（伏吟、合十、打劫、连珠、父母三般卦）名目见 REPORT §2.2，定义与成立条件待核对。全部正文只写通用表述，不作吉凶分数与财运预测；出处未逐条核对到具体篇章者一律写“待核对”，仅双星到坐、山星反吟两条的出处已核对到《沈氏玄空学》卷四「九宫挨星掌诀」（G6_RULING §3.1）。",
+  "version": "v0.2.0-library"
+}
