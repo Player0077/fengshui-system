@@ -1,15 +1,15 @@
 {
   "meta": {
-    "title": "风水排盘产品前端数据层（演示数据）",
-    "date": "2026-11-25",
-    "source": "prototype-data.json / REPORT §3.2-§3.4",
+    "title": "风水排盘产品前端数据层（形势演示数据；盘数已改由 js/engine.js 计算，预置期望见 data/presets.json，断语见 data/library/）",
+    "date": "2026-11-26",
+    "source": "terrain 部分照旧（REPORT §3.2-§3.4 / DRAGON_VEIN_MAP_PLAN.md）",
     "notes": [
-      "示例盘仅 A1、A3、A2 三个，不许编第 4 个。",
-      "A2 只含 Skill 山星值；本文件不含 Calc 的 A2 山星值，不平均、不混用。",
-      "解读文案不在本 JSON 内；凡不确定的写“待断语库建成后补充”。"
+      "charts/mingua/annual 旧演示数已不再被前端读取（保留仅作历史对照，勿据此排盘）。",
+      "A2 山星口径以 G6 裁决为准（Skill 对、Calc 错）；前端引擎按 G6 计算。",
+      "断语见 data/library/ 四个 JSON 副本（来源 data/library/，206 条）。"
     ]
   },
-  "demo_label": "原型演示数据，非真实排盘结果",
+  "demo_label": "形势峦头页演示数据（理气盘面已由前端引擎真实计算）",
   "grid_order": [
     "乾",
     "坎",
@@ -556,8 +556,8 @@
   },
   "placeholders": {
     "compass_layers": "[待填入：罗盘各层名称与内容 — 由计算层自备后填入]",
-    "interpretation_per_palace": "待断语库建成后补充",
-    "pay_per_use_price": "[价格待定 — REPORT 未给出风水定价，不得编造]",
+    "interpretation_per_palace": "断语库无匹配条目（不编造断语）",
+    "pay_per_use_price": "[价格待定]",
     "zeri_11_categories": "[待核对：11 类事项名称清单 — 需查 Skill zeri.py / almanac.py 原文后补]"
   },
   "terrain": {

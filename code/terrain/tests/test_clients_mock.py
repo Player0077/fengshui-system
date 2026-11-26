@@ -24,17 +24,23 @@ class FakeResp:
             raise requests.HTTPError(f"HTTP {self.status_code}")
 
     def json(self):
+        if self._payload == "__BADJSON__":
+            raise ValueError("no json")
         return self._payload
 
 
 class FakeSession:
-    def __init__(self, payload):
+    def __init__(self, payload, status=200, exc=None):
         self.payload = payload
+        self.status = status
+        self.exc = exc
         self.calls = []
 
     def get(self, url, params=None, timeout=None):
         self.calls.append((url, params))
-        return FakeResp(self.payload)
+        if self.exc is not None:
+            raise self.exc
+        return FakeResp(self.payload, self.status)
 
 
 @pytest.fixture()
@@ -66,6 +72,16 @@ def test_amap_geocode_no_result_mock(monkeypatch, cache):
         AmapClient(cache=cache, session=sess).geocode("不存在的地址XYZ")
 
 
+def test_amap_http_and_bad_json_raise_amap_error(monkeypatch, cache):
+    monkeypatch.setenv("AMAP_API_KEY", "FAKE-KEY-FOR-TEST-ONLY")
+    with pytest.raises(AmapError):
+        AmapClient(cache=cache, session=FakeSession({}, status=500)).geocode("测试地址甲")
+    with pytest.raises(AmapError):
+        AmapClient(cache=cache, session=FakeSession("__BADJSON__")).geocode("测试地址甲")
+    with pytest.raises(AmapError):
+        AmapClient(cache=cache, session=FakeSession({}, exc=requests.Timeout("slow"))).geocode("测试地址甲")
+
+
 def test_amap_missing_key(monkeypatch, cache, tmp_path):
     monkeypatch.delenv("AMAP_API_KEY", raising=False)
     empty_cfg = tmp_path / "empty.json"
@@ -94,6 +110,18 @@ def test_elevation_bad_args(monkeypatch, cache):
         client.point_elevation(100.0, 116.21)  # 纬度越界
     with pytest.raises(ValueError):
         client.point_elevation(40.0, 116.21, dataset="NOPE")
+
+
+def test_elevation_http_bad_json_and_bad_value_raise(monkeypatch, cache):
+    monkeypatch.setenv("OPENTOPOGRAPHY_API_KEY", "FAKE-KEY-FOR-TEST-ONLY")
+    with pytest.raises(ElevationError):
+        ElevationClient(cache=cache, session=FakeSession({}, status=500)).point_elevation(40.0, 116.21)
+    with pytest.raises(ElevationError):
+        ElevationClient(cache=cache, session=FakeSession("__BADJSON__")).point_elevation(40.0, 116.21)
+    with pytest.raises(ElevationError):
+        ElevationClient(cache=cache, session=FakeSession({}, exc=requests.Timeout("slow"))).point_elevation(40.0, 116.21)
+    with pytest.raises(ElevationError):
+        ElevationClient(cache=cache, session=FakeSession({"elevation": None})).point_elevation(40.0, 116.21)
 
 
 def test_elevation_missing_key(monkeypatch, cache, tmp_path):

@@ -43,11 +43,18 @@ class AmapClient:
 
     def _call(self, url: str, params: dict) -> dict:
         self._throttle()
-        resp = self._session.get(url, params=params, timeout=15)
-        resp.raise_for_status()
-        data = resp.json()
-        if data.get("status") != "1":
-            raise AmapError(f"高德接口返回异常：infocode={data.get('infocode')} info={data.get('info')}")
+        try:
+            resp = self._session.get(url, params=params, timeout=15)
+            resp.raise_for_status()
+            data = resp.json()
+        except requests.RequestException as e:
+            raise AmapError(f"高德接口请求失败：{e}") from e
+        except ValueError as e:
+            raise AmapError(f"高德接口返回非 JSON：{e}") from e
+        if not isinstance(data, dict) or data.get("status") != "1":
+            infocode = data.get("infocode") if isinstance(data, dict) else ""
+            info = data.get("info") if isinstance(data, dict) else str(data)[:200]
+            raise AmapError(f"高德接口返回异常：infocode={infocode} info={info}")
         self._cache.count_call("amap_geocode")
         return data
 
@@ -66,7 +73,10 @@ class AmapClient:
         if not geocodes:
             raise AmapError(f"高德未返回该地址的坐标：{address}")
         g = geocodes[0]
-        lon_g, lat_g = (float(v) for v in g["location"].split(","))
+        try:
+            lon_g, lat_g = (float(v) for v in g["location"].split(","))
+        except (AttributeError, KeyError, TypeError, ValueError) as e:
+            raise AmapError(f"高德返回坐标格式异常：{str(g)[:200]}") from e
         lon_w, lat_w = gcj02_to_wgs84(lon_g, lat_g)
         result = {"address": address, "lon_wgs84": round(lon_w, 6), "lat_wgs84": round(lat_w, 6),
                   "lon_gcj02": lon_g, "lat_gcj02": lat_g,

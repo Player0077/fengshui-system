@@ -17,8 +17,8 @@
 <main id="main">
 <!-- P1 首页 -->
 <section class="page" id="page-home" aria-labelledby="h-home">
-<h1 id="h-home">风水排盘（原型）</h1>
-<p class="demo">原型演示数据，非真实排盘结果。</p>
+<h1 id="h-home">风水排盘</h1>
+<p class="demo">前端引擎真实计算（口径同 Python 引擎）；门禁未全绿，不得宣称已验证准确。</p>
 <h2>理气排盘</h2>
 <div class="card"><h2>新建排盘</h2>
 <p>坐向（24 山 / 度数）、建造 / 入住年份、出生日期 + 性别</p>
@@ -26,7 +26,7 @@
 <div class="btnrow"><a class="btn" href="#/input">新建排盘</a></div></div>
 <h2>已排过的盘档案</h2>
 <div class="grid3" id="archive-cards"><!-- 档案卡由数据层渲染（js/app.js buildHomeCards） --></div>
-<div class="warn">本页档案仅为原型演示数据，非真实排盘结果。A2 九运坐子向午的山星仅展示 Skill 口径，Calc 该盘有 P0 分歧未解决，最终口径待《沈氏玄空学》典籍裁决（报告 INC-1）。</div>
+<div class="warn">本页档案为 A1/A2/A3 预置算例（REPORT §3.2），由前端引擎实时计算并自检。A2 山星按 G6 裁决的 Skill 口径计算，Calc 反向算法已禁用。</div>
 <div class="btnrow"><a class="btn ghost" href="#/flying-stars">九宫盘</a><a class="btn ghost" href="#/bazhai">命卦 / 八宅</a><a class="btn ghost" href="#/compass">罗盘</a><a class="btn ghost" href="#/date">择日</a><a class="btn ghost" href="#/report">解读报告</a></div>
 <div class="card"><h2>形势峦头</h2>
 <p>龙脉、来龙去脉、水口、砂水、明堂、案山朝山、煞气布局、财运穴位、结穴集中在此，凡是形势派要算吉凶的布局都在这里。</p>
@@ -38,7 +38,7 @@
 <section class="page" id="page-input" aria-labelledby="h-input">
 <a class="backlink" href="#/home">‹ 返回总览</a>
 <h1 id="h-input">起盘输入</h1>
-<p class="demo">原型演示数据，非真实排盘结果。</p>
+<p class="demo">前端引擎真实计算（口径同 Python 引擎）；门禁未全绿，不得宣称已验证准确。</p>
 <div class="warn">统一以坐山编码入参，内部再换算向首，防止镜像盘（报告 INC-4）</div>
 <div id="form-error" class="err" role="alert" tabindex="-1" hidden></div>
 <form id="input-form" novalidate>
@@ -63,22 +63,29 @@
 <div class="card"><h2>房屋</h2>
 <label for="build-year">建造 / 入住年份</label>
 <input type="text" id="build-year" placeholder="[年份，4 位数字]" inputmode="numeric" autocomplete="off">
-<p class="helper">填房屋建成年份，用于定元运。初始为空，不预填任何年份。</p>
-<p class="err" id="err-year" hidden>请输入 1900–2043 的 4 位数字年份。</p>
+<p class="helper">填房屋建成年份自动定元运；也可留空，直接选元运。</p>
+<p class="err" id="err-year" hidden>建造年份如填须为 1900–2043 的 4 位数字。</p>
+<label for="yun-select">元运</label>
+<select id="yun-select"></select>
+<p id="yun-display" class="small" aria-live="polite"></p>
+<label><input type="checkbox" id="tigua-toggle"> 兼向用替卦</label>
+<p class="warn" id="tigua-note" hidden></p>
 </div>
 <div class="card"><h2>家人（用于命卦）</h2>
-<label for="birth">出生日期</label>
+<label for="birth">出生日期（可选，与性别成对填写）</label>
 <input type="date" id="birth" placeholder="请选择出生日期">
-<p class="helper">用于命卦计算。立春当日凌晨出生者，年份划分见下方提示。</p>
-<p class="err" id="err-birth" hidden>请选择出生日期（不晚于今天）。</p>
+<label for="birth-time">出生时刻（可选，立春日出生请填）</label>
+<input type="time" id="birth-time">
+<p class="helper">用于命卦计算，可不填（只排飞星盘）。立春分年按精确时刻判定。</p>
+<p class="err" id="err-birth" hidden>出生日期须不晚于今天，且与性别成对填写。</p>
 <span class="flabel" id="lbl-gender">性别</span>
 <div class="radio-row" role="radiogroup" aria-label="性别"><label><input type="radio" name="gender" value="男"> 男</label><label><input type="radio" name="gender" value="女"> 女</label></div>
 <p class="err" id="err-gender" hidden>请选择性别。</p>
-<div class="warn">提示：立春分年按时刻判定。Skill 按日翻年，立春当日 00:00–04:02 约 4 小时窗口可能错划一年（以 2026 年立春 04:02:08 为例）。立春当日凌晨出生者，请以精确时刻复核年份划分。</div>
+<div class="warn">提示：立春分年按精确时刻判定（2026 年立春 2026-02-04 04:02:08）。立春当日凌晨出生者请填出生时刻复核年份划分。</div>
 </div>
-<div class="note">单日信息不可用：历法依赖缺失时，单日查询不可用并明确提示；命卦按 2 月 4 日近似立春降级处理并明确标注。</div>
+<div class="note">历法节气表覆盖 1900–2100 年（lunar_python 口径预生成）；表外年份明确提示不可用，不做近似降级。</div>
 <div class="btnrow"><button type="submit" class="btn">开始排盘</button><a class="btn secondary" href="#/home">返回首页</a><button type="button" class="btn ghost" id="btn-clear">清空表单</button></div>
-<p class="small">开始排盘仅做页面跳转演示，不做真实计算。</p>
+<p class="small">开始排盘由前端引擎按元运 + 坐山真实计算；替卦口径未定，勾选替卦将明确提示且不计算。</p>
 </form>
 </section>
 
@@ -86,29 +93,40 @@
 <section class="page" id="page-flying-stars" aria-labelledby="h-fs">
 <a class="backlink" href="#/home">‹ 返回总览</a>
 <h1 id="h-fs">玄空飞星九宫盘</h1>
-<p class="demo">原型演示数据，非真实排盘结果。</p>
+<p class="demo">前端引擎真实计算（口径同 Python 引擎）；门禁未全绿，不得宣称已验证准确。</p>
 <div class="seg" role="group" aria-label="盘切换器" id="chart-seg"><!-- 由数据层渲染 --></div>
 <div id="a2-warn" hidden>
-<p class="warn-red">山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决</p>
-<p class="warn">本盘只展示 Skill 的山星值，不展示 Calc 的山星值，不把两者平均或混用。运星 9/9 一致，向星 9/9 一致，山星仅中宫一致、其余 8 宫不一致（报告 INC-1，P0）。</p>
+<p class="warn-red">山星按 G6 裁决的 Skill 口径计算，Calc 反向算法已禁用</p>
+<p class="warn">本盘山星五入中借坐山子（阴）逆飞（G6 裁决：Skill 对、Calc 错）。不展示 Calc 山星值，不平均、不混用。</p>
 </div>
 <p id="chart-consistency" class="note">本盘九宫两库全部一致，格局以 REPORT §3.2 为准。</p>
 <h2><span id="chart-title">A1 · 八运坐子向午</span> <span class="badge" id="pattern-badge">格局：双星到向</span> <button type="button" class="btn ghost" id="btn-pattern">查看格局说明</button></h2>
+<label for="grid-orient">九宫方位</label>
+<select id="grid-orient"><option value="north" selected>北上南下（默认）</option><option value="south">南上北下</option></select>
+<div id="chart-patterns"></div>
 <div class="grid9" id="grid9" role="grid" aria-label="九宫盘，坎北在上，离南在下"></div>
 <p class="legend">图例（常驻盘下）：上行数字 = 运星　中行大字 = 山星　下行数字 = 向星。九宫方位按北上南下排布：坎北在上、离南在下、乾西北、兑西、艮东北、坤西南、震东、巽东南，中宫居中。点任一宫，下方解读联动展开对应行。</p>
 <div class="card"><h2>逐宫解读（点宫联动）</h2><div id="palace-detail"><p>请点上方九宫格任一宫查看。</p></div>
 <div id="palace-rows"></div></div>
-<div class="card"><h2>2026 年流年飞星</h2>
-<p class="small">2026 年流年 · 演示数据</p>
-<p>中宫 1（一白贪狼）</p>
+<div class="card"><h2 id="annual-title">2026 年流年飞星</h2>
+<p id="annual-center">中宫 1（一白贪狼）</p>
 <div class="seg" role="group" aria-label="流年年份切换" id="year-seg"><!-- 由数据层渲染 --></div>
+<label for="annual-year-input">年份</label>
+<input type="number" id="annual-year-input" value="2026" inputmode="numeric">
+<button type="button" class="btn secondary" id="btn-annual">计算流年</button>
 <div id="annual-out"></div>
-<p>太岁南（午山）、岁破北（子山）、三煞北（亥子丑）、五黄南、二黑西北</p>
-<p class="note">2026 年流年飞星两库一致。</p></div>
+<div class="grid9" id="annual-grid" aria-label="流年九宫"></div>
+<div id="annual-detail"><p>请点流年九宫任一宫查看断语匹配。</p></div>
+<div id="annual-topics"></div>
+<p id="annual-sha"></p></div>
+<div class="card"><h2>预置算例自检</h2>
+<p class="small">期望值取 REPORT §3.2 三表（A2 山星取 Skill 列）；逐宫比对运/山/向共 27 项。</p>
+<div id="selfcheck-summary"></div>
+<h3 id="selfcheck-title">逐宫比对</h3>
+<table aria-label="自检逐宫比对表"><thead><tr><th>宫</th><th>运星</th><th>山星</th><th>向星</th></tr></thead><tbody id="selfcheck-table"></tbody></table></div>
 <div class="card"><h2>节气时刻口径</h2>
-<p>立春 2026-02-04 04:02:08（lunar_python 口径，与香港天文台差 +8 秒）</p>
-<p>本原型节气展示用 lunar_python 口径，不用 Calc 偏早的 Meeus 值。</p>
-<div class="warn">提示：Skill 按日翻年，立春当日 00:00–04:02 约 4 小时窗口可能错划一年，原型里要提示。立春当日凌晨出生者，年份划分请以精确时刻复核。</div></div>
+<p id="lichun-out">立春 2026-02-04 04:02:08（lunar_python 口径，与香港天文台差 +8 秒）</p>
+<p>节气时刻用 lunar_python 口径节气表，不用 Calc 偏早的 Meeus 值；立春分年按精确时刻判定。</p></div>
 <div class="btnrow"><a class="btn secondary" href="#/bazhai">查看命卦 ›</a><a class="btn secondary" href="#/compass">查看罗盘 ›</a><a class="btn secondary" href="#/date">择日 ›</a><a class="btn ghost" href="#/terrain">形势峦头 ›</a><a class="btn" href="#/report">解读报告 ›</a></div>
 </section>
 
@@ -116,18 +134,24 @@
 <section class="page" id="page-bazhai" aria-labelledby="h-bz">
 <a class="backlink" href="#/flying-stars">‹ 返回九宫盘</a>
 <h1 id="h-bz">八宅 / 命卦</h1>
-<p class="demo">原型演示数据，非真实排盘结果。</p>
-<div class="warn">命卦 4 例仅 Skill 单实现，Calc 全库无命卦 / 八宅，无法交叉核对；命卦公式与外部权威口径的对照未验证（报告 §3.3、INC-5）。</div>
+<p class="demo">前端引擎真实计算（口径同 Python 引擎）；门禁未全绿，不得宣称已验证准确。</p>
+<div class="warn">命卦公式未经外部权威对照（G9未绿）。命卦 4 例仅 Skill 单实现，Calc 全库无命卦 / 八宅，无法交叉核对（报告 §3.3、INC-5）。</div>
 <div class="seg" role="group" aria-label="示例选择器" id="mingua-seg"><!-- 由数据层渲染 --></div>
-<div class="card"><p class="small">演示数据 · 出生日期为示例</p><h2 id="mg-title">命卦：1 坎 ｜ 东四命</h2><p id="mg-case" class="small">男 1990-07-01</p>
+<div class="card"><h2>自定义命卦</h2>
+<label for="mg-birth">出生日期</label><input type="date" id="mg-birth">
+<label for="mg-birth-time">出生时刻（可选，立春日出生请填）</label><input type="time" id="mg-birth-time">
+<span class="flabel">性别</span><div class="radio-row" role="radiogroup" aria-label="命卦性别"><label><input type="radio" name="mg-gender" value="男"> 男</label><label><input type="radio" name="mg-gender" value="女"> 女</label></div>
+<p class="err" id="mg-error" hidden></p>
+<button type="button" class="btn" id="btn-mg-compute">计算命卦</button></div>
+<div class="card"><p class="small">示例与自定义均由前端引擎计算（立春分年按精确时刻）</p><h2 id="mg-title">命卦：1 坎 ｜ 东四命</h2><p id="mg-case" class="small">男 1990-07-01</p><p class="warn" id="mg-boundary" hidden></p>
 <table aria-label="四吉四凶方位表"><thead><tr><th>类别</th><th>方位名</th><th>方位</th></tr></thead><tbody id="mg-table"></tbody></table>
 <p>四吉：生气、延年、天医、伏位　　四凶：祸害、六煞、五鬼、绝命</p></div>
 <div class="card"><h2>八宅小九宫（只标吉凶名）</h2>
 <p class="small">方位与九宫盘一致：坎北在上、离南在下，中宫居中。点宫查看该方位的吉凶名。</p>
 <div class="mini9" id="mini9" role="grid" aria-label="八宅小九宫"></div>
 <p id="mini9-detail" aria-live="polite">请点小九宫任一宫查看。</p>
-<p class="note">本页四吉四凶方照 REPORT §3.3 表抄录。东西四宅、命宅匹配的完整八宅内容，待断语库建成后补充。</p></div>
-<div class="note">本页只展示命卦与四吉四凶方位，不作具体宜忌断语；凡不确定的写“待断语库建成后补充”。</div>
+<div id="mg-detail"><p>请点小九宫任一宫查看该方位断语。</p></div></div>
+<div class="note">本页展示命卦、四吉四凶方位与断语库匹配条目（bazhai.json 以命卦数 + 游年名匹配）；命卦公式未经外部权威对照（G9未绿），不作宜忌结论。</div>
 <div class="btnrow"><a class="btn secondary" href="#/flying-stars">返回九宫盘</a><a class="btn" href="#/report">查看解读报告 ›</a></div>
 </section>
 
@@ -135,9 +159,9 @@
 <section class="page" id="page-compass" aria-labelledby="h-cp">
 <a class="backlink" href="#/flying-stars">‹ 返回九宫盘</a>
 <h1 id="h-cp">罗盘</h1>
-<p class="demo">原型演示数据，非真实排盘结果。</p>
+<p class="demo">24 山数据由前端引擎计算；罗盘组件接入验证 G10 未绿，不作实地定向依据。</p>
 <p class="warn-red">不作实地定向依据</p>
-<div class="warn">本页只展示，不做真实定向。罗盘不含任何风水排盘计算，各层数据全部由调用方自备；24 山与计算层输出逐山一致待验证（报告 §6 G10 未绿）。</div>
+<div class="warn">本页只展示，不做真实定向。24 山名称、中心度与宫位由前端引擎计算；罗盘组件接入验证 G10 未绿（报告 §6）。</div>
 <p>原型罗盘不调用硬件指南针，不用于实地定向。</p>
 <div class="compass-wrap">
 <svg id="compass-svg" viewBox="0 0 400 400" role="img" aria-label="三层罗盘：外环24山，中环八卦，内环九星，可拖动旋转">
@@ -162,7 +186,7 @@
 <p id="compass-mtn-detail" aria-live="polite">请点任一山查看对应宫位。</p>
 <div class="mini9" id="compass-mini9" aria-label="点选联动小九宫"></div></div>
 <div class="card"><h2>罗盘各层</h2><p>[待填入：罗盘各层名称与内容 — 由计算层自备后填入]</p>
-<p>罗盘 24 山与计算层输出逐山一致待验证（报告 §6 G10 未绿）。本页不做真实定向。</p>
+<p>罗盘组件接入验证 G10 未绿。本页不做真实定向。</p>
 <p>罗盘渲染组件：FengShuiCompass（Vue 3 + TypeScript，MIT），只作渲染，不含任何风水排盘计算。</p>
 <p class="small">演示展示，非真实定向结果</p></div>
 <div class="btnrow"><a class="btn secondary" href="#/flying-stars">返回九宫盘</a></div>
@@ -172,41 +196,41 @@
 <section class="page" id="page-date" aria-labelledby="h-date">
 <a class="backlink" href="#/flying-stars">‹ 返回九宫盘</a>
 <h1 id="h-date">择日</h1>
-<p class="demo">原型演示数据，非真实排盘结果。</p>
-<div class="warn">择日与单日历法强依赖第三方 lunar_python；缺依赖时单日信息不可用，并明确报错提示（报告 §1.1、F-6）。11 类事项名称清单待核对，本页不编造事项名称与打分。</div>
-<div class="card"><h2>单日通书</h2><p class="small">演示数据 · 单日信息为占位</p>
+<p class="demo">前端引擎真实计算（口径同 Python 引擎）；门禁未全绿，不得宣称已验证准确。</p>
+<div class="warn">单日历法按 almanac.py 计算：立春分年、节气时刻、节气月、流年/流月紫白。almanac.py 不提供宜忌与事项打分；11 类事项名称清单待核对，本页不编造事项名称与打分。</div>
+<div class="card"><h2>单日通书</h2><p class="small">按 almanac.py 计算历法事实；节气表覆盖 1900–2100 年，表外明确提示不可用。</p>
 <label for="almanac-date">日期</label><input type="date" id="almanac-date" placeholder="请选择日期">
-<p>[待填入：单日通书信息 — 依赖 lunar_python，缺依赖时单日信息不可用并明确提示]</p>
+<label for="almanac-time">时刻（可选）</label><input type="time" id="almanac-time">
 <button type="button" class="btn secondary" id="btn-almanac">查询单日通书</button>
-<p id="almanac-out" aria-live="polite"></p></div>
+<div id="almanac-out" aria-live="polite"></div></div>
 <div class="card"><h2>事项筛选</h2><p>11 类事项筛选</p>
 <div class="btnrow"><button type="button" class="btn" id="btn-zeri">选择事项</button></div>
-<p id="zeri-out" aria-live="polite">[待核对：11 类事项名称清单 — 需查 Skill zeri.py / almanac.py 原文后补]</p></div>
+<div id="zeri-out" aria-live="polite"><p>[待核对：11 类事项名称清单 — 需查 Skill zeri.py / almanac.py 原文后补]</p></div></div>
 <div class="card"><h2>节气提示</h2>
 <p>立春 2026-02-04 04:02:08（lunar_python 口径，与香港天文台差 +8 秒）</p>
-<p>本原型节气展示用 lunar_python 口径，不用 Calc 偏早的 Meeus 值。</p>
-<div class="warn">提示：Skill 按日翻年，立春当日 00:00–04:02 约 4 小时窗口可能错划一年，原型里要提示。立春当日凌晨出生者，年份划分请以精确时刻复核。</div></div>
-<p class="note">本页只有单日通书 + 事项筛选入口，无完整通书日历与择日月历（Skill 路线图未完成，报告 §2.2）。</p>
-<p class="note">未装 lunar_python 时：单日查询直接失败并提示安装；命卦降级为 2 月 4 日近似立春（CLI 明确标注）。属有提示的退化，不是静默错误（报告 F-6）。</p>
+<p>节气时刻用 lunar_python 口径节气表，不用 Calc 偏早的 Meeus 值；立春分年按精确时刻判定。</p></div>
+<p class="note">本页提供单日历法计算 + 事项总数断语匹配，无完整通书日历与择日月历（Skill 路线图未完成，报告 §2.2）。</p>
+<p class="note">节气表外年份（1900 年前 / 2100 年后）：单日查询明确提示不可用，不做近似降级。</p>
 </section>
 
 <!-- P7 解读 -->
 <section class="page" id="page-report" aria-labelledby="h-rp">
 <a class="backlink" href="#/home">‹ 返回总览</a>
 <h1 id="h-rp">解读 / 报告</h1>
-<p class="demo">原型演示数据，非真实排盘结果。</p>
-<div class="warn">本页解读文案只能写基于已核对格局的通用表述，不编造具体断语、吉凶分数、财运预测。凡不确定的写“待断语库建成后补充”。断语库没有任何现成开源可用，必须自建（报告 §4、§5.5）。</div>
+<p class="demo">前端引擎真实计算（口径同 Python 引擎）；门禁未全绿，不得宣称已验证准确。</p>
+<div class="warn">本页断语全部来自断语库（data/library/，共 206 条）以 combination 匹配；待核对条目带「待核对」标记，verified 条目显示来源。不编造断语、吉凶分数与财运预测。</div>
 <div class="seg" role="group" aria-label="盘选择器" id="report-seg"><!-- 由数据层渲染 --></div>
-<div id="report-a2-warn" hidden><p class="warn-red">山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决</p></div>
-<div class="card"><p class="small">演示数据 · 解读文案为通用表述，非具体断语</p><h2>免费区</h2><p id="report-summary"></p>
+<div id="report-a2-warn" hidden><p class="warn-red">山星按 G6 裁决的 Skill 口径计算，Calc 反向算法已禁用</p></div>
+<div class="card"><p class="small">断语来自断语库匹配；待核对条目带「待核对」标记</p><h2>免费区</h2><p id="report-summary"></p>
+<h3>格局断语</h3><div id="report-patterns"></div>
 <h3>逐宫解读</h3><div id="report-palaces"></div></div>
-<div class="card"><h2>吉凶与建议</h2><p>吉凶与建议，待断语库建成后补充。断语库须逐条标注古籍出处与流派，抽查可追溯到原文（报告 §6 G11）。</p></div>
+<div class="card"><h2>吉凶与建议</h2><p>本页只展示断语库匹配条目，不作吉凶分数与具体建议；断语出处核查 G11 未全绿（130 verified / 76 待核对）。</p></div>
 <div class="card"><p class="small">UI 展示 · 不实现支付</p><h2>解锁完整解读</h2>
 <p>一次付费解锁一盘</p>
-<p>[价格待定 — REPORT 未给出风水定价，不得编造]</p>
+<p>[价格待定]</p>
 <p>本页免费展示格局通用表述；逐宫完整解读为付费解锁内容，范围以断语库建成后为准。</p>
 <div class="btnrow"><button type="button" class="btn" id="btn-unlock">解锁本盘完整解读</button></div>
-<p class="note">只画 UI，不实现支付。一次付费解锁一盘为形态展示，价格待定。</p></div>
+<p class="note">只画 UI，不实现支付。一次付费解锁一盘为形态展示，价格为 [价格待定]。</p></div>
 <div class="btnrow"><a class="btn ghost" href="#/flying-stars">返回九宫盘</a><a class="btn ghost" href="#/terrain">形势峦头 ›</a></div>
 </section>
 
@@ -214,54 +238,37 @@
 <section class="page" id="page-terrain" aria-labelledby="h-ter">
 <a class="backlink" href="#/home">‹ 返回总览</a>
 <h1 id="h-ter">形势峦头</h1>
-<p class="demo">原型演示数据，非真实排盘结果。</p>
-<div class="warn">30 米 DEM 只看大势、看不了小区级结穴；本页不自动判定龙脉吉凶。地形事实以 [待核对] 标注，断语以 [待断语库补充] 标注，不编造具体山水事实。</div>
+<p class="demo">地图与高程为真实接口采样（OpenStreetMap 底图 / OpenTopoData 高程）；峦头结论一律待人工复核。</p>
+<div class="warn">30 米级高程采样只看大势、看不了小区级结穴；本页不自动判定龙脉吉凶。核查清单「依据」栏为落点采样实测值，「结论」一律待人工复核，不编造具体山水事实。</div>
 <div class="card"><h2>当前演示盘</h2>
 <div class="seg" role="group" aria-label="演示盘切换器" id="terrain-seg"><!-- 由数据层渲染（仅 A1 / A3，不含 A2） --></div>
 <p id="terrain-ctx-title"><strong>当前演示盘：A1 · 八运坐子向午</strong></p>
 <p id="terrain-ctx-pattern">格局：双星到向（REPORT §3.2 已核对）</p>
 <p>2026 年流年：中宫 1（一白贪狼）；太岁南（午山）、岁破北（子山）、三煞北（亥子丑）、五黄南、二黑西北（REPORT §3.4 已核对）</p>
 <p class="small">演示盘只提供理气上下文；本页地形事实不在 REPORT 中，一律写 [待核对]。</p></div>
-<div class="card"><h2>地址 / 坐标（演示）</h2>
-<label for="terrain-addr">地址</label>
-<input type="text" id="terrain-addr" placeholder="请输入地址（演示，不调用真实地图接口）" autocomplete="off">
+<div class="card"><h2>落点坐标</h2>
+<label for="terrain-addr">地址（仅作记录）</label>
+<input type="text" id="terrain-addr" placeholder="地址仅作记录，本页不做地址转坐标" autocomplete="off">
 <label for="terrain-lat">纬度</label>
-<input type="text" id="terrain-lat" placeholder="请输入纬度（演示）" inputmode="decimal" autocomplete="off">
+<input type="text" id="terrain-lat" placeholder="例如 40.040000" inputmode="decimal" autocomplete="off">
 <label for="terrain-lng">经度</label>
-<input type="text" id="terrain-lng" placeholder="请输入经度（演示）" inputmode="decimal" autocomplete="off">
+<input type="text" id="terrain-lng" placeholder="例如 116.210000" inputmode="decimal" autocomplete="off">
 <div class="btnrow"><button type="button" class="btn" id="btn-terrain-locate">定位查看地形</button></div>
-<p class="small">演示：不调用真实地图接口，不做真实地理编码。</p></div>
-<div class="card"><h2>地形示意图</h2>
-<p class="note"><strong>示意图，非真实地形。</strong>等高线、山脊线与水系均为示意画法，不代表任何真实地点。</p>
-<div class="terrain-map">
-<svg viewBox="0 0 560 360" role="img" aria-label="示意地形图：等高线、疑似山脊线与水系，均为示意，非真实地形">
-<rect x="0" y="0" width="560" height="360" style="fill:var(--card)"/>
-<g fill="none" style="stroke:var(--gold)" stroke-width="1" opacity=".7">
-<ellipse cx="280" cy="180" rx="250" ry="150"/>
-<ellipse cx="280" cy="180" rx="200" ry="115"/>
-<ellipse cx="280" cy="180" rx="150" ry="85"/>
-<ellipse cx="280" cy="180" rx="100" ry="55"/>
-<ellipse cx="150" cy="110" rx="70" ry="45"/>
-<ellipse cx="150" cy="110" rx="40" ry="25"/>
-</g>
-<path d="M60 40 L150 110 L240 160 L300 180" fill="none" style="stroke:var(--cinnabar)" stroke-width="2.5" stroke-dasharray="8 5"/>
-<path d="M300 180 C360 220 420 260 500 300" fill="none" style="stroke:var(--pine)" stroke-width="2.5"/>
-<text x="120" y="60" font-size="13" style="fill:var(--cinnabar)">疑似山脊线</text>
-<text x="420" y="250" font-size="13" style="fill:var(--pine)">水系</text>
-<text x="280" y="345" text-anchor="middle" font-size="12" style="fill:var(--ink-soft)">等高线为示意画法</text>
-</svg>
-<button type="button" class="terrain-marker" style="left:24%;top:18%" data-marker="ridge" aria-pressed="false">龙脉疑似走向</button>
-<button type="button" class="terrain-marker" style="left:66%;top:24%" data-marker="shashui" aria-pressed="false">砂水</button>
-<button type="button" class="terrain-marker" style="left:40%;top:38%" data-marker="jiexue" aria-pressed="false">疑似结穴</button>
-<button type="button" class="terrain-marker" style="left:82%;top:44%" data-marker="sha" aria-pressed="false">煞气</button>
-<button type="button" class="terrain-marker" style="left:50%;top:52%" data-marker="mingtang" aria-pressed="false">明堂</button>
-<button type="button" class="terrain-marker" style="left:72%;top:68%" data-marker="caiyun" aria-pressed="false">财运穴位候选区</button>
-<button type="button" class="terrain-marker" style="left:26%;top:76%" data-marker="anshan" aria-pressed="false">案山</button>
-<button type="button" class="terrain-marker" style="left:88%;top:82%" data-marker="mouth" aria-pressed="false">水口</button>
-<button type="button" class="terrain-marker" style="left:14%;top:62%" data-marker="lailong" aria-pressed="false">来龙去脉</button>
-</div>
-<div id="terrain-detail" aria-live="polite"><p>请点上方示意图任一标记查看说明。</p></div></div>
-<div class="card"><h2>形势子项（9 项）</h2>
+<p class="small">点击地图落点，或填写经纬度后点「定位查看地形」；地址栏不发送、不转坐标。</p></div>
+<div class="card"><h2>地图与高程采样</h2>
+<div id="terrain-map" role="application" aria-label="地图：点击落点采样高程"></div>
+<p class="small" id="terrain-map-status" aria-live="polite">地图加载中…</p>
+<p>落点坐标：<span id="terrain-coords">尚未落点</span></p>
+<p>落点高程：<span id="terrain-elevation">尚未采样（点击地图落点后采样）</span></p>
+<p class="small" id="terrain-stats" aria-live="polite"></p>
+<h3>周边高程热力小图（5×5，间距约 250 米）</h3>
+<canvas id="terrain-heatmap" class="terrain-canvas" width="250" height="250" data-rendered="false" role="img" aria-label="周边高程热力小图：尚未采样"></canvas>
+<p class="small">北上南下，中心格为落点；颜色由低（蓝）到高（红）。</p>
+<h3>东西向剖面（过落点）</h3>
+<canvas id="terrain-profile" class="terrain-canvas" width="500" height="160" data-rendered="false" role="img" aria-label="东西向高程剖面：尚未采样"></canvas>
+<p class="small">底图 © OpenStreetMap contributors；高程 OpenTopoData SRTM 30m（免 key 公共接口）。高程接口失败时明示暂不可用，不编造数值。</p></div>
+<div class="card"><h2>峦头核查清单（9 项）</h2>
+<p class="small">「依据」栏由落点采样自动填入实测值；「结论」一律待人工复核，龙脉只标「疑似，须人工复核」。</p>
 <div id="terrain-items"><!-- 9 子项由数据层渲染 --></div>
 </div>
 <div class="card"><h2>人工复核</h2>
@@ -271,22 +278,24 @@
 <label><input type="checkbox" id="chk-jiexue"> 已确认结穴</label>
 <label><input type="checkbox" id="chk-caiyun"> 已确认财运穴位候选区</label>
 </div>
-<p class="small">勾选只做 UI 状态演示，不写后端。</p></div>
+<p class="small">勾选仅记录本页复核状态，不写后端；未经复核的走向只标「疑似」，不进正式报告。</p></div>
 <div class="card"><h2>数据来源</h2>
-<table aria-label="数据来源与免费额度"><thead><tr><th>来源</th><th>免费额度</th><th>用途</th></tr></thead><tbody id="terrain-sources"><!-- 由数据层渲染 --></tbody></table>
-<p class="warn">坐标系提示：高德 GCJ-02 与 DEM WGS-84 直接叠会偏几百米，须服务端换算。</p></div>
+<table class="terrain-sources-table" aria-label="数据来源与免费额度"><thead><tr><th>来源</th><th>免费额度</th><th>用途</th></tr></thead><tbody id="terrain-sources"><!-- 由数据层渲染 --></tbody></table>
+<p class="warn">坐标系提示：本页底图与高程均为 WGS-84；高德（可选，需 key）为 GCJ-02，混用时须服务端换算，直接叠会偏几百米。</p></div>
 <div class="btnrow"><a class="btn ghost" href="#/flying-stars">返回九宫盘</a><a class="btn ghost" href="#/report">查看解读报告</a></div>
 </section>
 </main>
 <nav class="bottomnav" aria-label="底部导航" id="bottomnav">
 <a href="#/home" data-nav="home">总览</a><a href="#/input" data-nav="input">起盘</a><a href="#/flying-stars" data-nav="flying-stars">九宫</a><a href="#/compass" data-nav="compass">罗盘</a><a href="#/report" data-nav="report">报告</a>
 </nav>
-<dialog id="dlg-unlock" aria-labelledby="dlg-unlock-t"><h2 id="dlg-unlock-t">解锁本盘完整解读</h2><p>一次付费解锁一盘</p><p>[价格待定 — REPORT 未给出风水定价，不得编造]</p><p>[支付未实现 — 原型只画 UI，不实现支付]</p><div class="btnrow"><button type="button" class="btn" id="btn-unlock-demo">确认（演示）</button><button type="button" class="btn secondary" data-close>取消</button></div><p id="unlock-result" aria-live="polite"></p></dialog>
-<dialog id="dlg-pattern" aria-labelledby="dlg-pattern-t"><h2 id="dlg-pattern-t">格局说明</h2><p id="pattern-text"></p><p id="pattern-warn" class="warn-red" hidden>山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决。</p><p>[待断语库建成后补充]</p><div class="btnrow"><button type="button" class="btn secondary" data-close>关闭</button></div></dialog>
-<dialog id="dlg-archive" aria-labelledby="dlg-archive-t"><h2 id="dlg-archive-t">我的档案</h2><p class="small">仅 3 个演示档案。点一行切换当前盘并跳转九宫盘。</p><div class="drawer-list" id="archive-list"></div><div class="btnrow"><a class="btn" href="#/input" id="archive-new">+ 新建盘</a><button type="button" class="btn secondary" data-close>关闭</button></div></dialog>
+<dialog id="dlg-unlock" aria-labelledby="dlg-unlock-t"><h2 id="dlg-unlock-t">解锁本盘完整解读</h2><p>一次付费解锁一盘</p><p>[价格待定]</p><p>[支付未实现 — 原型只画 UI，不实现支付]</p><div class="btnrow"><button type="button" class="btn" id="btn-unlock-demo">确认（演示）</button><button type="button" class="btn secondary" data-close>取消</button></div><p id="unlock-result" aria-live="polite"></p></dialog>
+<dialog id="dlg-pattern" aria-labelledby="dlg-pattern-t"><h2 id="dlg-pattern-t">格局说明</h2><p id="pattern-text"></p><p id="pattern-warn" class="warn-red" hidden>山星按 G6 裁决的 Skill 口径计算，Calc 反向算法已禁用。</p><div id="pattern-entries"></div><div class="btnrow"><button type="button" class="btn secondary" data-close>关闭</button></div></dialog>
+<dialog id="dlg-archive" aria-labelledby="dlg-archive-t"><h2 id="dlg-archive-t">我的档案</h2><p class="small">3 个预置算例档案。点一行切换当前盘并跳转九宫盘。</p><div class="drawer-list" id="archive-list"></div><div class="btnrow"><a class="btn" href="#/input" id="archive-new">+ 新建盘</a><button type="button" class="btn secondary" data-close>关闭</button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer>仅供学习参考 · 门禁状态：REPORT §6 12 项中 11 项未绿，0 项可交付，不得对外宣称“已验证准确”。</footer>
+<script src="js/engine.js"></script>
 <script src="js/api.js"></script>
+<script src="js/map.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

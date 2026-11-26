@@ -1,5 +1,5 @@
 /* 风水排盘前端 E2E 冒烟（playwright-skill：getByRole、web-first 断言、禁 waitForTimeout）
- * 覆盖：8 路由切换、盘切换、宫点选/方向键、表单校验、弹窗、形势标记、档案抽屉、
+ * 覆盖：8 路由切换、盘切换、宫点选/方向键、表单校验、弹窗、形势核查清单与地图采样、档案抽屉、
  * 九宫全表逐值核对（27 格 × 运/山/向）、窄屏无横向溢出。
  * 数字期望值照 ALIGNMENT.md §6 附表（REPORT §3.2）转抄。
  */
@@ -22,12 +22,13 @@ test.describe('首页与路由', () => {
   test('首页：演示标注 + 3 档案卡 + A2 警告', async ({ page }) => {
     await gotoPage(page, '#/home');
     await expect(page.locator('#page-home')).toHaveClass(/active/);
-    await expect(page.getByText('原型演示数据，非真实排盘结果。').first()).toBeVisible();
+    await expect(page.getByText('前端引擎真实计算（口径同 Python 引擎）；门禁未全绿，不得宣称已验证准确。').first()).toBeVisible();
     await expect(page.locator('#archive-cards article')).toHaveCount(3);
     await expect(page.locator('#archive-cards')).toContainText('A1 · 八运坐子向午');
     await expect(page.locator('#archive-cards')).toContainText('A3 · 八运坐乾向巽');
     await expect(page.locator('#archive-cards')).toContainText('A2 · 九运坐子向午');
-    await expect(page.locator('#archive-cards')).toContainText('山星口径待《沈氏玄空学》典籍裁决，Calc 该盘有 P0 分歧未解决。');
+    await expect(page.locator('#archive-cards')).toContainText('山星按 G6 裁决的 Skill 口径（五入中借坐山子阴逆飞）；Calc 反向算法已禁用。');
+    await expect(page.locator('#archive-cards')).toContainText('自检：27/27 一致');
     await expect(page.locator('footer')).toContainText('门禁状态：REPORT §6 12 项中 11 项未绿，0 项可交付');
   });
 
@@ -52,7 +53,7 @@ test.describe('首页与路由', () => {
     await expect(page.locator('#a2-warn')).toBeVisible();
     await expect(page.locator('#current-chart')).toContainText('A2 · 九运坐子向午');
     await gotoPage(page, '#/report/A3');
-    await expect(page.locator('#report-summary')).toContainText('A3 格局：旺山旺向。');
+    await expect(page.locator('#report-summary')).toContainText('格局：旺山旺向');
   });
 });
 
@@ -71,12 +72,13 @@ test.describe('九宫盘', () => {
 
   test('A2 红条警告 + 格局弹窗含裁决提示', async ({ page }) => {
     await gotoPage(page, '#/flying-stars/A2');
-    await expect(page.locator('#a2-warn .warn-red')).toContainText('山星口径待《沈氏玄空学》典籍裁决');
-    await expect(page.locator('#chart-consistency')).toContainText('不把两者平均或混用');
+    await expect(page.locator('#a2-warn .warn-red')).toContainText('山星按 G6 裁决的 Skill 口径计算，Calc 反向算法已禁用');
+    await expect(page.locator('#chart-consistency')).toContainText('不展示 Calc 山星值');
     await page.getByRole('button', { name: '查看格局说明' }).click();
     const dlg = page.getByRole('dialog', { name: '格局说明' });
     await expect(dlg).toBeVisible();
-    await expect(dlg).toContainText('格局（Skill 口径）：双星到坐（+ 山星反吟）');
+    await expect(dlg).toContainText('格局：双星到坐');
+    await expect(dlg).toContainText('山星反吟');
     await expect(page.locator('#pattern-warn')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(dlg).toBeHidden();
@@ -87,8 +89,9 @@ test.describe('九宫盘', () => {
     await gotoPage(page, '#/flying-stars');
     const cell = page.locator('#grid9').getByRole('gridcell', { name: /离宫 南，运星3，山星8，向星8/ });
     await cell.click();
-    await expect(page.locator('#palace-detail')).toContainText('离宫（南）：运星 3、山星 8、向星 8。');
-    await expect(page.locator('#palace-detail')).toContainText('[待断语库建成后补充]');
+    await expect(page.locator('#palace-detail')).toContainText('离宫（南）：运星 3');
+    await expect(page.locator('#palace-detail')).toContainText('山星 8');
+    await expect(page.locator('#palace-detail')).toContainText('FS-81');
     await expect(page.locator('#palace-rows .palace-row.sel')).toContainText('离宫');
     await cell.focus();
     await page.keyboard.press('ArrowRight');
@@ -97,21 +100,23 @@ test.describe('九宫盘', () => {
     await expect(page.locator('#grid9').getByRole('gridcell', { name: /乾宫/ })).toBeFocused();
   });
 
-  test('流年切换：2026 全表 / 2025 只给中宫星', async ({ page }) => {
+  test('流年切换：任意年份全表 + 自检面板 27/27', async ({ page }) => {
     await gotoPage(page, '#/flying-stars');
     await expect(page.locator('#annual-out')).toContainText('中 1、乾 2、兑 3、艮 4、离 5、坎 6、坤 7、震 8、巽 9');
     await page.locator('#year-seg').getByRole('button', { name: '2025' }).click();
-    await expect(page.locator('#annual-out')).toContainText('2025 年流年：中宫 2。');
-    await expect(page.locator('#annual-out')).toContainText('其余宫位流年分布待核对');
+    await expect(page.locator('#annual-center')).toContainText('中宫 2');
+    await expect(page.locator('#annual-out')).toContainText('分布：中 2、乾 3、兑 4、艮 5、离 6、坎 7、坤 8、震 9、巽 1');
     await page.locator('#year-seg').getByRole('button', { name: '2024' }).click();
-    await expect(page.locator('#annual-out')).toContainText('2024 年流年：中宫 3。');
+    await expect(page.locator('#annual-center')).toContainText('中宫 3');
+    await expect(page.locator('#selfcheck-summary')).toContainText('A1（八运坐子）：27/27 一致');
+    await expect(page.locator('#selfcheck-summary')).toContainText('A2（九运坐子）：27/27 一致');
   });
 });
 
 test.describe('命卦 / 八宅', () => {
   test('4 例切换 + 四吉四凶表', async ({ page }) => {
     await gotoPage(page, '#/bazhai');
-    await expect(page.locator('#page-bazhai .warn')).toContainText('命卦公式与外部权威口径的对照未验证');
+    await expect(page.locator('#page-bazhai .warn').first()).toContainText('命卦公式未经外部权威对照（G9未绿）');
     await page.locator('#mingua-seg').getByRole('button', { name: '男 1985-02-20' }).click();
     await expect(page.locator('#mg-title')).toContainText('命卦：6 乾 ｜ 西四命');
     await expect(page.locator('#mg-table')).toContainText('生气');
@@ -136,49 +141,50 @@ test.describe('起盘输入', () => {
     await page.getByRole('button', { name: '开始排盘' }).click();
     await expect(page.locator('#form-error')).toBeVisible();
     await expect(page.locator('#form-error')).toContainText('请补全必填项');
-    await expect(page.locator('#err-year')).toBeVisible();
-    await expect(page.locator('#err-birth')).toBeVisible();
-    await expect(page.locator('#err-gender')).toBeVisible();
+    await expect(page.locator('#err-mtn')).toBeVisible();
+    await expect(page.locator('#err-year')).toBeHidden();
   });
 
   test('年份/度数校验：1900–2043 与 0–360', async ({ page }) => {
     await gotoPage(page, '#/input');
     await page.locator('#mtn-grid').getByRole('button', { name: '子' }).click();
-    await page.getByLabel('建造 / 入住年份').fill('1899');
+    await page.locator('#page-input').getByLabel('建造 / 入住年份').fill('1899');
     await page.getByRole('button', { name: '开始排盘' }).click();
     await expect(page.locator('#err-year')).toBeVisible();
-    await page.getByLabel('建造 / 入住年份').fill('2008');
-    await page.getByLabel('度数（0–360，不含 360）').fill('360');
+    await page.locator('#page-input').getByLabel('建造 / 入住年份').fill('2008');
+    await page.locator('#page-input').getByLabel('度数（0–360，不含 360）').fill('360');
     await expect(page.locator('#err-degree')).toBeVisible();
   });
 
   test('兼向提示：352.5° 距下侧边界 ≤1.5°', async ({ page }) => {
     await gotoPage(page, '#/input');
-    await page.getByLabel('度数（0–360，不含 360）').fill('352.5');
-    await expect(page.locator('#jianxiang')).toContainText('接近兼向，请核对实测度数。');
+    await page.locator('#page-input').getByLabel('度数（0–360，不含 360）').fill('352.5');
+    await expect(page.locator('#jianxiang')).toContainText('接近子/壬交界');
+    await expect(page.locator('#jianxiang')).toContainText('兼向超过 3°');
   });
 
-  test('朝向换算：午 → 坐子 + 填表提交跳转 A1', async ({ page }) => {
+  test('朝向换算：午 → 坐子 + 填表提交真实计算', async ({ page }) => {
     await gotoPage(page, '#/input');
     await page.getByRole('button', { name: '我只有朝向，帮我换算' }).click();
     await page.locator('#facing-select').selectOption('午');
     await expect(page.locator('#facing-result')).toContainText('已按朝向“午”换算为坐山“子”。');
-    await expect(page.getByLabel('度数（0–360，不含 360）')).toHaveValue('0');
-    await page.getByLabel('建造 / 入住年份').fill('2008');
-    await page.getByLabel('出生日期').fill('1990-07-01');
-    await page.getByRole('radio', { name: '男' }).check();
+    await expect(page.locator('#page-input').getByLabel('度数（0–360，不含 360）')).toHaveValue('0');
+    await page.locator('#page-input').getByLabel('建造 / 入住年份').fill('2008');
+    await page.locator('#page-input').getByLabel('出生日期（可选，与性别成对填写）').fill('1990-07-01');
+    await page.locator('#page-input').getByRole('radio', { name: '男' }).check();
     await page.getByRole('button', { name: '开始排盘' }).click();
-    await expect(page).toHaveURL(/#\/flying-stars\/A1/);
-    await expect(page.getByRole('status')).toContainText('演示：不做真实计算，已跳转九宫盘（示例盘 A1）');
+    await expect(page).toHaveURL(/#\/flying-stars/);
+    await expect(page.getByRole('status')).toContainText('已计算：八运坐子向午，格局 双星到向');
+    await expect(page.locator('#current-chart')).toContainText('八运坐子向午');
   });
 
   test('清空表单复位', async ({ page }) => {
     await gotoPage(page, '#/input');
     await page.locator('#mtn-grid').getByRole('button', { name: '子' }).click();
-    await page.getByLabel('建造 / 入住年份').fill('2008');
+    await page.locator('#page-input').getByLabel('建造 / 入住年份').fill('2008');
     await page.getByRole('button', { name: '清空表单' }).click();
-    await expect(page.getByLabel('建造 / 入住年份')).toHaveValue('');
-    await expect(page.getByLabel('度数（0–360，不含 360）')).toHaveValue('');
+    await expect(page.locator('#page-input').getByLabel('建造 / 入住年份')).toHaveValue('');
+    await expect(page.locator('#page-input').getByLabel('度数（0–360，不含 360）')).toHaveValue('');
     await expect(page.locator('#mtn-grid button[aria-pressed="true"]')).toHaveCount(0);
   });
 });
@@ -206,16 +212,17 @@ test.describe('罗盘', () => {
 });
 
 test.describe('择日', () => {
-  test('未选日期提示 + 已选仍显示占位 + 事项占位', async ({ page }) => {
+  test('未选日期提示 + 单日真实计算 + 事项断语匹配', async ({ page }) => {
     await gotoPage(page, '#/date');
     await page.getByRole('button', { name: '查询单日通书' }).click();
     await expect(page.locator('#almanac-out')).toContainText('请先选择日期。');
     await page.locator('#almanac-date').fill('2026-02-04');
     await page.getByRole('button', { name: '查询单日通书' }).click();
-    await expect(page.locator('#almanac-out')).toContainText('待填入：单日通书信息');
+    await expect(page.locator('#almanac-out')).toContainText('立春分年：2025 年');
+    await expect(page.locator('#almanac-out')).toContainText('下一节气：立春 2026-02-04 04:02:08');
     await page.getByRole('button', { name: '选择事项' }).click();
-    await expect(page.locator('#zeri-out')).toContainText('待核对：11 类事项名称清单');
-    await expect(page.getByRole('status')).toContainText('11 类事项名称清单待核对');
+    await expect(page.locator('#zeri-out')).toContainText('择日共 11 类事项筛选');
+    await expect(page.locator('#zeri-out')).toContainText('11 类事项名称清单待核对');
   });
 });
 
@@ -223,40 +230,51 @@ test.describe('解读 / 报告', () => {
   test('A2 报告红条 + 免费区摘要 + 解锁弹窗只画 UI', async ({ page }) => {
     await gotoPage(page, '#/report/A2');
     await expect(page.locator('#report-a2-warn')).toBeVisible();
-    await expect(page.locator('#report-summary')).toContainText('A2 格局（Skill 口径）：双星到坐（+ 山星反吟）。山星口径待《沈氏玄空学》典籍裁决');
-    await expect(page.locator('#report-palaces')).toContainText('中宫：[待断语库建成后补充]');
-    await expect(page.locator('#page-report')).toContainText('[价格待定 — REPORT 未给出风水定价，不得编造]');
+    await expect(page.locator('#report-summary')).toContainText('格局：双星到坐');
+    await expect(page.locator('#report-summary')).toContainText('山星反吟');
+    await expect(page.locator('#report-palaces')).toContainText('FS-50');
+    await expect(page.locator('#page-report')).toContainText('[价格待定]');
     await page.getByRole('button', { name: '解锁本盘完整解读' }).click();
     const dlg = page.getByRole('dialog', { name: '解锁本盘完整解读' });
     await expect(dlg).toBeVisible();
     await expect(dlg).toContainText('[支付未实现 — 原型只画 UI，不实现支付]');
     await page.getByRole('button', { name: '确认（演示）' }).click();
-    await expect(page.locator('#unlock-result')).toContainText('[支付未实现 — 原型只画 UI，不实现支付]');
+    await expect(page.locator('#unlock-result')).toContainText('[支付未实现 — 本页只展示解锁形态，不实现支付]');
     await page.keyboard.press('Escape');
     await expect(dlg).toBeHidden();
     await expect(page.getByRole('button', { name: '解锁本盘完整解读' })).toBeFocused();
   });
+
+  test('格局断语算例专属条目不套用到其他盘', async ({ page }) => {
+    await gotoPage(page, '#/report/A1');
+    await expect(page.locator('#report-patterns')).toContainText('FS-93');
+    await gotoPage(page, '#/input');
+    await page.locator('#mtn-grid').getByRole('button', { name: '子' }).click();
+    await page.locator('#yun-select').selectOption('1');
+    await page.getByRole('button', { name: '开始排盘' }).click();
+    await expect(page).toHaveURL(/#\/flying-stars/);
+    await expect(page.locator('#current-chart')).toContainText('一运坐子向午');
+    await page.evaluate(() => { location.hash = '#/report'; });
+    await expect(page.locator('#report-summary')).toContainText('格局：双星到向');
+    await expect(page.locator('#report-patterns')).not.toContainText('FS-93');
+    await expect(page.locator('#report-patterns')).toContainText('该格局断语库无匹配条目');
+  });
 });
 
 test.describe('形势峦头', () => {
-  test('9 标记点击联动详情 + 9 子项齐全', async ({ page }) => {
+  test('核查清单 9 项：依据/结论齐全 + 红线文案', async ({ page }) => {
     await gotoPage(page, '#/terrain');
-    await expect(page.locator('#terrain-items .terrain-item')).toHaveCount(9);
-    const markers = [
-      ['龙脉疑似走向', '龙脉疑似走向'], ['来龙去脉', '来龙去脉'],
-      ['砂水', '砂水'], ['疑似结穴', '疑似结穴'], ['煞气', '煞气'],
-      ['明堂', '明堂'], ['财运穴位候选区', '财运穴位候选区'],
-      ['案山', '案山'], ['水口', '水口'],
-    ];
-    for (const [name] of markers) {
-      await page.locator('.terrain-map').getByRole('button', { name, exact: true }).click();
-      await expect(page.locator('#terrain-detail')).not.toContainText('请点上方示意图任一标记查看说明。');
+    const items = page.locator('#terrain-items .terrain-item');
+    await expect(items).toHaveCount(9);
+    for (let i = 0; i < 9; i++) {
+      await expect(items.nth(i)).toContainText('依据：');
+      await expect(items.nth(i)).toContainText('结论：');
+      await expect(items.nth(i)).toContainText('尚未落点采样');
     }
-    await page.locator('.terrain-map').getByRole('button', { name: '水口', exact: true }).click();
-    await expect(page.locator('#terrain-detail')).toContainText('水口：疑似水口，须人工复核确认。');
-    await expect(page.locator('#terrain-detail')).toContainText('[待核对]');
+    await expect(items.first().locator('.badge')).toContainText('疑似，须人工复核');
+    await expect(page.locator('#terrain-conclusion-ridge')).toContainText('疑似，须人工复核');
+    await expect(page.locator('#terrain-conclusion-jiexue')).toContainText('待人工复核');
     await expect(page.locator('#terrain-items')).toContainText('做不了：30 米 DEM 看不了小区级结穴');
-    await expect(page.locator('#terrain-items .terrain-item').first().locator('.badge')).toContainText('疑似，须人工复核');
     await expect(page.locator('#terrain-items')).toContainText('不编位置、分数、价格');
     await expect(page.locator('#terrain-items')).toContainText('不编具体煞形与吉凶');
   });
@@ -270,15 +288,141 @@ test.describe('形势峦头', () => {
     await expect(page.locator('#terrain-seg')).not.toContainText('A2');
   });
 
-  test('人工复核复选框 + 定位按钮只 toast', async ({ page }) => {
+  test('人工复核复选框 + 数据来源含地图接口', async ({ page }) => {
     await gotoPage(page, '#/terrain');
     await page.getByRole('checkbox', { name: '已确认主脉' }).check();
     await expect(page.getByRole('checkbox', { name: '已确认主脉' })).toBeChecked();
-    await page.getByRole('button', { name: '定位查看地形' }).click();
-    await expect(page.getByRole('status')).toContainText('演示：不调用真实地图接口');
     await expect(page.locator('#terrain-sources')).toContainText('高德');
     await expect(page.locator('#terrain-sources')).toContainText('Copernicus DEM GLO-30');
     await expect(page.locator('#terrain-sources')).toContainText('OpenTopography');
+    await expect(page.locator('#terrain-sources')).toContainText('OpenStreetMap');
+    await expect(page.locator('#terrain-sources')).toContainText('OpenTopoData');
+  });
+
+  /* 地图采样：Leaflet CDN 在测试环境可能被拦，用 route 拦截 CDN 返回本地 stub
+   * （只实现 js/map.js 用到的 L.map / tileLayer / circleMarker 最小面），
+   * 瓦片请求直接 abort；OpenTopoData 用 route 返回固定高程（100 + 序号，中心点 112）。 */
+  const LEAFLET_STUB = `
+window.L = {
+  map: function (id) {
+    var el = document.getElementById(id);
+    var m = {
+      _click: null,
+      setView: function () { return m; },
+      on: function (ev, fn) { if (ev === 'click') m._click = fn; return m; },
+      invalidateSize: function () { return m; },
+    };
+    if (el) el.classList.add('leaflet-container');
+    window.__terrainStubMap = m;
+    return m;
+  },
+  tileLayer: function () {
+    var layer = {
+      _tileerror: null,
+      addTo: function () { return layer; },
+      on: function (ev, fn) { if (ev === 'tileerror') layer._tileerror = fn; return layer; },
+    };
+    window.__terrainStubTileLayer = layer;
+    return layer;
+  },
+  circleMarker: function (latlng) {
+    var mk = {
+      latlng: latlng,
+      addTo: function () { window.__terrainStubMarker = latlng; return mk; },
+      setLatLng: function (ll) { mk.latlng = ll; window.__terrainStubMarker = ll; return mk; },
+    };
+    return mk;
+  },
+};
+window.__terrainStubClick = function (lat, lon) {
+  if (window.__terrainStubMap && window.__terrainStubMap._click) {
+    window.__terrainStubMap._click({ latlng: { lat: lat, lng: lon } });
+  }
+};
+window.__terrainStubTileError = function () {
+  if (window.__terrainStubTileLayer && window.__terrainStubTileLayer._tileerror) {
+    window.__terrainStubTileLayer._tileerror({});
+  }
+};
+`;
+
+  async function stubLeaflet(page) {
+    await page.route('**/leaflet.css', (route) => route.fulfill({ contentType: 'text/css', body: '' }));
+    await page.route('**/leaflet.js', (route) => route.fulfill({ contentType: 'text/javascript', body: LEAFLET_STUB }));
+    await page.route('**/tile.openstreetmap.org/**', (route) => route.abort());
+  }
+
+  async function stubElevationSuccess(page) {
+    await page.route('**/api.opentopodata.org/**', async (route) => {
+      const url = new URL(route.request().url());
+      const locs = (url.searchParams.get('locations') || '').split('|').filter(Boolean);
+      const results = locs.map((s, i) => {
+        const parts = s.split(',').map(Number);
+        return { dataset: 'srtm30m', elevation: 100 + i, location: { lat: parts[0], lng: parts[1] } };
+      });
+      await route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ status: 'OK', results }) });
+    });
+  }
+
+  test('地图落点采样成功：经纬度/高程/热力图/依据出现', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
+    await expect(page.locator('#terrain-coords')).toContainText('40.040000');
+    await expect(page.locator('#terrain-coords')).toContainText('116.210000');
+    await expect(page.locator('#terrain-elevation')).toContainText('112.0');
+    await expect(page.locator('#terrain-stats')).toContainText('最高 124.0');
+    await expect(page.locator('#terrain-stats')).toContainText('最低 100.0');
+    await expect(page.locator('#terrain-stats')).toContainText('高差 24.0');
+    await expect(page.locator('#terrain-heatmap')).toBeVisible();
+    await expect(page.locator('#terrain-heatmap')).toHaveAttribute('data-rendered', 'true');
+    await expect(page.locator('#terrain-profile')).toHaveAttribute('data-rendered', 'true');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('112.0');
+    await expect(page.locator('#terrain-conclusion-ridge')).toContainText('疑似，须人工复核');
+    await expect(page.locator('#terrain-basis-jiexue')).toContainText('结穴须人工复核');
+    await page.evaluate(() => window.__terrainStubClick(40.05, 116.22));
+    await expect(page.locator('#terrain-coords')).toContainText('40.050000');
+    await expect(page.locator('#terrain-coords')).toContainText('116.220000');
+    const markerPos = await page.evaluate(() => window.__terrainStubMarker);
+    expect(markerPos).toEqual([40.05, 116.22]);
+  });
+
+  test('高程接口失败：明示暂不可用且无编造数值，落点仍可用', async ({ page }) => {
+    await stubLeaflet(page);
+    await page.route('**/api.opentopodata.org/**', (route) => route.fulfill({ status: 500, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'error' }));
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
+    await expect(page.locator('#terrain-elevation')).toContainText('高程接口暂不可用');
+    await expect(page.locator('#terrain-coords')).toContainText('40.040000');
+    await expect(page.locator('#terrain-heatmap')).toHaveAttribute('data-rendered', 'false');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('高程接口暂不可用');
+    const elevText = await page.locator('#terrain-elevation').textContent();
+    expect(elevText).not.toMatch(/\d+(\.\d+)?\s*米/);
+  });
+
+  test('瓦片加载失败：降级提示出现', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.evaluate(() => window.__terrainStubTileError());
+    await expect(page.locator('#terrain-map-status')).toContainText('瓦片加载失败');
+  });
+
+  test('Leaflet CDN 失败：经纬度定位采样仍可用', async ({ page }) => {
+    await page.route('**/leaflet.css', (route) => route.fulfill({ contentType: 'text/css', body: '' }));
+    await page.route('**/leaflet.js', (route) => route.abort());
+    await stubElevationSuccess(page);
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map-status')).toContainText('地图组件加载失败');
+    await page.locator('#terrain-lat').fill('40.040000');
+    await page.locator('#terrain-lng').fill('116.210000');
+    await page.getByRole('button', { name: '定位查看地形' }).click();
+    await expect(page.locator('#terrain-elevation')).toContainText('112.0');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('112.0');
   });
 });
 

@@ -1,129 +1,294 @@
 /* ============================================================================
  * 风水排盘 · 引擎 API 层（js/api.js）
  * ----------------------------------------------------------------------------
- * 本文件只定义接口约定 + 本地演示数据适配器，不实现后端调用。
- * 完整约定见 API_CONTRACT.md。UI 代码（js/app.js）只通过 EngineAPI 拿数，
- * 不直接读 data/fengshui-data.json，不直接写盘数。
+ * UI（js/app.js）只通过本层拿数：盘数由 js/engine.js（Python 引擎的 JS 移植）
+ * 真实计算；断语由 data/library/ 四个 JSON 的前端副本以 combination 匹配；
+ * 形势峦头演示数据仍读 data/fengshui-data.json（terrain 部分，本轮不改其逻辑）。
  *
- * 适配器：
- *  - LocalDataAdapter（当前唯一实现）：读 data/fengshui-data.json，
- *    引擎就绪前作数据源；A2 山星只取 mountain_star_skill（Skill 口径），
- *    不混用、不平均（INC-1）。
- *  - HttpEngineAdapter（待引擎就绪后实现）：按 API_CONTRACT.md 的
- *    REST 约定调后端；实现后只需把 createEngineClient 的 adapter 换掉，
- *    UI 代码不用改。
+ * 数据文件：
+ *  - data/fengshui-data.json   形势演示数据 + 占位文案（盘数部分已不再使用）
+ *  - data/presets.json         A1/A2/A3 预置算例期望值（REPORT §3.2 三表）
+ *  - data/library/*.json       data/library/ 四个断语 JSON 的逐字节副本
+ *                              （来源：~/workspace/fengshui-system-staging/data/library/；
+ *                               共 206 条，verified 130 / 待核对 76，本层不改其内容）
+ * 断语匹配规则（以 combination 为准，不现编断语）：
+ *  - flying_star：combination.mountain_star == 山星 且 facing_star == 向星
+ *  - pattern：combination.pattern 与引擎格局名对应（见 matchPatterns 的映射注）；
+ *    combination.case 为具体算例（A1/A2/A3）时还须与当前盘的元运/坐山/向首一致，
+ *    不把算例专属断语套到其他盘上
+ *  - bazhai：combination.ming_gua == 命卦数 且 auspicious_direction == 游年名
+ *  - nine_star/annual：combination.star（+ 2026 年须 annual_position_2026/palace 相符；
+ *    annual 条目另须 combination.year == 查询年）
+ *  - zeri：combination.solar_term == 节气名，或 combination.topic 命中查询主题
+ * 无匹配时返回空数组，UI 明示“断语库无匹配条目”，不编造。
  * ========================================================================== */
 'use strict';
 
-/** 接口约定版本（与 API_CONTRACT.md 同步）。 */
-const API_CONTRACT_VERSION = '0.1.0-draft';
+const API_CONTRACT_VERSION = '0.2.0-js-engine';
 
-/**
- * EngineAPI 接口（UI 唯一依赖面）：
- *  getMeta()            -> { title, date, source, notes[] }
- *  getDemoLabel()       -> string
- *  getGridOrder()       -> string[]  九宫格子顺序（北上南下）
- *  getPalaceDirectionCn()-> { 宫名: 方位中文 }
- *  getCharts()          -> { A1, A3, A2 }，每盘 { id, yun, sitting_facing,
- *                            pattern | pattern_skill_only, consistency,
- *                            warning?, warning_detail?, mountain_star_source?,
- *                            palaces: { 宫名: { yun, shan, xiang, dir } } }
- *  getChart(id)         -> 单盘（同上）；id 非法返回 null
- *  getMingua()          -> { cases[], auspicious_four[], inauspicious_four[], caveat, source }
- *  getAnnual()          -> { centers: {2024,2025,2026,2027}, year_2026: {...} }
- *  getMountains()       -> [{ name, center }]  24 山
- *  getTrigrams()        -> [{ name, degree }]  八卦
- *  getMountainToPalace()-> { 山名: 宫名 }
- *  getLichun()          -> 立春 2026 口径对象
- *  getEntryConvention() -> { ui_text, detail, source }
- *  getPlaceholders()    -> { compass_layers, interpretation_per_palace,
- *                            pay_per_use_price, zeri_11_categories }
- *  getTerrain()         -> { contexts{A1,A3}, markers[], items[],
- *                            review_steps[], sources[] }
- */
-class LocalDataAdapter {
-  constructor(dataUrl) {
-    this.dataUrl = dataUrl || 'data/fengshui-data.json';
+const CalcLib = window.FengshuiCalc;
+if (!CalcLib) throw new Error('js/engine.js 未加载：api.js 须在其后引入');
+
+const LIBRARY_FILES = {
+  flyingStars: 'data/library/flying-stars.json',
+  patterns: 'data/library/patterns.json',
+  bazhai: 'data/library/bazhai.json',
+  nineStarsAnnual: 'data/library/nine-stars-annual.json'
+};
+
+async function fetchJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('数据加载失败：' + url + ' HTTP ' + r.status);
+  return r.json();
+}
+
+class JsEngineAdapter {
+  constructor() {
     this._data = null;
+    this._presets = null;
+    this._library = null;
     this._ready = null;
   }
 
-  /** 只加载一次；失败时抛错，UI 层显示“演示数据加载失败”。 */
   ready() {
     if (!this._ready) {
-      this._ready = fetch(this.dataUrl).then((r) => {
-        if (!r.ok) throw new Error('演示数据加载失败：HTTP ' + r.status);
-        return r.json();
-      }).then((d) => { this._data = d; return d; });
+      this._ready = (async () => {
+        const [data, presets, fs, pat, bz, nsa] = await Promise.all([
+          fetchJson('data/fengshui-data.json'),
+          fetchJson('data/presets.json'),
+          fetchJson(LIBRARY_FILES.flyingStars),
+          fetchJson(LIBRARY_FILES.patterns),
+          fetchJson(LIBRARY_FILES.bazhai),
+          fetchJson(LIBRARY_FILES.nineStarsAnnual)
+        ]);
+        this._data = data;
+        this._presets = presets;
+        this._library = {
+          flyingStars: fs.entries, patterns: pat.entries,
+          bazhai: bz.entries, nineStarsAnnual: nsa.entries,
+          counts: {
+            flyingStars: fs.count, patterns: pat.count,
+            bazhai: bz.count, nineStarsAnnual: nsa.count,
+            total: fs.count + pat.count + bz.count + nsa.count
+          }
+        };
+        return this;
+      })();
     }
     return this._ready;
   }
 
   _require() {
     if (!this._data) throw new Error('数据未加载：请先 await adapter.ready()');
-    return this._data;
   }
 
-  /* -- 归一化：把 JSON 的宫数组转成 UI 用的“宫名 -> {yun,shan,xiang,dir}” -- */
-  _normalizeChart(raw) {
-    const palaces = {};
-    for (const p of raw.palaces) {
-      // A1/A3 用 mountain_star；A2 只含 mountain_star_skill（Skill 口径）。
-      const shan = ('mountain_star' in p) ? p.mountain_star : p.mountain_star_skill;
-      palaces[p.palace] = { yun: p.yun_star, shan, xiang: p.facing_star, dir: p.direction };
-    }
-    const out = {
-      id: raw.id, yun: raw.yun, sitting_facing: raw.sitting_facing,
-      consistency: raw.consistency, palaces,
-    };
-    if (raw.pattern) out.pattern = raw.pattern;
-    if (raw.pattern_skill_only) out.pattern_skill_only = raw.pattern_skill_only;
-    if (raw.mountain_star_source) out.mountain_star_source = raw.mountain_star_source;
-    if (raw.warning) out.warning = raw.warning;
-    if (raw.warning_detail) out.warning_detail = raw.warning_detail;
+  /* ---------- 基础 ---------- */
+  getGridOrder(orientation) { return CalcLib.getGridOrder(orientation || 'north'); }
+  getPalaceDirectionCn() {
+    const out = {};
+    for (const p of Object.keys(CalcLib.PALACE_DIR)) out[p] = p === '中' ? '中宫' : CalcLib.PALACE_DIR[p];
     return out;
   }
+  getMountains() { return CalcLib.mountains24(); }
+  getTrigrams() { return CalcLib.trigrams(); }
+  getMountainToPalace() { return CalcLib.mountainToPalace(); }
+  getTerrain() { this._require(); return this._data.terrain; }
+  getPlaceholders() { this._require(); return this._data.placeholders; }
+  getPresets() { this._require(); return this._presets; }
+  getLibraryCounts() { this._require(); return this._library.counts; }
+  getCalc() { return CalcLib; }
 
-  getMeta() { return this._require().meta; }
-  getDemoLabel() { return this._require().demo_label; }
-  getGridOrder() { return this._require().grid_order.slice(); }
-  getPalaceDirectionCn() { return Object.assign({}, this._require().palace_direction_cn); }
+  /* ---------- 飞星盘 ---------- */
+  /* 把引擎盘归一化为 UI 形状：palaces[宫] = {yun, shan, xiang, dir} */
+  _normalize(engineChart, id) {
+    const palaces = {};
+    for (const p of CalcLib.LUOSHU_PATH) {
+      palaces[p] = {
+        yun: engineChart.yunpan[p], shan: engineChart.shan[p],
+        xiang: engineChart.xiang[p], dir: CalcLib.PALACE_DIR[p]
+      };
+    }
+    const main = CalcLib.mainPattern(engineChart);
+    return {
+      id: id || 'CUSTOM',
+      yun: CalcLib.YUN_LABELS[engineChart.yun],
+      yunNumber: engineChart.yun,
+      sit: engineChart.sit, facing: engineChart.facing,
+      sitting_facing: '坐' + engineChart.sit + '向' + engineChart.facing,
+      sitPalace: engineChart.sitPalace, facePalace: engineChart.facePalace,
+      pattern: main || '无四大格局',
+      patterns: engineChart.patterns.slice(),
+      shanEntry: engineChart.shanEntry, xiangEntry: engineChart.xiangEntry,
+      palaces
+    };
+  }
+
+  computeChart(yun, sit, options) {
+    return this._normalize(CalcLib.feixingChart(yun, sit, options || {}), (options && options.id) || 'CUSTOM');
+  }
+
   getCharts() {
-    const raw = this._require().charts;
+    this._require();
     const out = {};
-    for (const id of Object.keys(raw)) out[id] = this._normalizeChart(raw[id]);
+    for (const id of Object.keys(this._presets.presets)) {
+      const pr = this._presets.presets[id];
+      out[id] = this.computeChart(pr.yun, pr.sit, { id });
+    }
     return out;
   }
   getChart(id) {
-    const raw = this._require().charts[id];
-    return raw ? this._normalizeChart(raw) : null;
+    this._require();
+    const pr = this._presets.presets[id];
+    return pr ? this.computeChart(pr.yun, pr.sit, { id }) : null;
   }
-  getMingua() { return this._require().mingua; }
-  getAnnual() { return this._require().annual; }
-  getMountains() { return this._require().mountains24.slice(); }
-  getTrigrams() { return this._require().trigrams.slice(); }
-  getMountainToPalace() { return Object.assign({}, this._require().mountain_to_palace); }
-  getLichun() { return this._require().lichun2026; }
-  getEntryConvention() { return this._require().entry_convention; }
-  getPlaceholders() { return this._require().placeholders; }
-  getTerrain() { return this._require().terrain; }
+
+  /* 自检：引擎输出 vs presets 期望，逐宫 27 项（运/山/向） */
+  getSelfCheck() {
+    this._require();
+    const results = {};
+    for (const id of Object.keys(this._presets.presets)) {
+      const pr = this._presets.presets[id];
+      const chart = CalcLib.feixingChart(pr.yun, pr.sit);
+      const items = [];
+      let pass = 0;
+      for (const p of CalcLib.LUOSHU_PATH) {
+        const exp = pr.expected[p];
+        const got = { yun: chart.yunpan[p], shan: chart.shan[p], xiang: chart.xiang[p] };
+        for (const k of ['yun', 'shan', 'xiang']) {
+          const ok = got[k] === exp[k];
+          if (ok) pass++;
+          items.push({ palace: p, kind: k, expected: exp[k], actual: got[k], ok });
+        }
+      }
+      results[id] = { id, yun: pr.yun, sit: pr.sit, total: items.length, pass, items };
+    }
+    return results;
+  }
+
+  /* ---------- 命卦 / 八宅 ---------- */
+  /* birth: 'YYYY-MM-DD'，time: 'HH:MM' 或 'HH:MM:SS'（可选；缺省按当日 00:00，
+     与 Python lichun_year(date) 语义一致）。返回命卦对象 + 边界提示信息。 */
+  computeMingua(birth, gender, time) {
+    const moment = birth + ' ' + (time ? (time.length === 5 ? time + ':00' : time) : '00:00:00');
+    const ly = CalcLib.lichunYear(moment);
+    const mg = CalcLib.minguaOf(ly.year, gender);
+    const lichunDate = CalcLib.lichunMoment(+birth.slice(0, 4)).slice(0, 10);
+    return {
+      birth, time: time || '', gender: mg.gender,
+      lichunYear: ly.year, lichunMoment: CalcLib.lichunMoment(+birth.slice(0, 4)),
+      boundaryDay: birth === lichunDate && !time,
+      raw: mg.raw, number: mg.number, gua: mg.gua, group: mg.group,
+      jigong: mg.jigong, younian: mg.younian,
+      label: mg.number + ' ' + mg.gua + (mg.jigong ? '（raw ' + mg.raw + '，' + mg.jigong + '）' : '')
+    };
+  }
+  getMinguaCases() {
+    return [
+      { case: '男 1990-07-01', birth: '1990-07-01', gender: '男' },
+      { case: '女 1990-07-01', birth: '1990-07-01', gender: '女' },
+      { case: '男 1985-02-20', birth: '1985-02-20', gender: '男' },
+      { case: '女 1985-02-20', birth: '1985-02-20', gender: '女' }
+    ].map((c) => Object.assign({}, c, { result: this.computeMingua(c.birth, c.gender) }));
+  }
+
+  /* ---------- 流年 / 历法 ---------- */
+  getAnnual(year) {
+    const chart = CalcLib.annualChart(year);
+    const sha = CalcLib.yearSha(year);
+    return {
+      year, center: CalcLib.annualCenter(year),
+      centerName: CalcLib.STAR_NAMES[CalcLib.annualCenter(year)],
+      chart, sha,
+      distributionText: CalcLib.LUOSHU_PATH.map((p) => p + ' ' + chart[p]).join('、')
+    };
+  }
+  almanacDay(date, time) {
+    const moment = date + ' ' + (time ? (time.length === 5 ? time + ':00' : time) : '00:00:00');
+    return CalcLib.almanacDay(moment);
+  }
+  lichunMoment(year) { return CalcLib.lichunMoment(year); }
+
+  /* ---------- 断语匹配 ---------- */
+  matchFlyingStar(shan, xiang) {
+    this._require();
+    return this._library.flyingStars.filter((e) =>
+      e.combination.mountain_star === shan && e.combination.facing_star === xiang);
+  }
+  /* 引擎格局名 → 断语库 pattern 的映射：库中 pattern 为格局短名；
+     引擎的「山星伏吟/向星伏吟」对应库「伏吟」、「山星反吟」对应库「山星反吟」、
+     「连珠三般卦」对应库「连珠」、「山星与运星合十/向星与运星合十」对应库「合十」。
+     「打劫」引擎不判定（feixing.py 无打劫判定），不匹配、不展示。
+     算例专属条目（combination.case 形如「A1 八运坐子向午」）只对同元运/坐山/向首的盘展示；
+     case 为「待核对」的通用条目按格局名匹配。 */
+  matchPatterns(enginePatterns, chart) {
+    this._require();
+    const names = new Set();
+    for (const p of enginePatterns || []) {
+      const head = p.split('（')[0];
+      names.add(head);
+      if (head === '山星伏吟' || head === '向星伏吟') names.add('伏吟');
+      if (head === '山星与运星合十' || head === '向星与运星合十') names.add('合十');
+      if (head === '连珠三般卦') names.add('连珠');
+    }
+    const caseMatches = (e) => {
+      const c = e.combination.case;
+      if (!c || c === '待核对') return true;
+      if (!chart) return false;
+      const expected = CalcLib.YUN_LABELS[chart.yunNumber] + '坐' + chart.sit + '向' + chart.facing;
+      return c.endsWith(expected);
+    };
+    return this._library.patterns.filter((e) => names.has(e.combination.pattern) && caseMatches(e));
+  }
+  matchBazhai(mingGuaNumber, younianName) {
+    this._require();
+    return this._library.bazhai.filter((e) =>
+      e.combination.ming_gua === mingGuaNumber &&
+      e.combination.auspicious_direction === younianName);
+  }
+  matchAnnual(year, palace, star) {
+    this._require();
+    return this._library.nineStarsAnnual.filter((e) => {
+      const c = e.combination;
+      if (e.type === 'nine_star') {
+        return c.star === star && year === 2026 && c.annual_position_2026 === palace + '宫';
+      }
+      if (e.type === 'annual') {
+        if (c.year !== year) return false;
+        if (c.palace) return c.palace === palace + '宫' && c.star === star;
+        return false; /* topic 型年度条目由 matchAnnualTopics 单独取 */
+      }
+      return false;
+    });
+  }
+  matchAnnualTopics(year) {
+    this._require();
+    return this._library.nineStarsAnnual.filter((e) =>
+      e.type === 'annual' && e.combination.year === year && e.combination.topic);
+  }
+  matchZeriByTerm(termName) {
+    this._require();
+    return this._library.nineStarsAnnual.filter((e) =>
+      e.type === 'zeri' && e.combination.solar_term === termName);
+  }
+  matchZeriTopic(topic) {
+    this._require();
+    return this._library.nineStarsAnnual.filter((e) =>
+      e.type === 'zeri' && e.combination.topic === topic);
+  }
 }
 
-/**
- * createEngineClient({ adapter })：UI 入口。
- * 当前传 LocalDataAdapter；引擎就绪后传 HttpEngineAdapter（见 API_CONTRACT.md）。
- * 返回 { api, adapter, contractVersion }；api 的方法与 EngineAPI 接口同名。
- */
 function createEngineClient(options) {
-  const adapter = (options && options.adapter) || new LocalDataAdapter();
+  const adapter = (options && options.adapter) || new JsEngineAdapter();
   const api = {};
-  const methods = ['getMeta', 'getDemoLabel', 'getGridOrder', 'getPalaceDirectionCn',
-    'getCharts', 'getChart', 'getMingua', 'getAnnual', 'getMountains', 'getTrigrams',
-    'getMountainToPalace', 'getLichun', 'getEntryConvention', 'getPlaceholders', 'getTerrain'];
+  const methods = ['getGridOrder', 'getPalaceDirectionCn', 'getCharts', 'getChart',
+    'computeChart', 'getSelfCheck', 'computeMingua', 'getMinguaCases', 'getAnnual',
+    'almanacDay', 'lichunMoment', 'getMountains', 'getTrigrams', 'getMountainToPalace',
+    'getTerrain', 'getPlaceholders', 'getPresets', 'getLibraryCounts', 'getCalc',
+    'matchFlyingStar', 'matchPatterns', 'matchBazhai', 'matchAnnual',
+    'matchAnnualTopics', 'matchZeriByTerm', 'matchZeriTopic'];
   for (const m of methods) api[m] = adapter[m].bind(adapter);
   api.ready = adapter.ready.bind(adapter);
   return { api, adapter, contractVersion: API_CONTRACT_VERSION };
 }
 
-/* 浏览器全局导出（零构建、零依赖：直接 <script> 引入）。 */
-window.FengshuiEngine = { createEngineClient, LocalDataAdapter, API_CONTRACT_VERSION };
+window.FengshuiEngine = { createEngineClient, JsEngineAdapter, API_CONTRACT_VERSION };

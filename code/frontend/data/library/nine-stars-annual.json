@@ -1,0 +1,746 @@
+{
+  "count": 51,
+  "entries": [
+    {
+      "combination": {
+        "annual_position_2026": "中宫",
+        "star": 1,
+        "star_name": "一白贪狼"
+      },
+      "id": "NS-01",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "一白贪狼当运主聪明、文贵，须结合星宫生克与峦头同参，不可单见一白即断。依 REPORT §3.4 核对，2026 年流年一白飞临中宫。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "annual_position_2026": "乾宫",
+        "star": 2,
+        "star_name": "二黑巨门"
+      },
+      "id": "NS-02",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "二黑巨门余运为病符，须结合星宫生克与峦头同参，不可单见二黑即断。依 REPORT §3.4 核对，2026 年流年二黑飞临乾宫（西北）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "annual_position_2026": "兑宫",
+        "star": 3,
+        "star_name": "三碧禄存"
+      },
+      "id": "NS-03",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "三碧禄存主震动，失运主口舌官非，须结合星宫生克与峦头同参，不可单见三碧即断。依 REPORT §3.4 核对，2026 年流年三碧飞临兑宫（西）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "annual_position_2026": "艮宫",
+        "star": 4,
+        "star_name": "四绿文曲"
+      },
+      "id": "NS-04",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "四绿文曲当运主文贵，须结合星宫生克与峦头同参，不可单见四绿即断。依 REPORT §3.4 核对，2026 年流年四绿飞临艮宫（东北）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "annual_position_2026": "离宫",
+        "star": 5,
+        "star_name": "五黄廉贞"
+      },
+      "id": "NS-05",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "五黄廉贞性毒，失运主目疾、火灾，须结合星宫生克与峦头同参，不可单见五黄即断。依 REPORT §3.4 核对，2026 年流年五黄飞临离宫（南）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "annual_position_2026": "坎宫",
+        "star": 6,
+        "star_name": "六白武曲"
+      },
+      "id": "NS-06",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "六白武曲本宫为乾，须结合星宫生克与峦头同参，不可单见六白即断。依 REPORT §3.4 核对，2026 年流年六白飞临坎宫（北）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "annual_position_2026": "坤宫",
+        "star": 7,
+        "star_name": "七赤破军"
+      },
+      "id": "NS-07",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "七赤破军本宫兑，兑为口舌，须结合星宫生克与峦头同参，不可单见七赤即断。依 REPORT §3.4 核对，2026 年流年七赤飞临坤宫（西南）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "annual_position_2026": "震宫",
+        "star": 8,
+        "star_name": "八白左辅"
+      },
+      "id": "NS-08",
+      "school": "玄空飞星",
+      "source": "《紫白诀》上篇；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "八白左辅主八运，当运主富、安康，须结合星宫生克与峦头同参，不可单见八白即断。依 REPORT §3.4 核对，2026 年流年八白飞临震宫（东）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "annual_position_2026": "巽宫",
+        "star": 9,
+        "star_name": "九紫右弼"
+      },
+      "id": "NS-09",
+      "school": "玄空飞星",
+      "source": "《紫白诀》上篇；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "九紫右弼主九运，当运主聪明、发富，须结合星宫生克与峦头同参，不可单见九紫即断。依 REPORT §3.4 核对，2026 年流年九紫飞临巽宫（东南）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "type": "nine_star",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "中",
+        "palace": "中宫",
+        "star": 1,
+        "star_name": "一白贪狼",
+        "year": 2026
+      },
+      "id": "NS-10",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "2026 年流年飞星：中宫（中）临一白贪狼。一白：一白贪狼当运主聪明、文贵；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "西北",
+        "palace": "乾宫",
+        "star": 2,
+        "star_name": "二黑巨门",
+        "year": 2026
+      },
+      "id": "NS-11",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "2026 年流年飞星：乾宫（西北）临二黑巨门。二黑：二黑巨门余运为病符；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "西",
+        "palace": "兑宫",
+        "star": 3,
+        "star_name": "三碧禄存",
+        "year": 2026
+      },
+      "id": "NS-12",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "2026 年流年飞星：兑宫（西）临三碧禄存。三碧：三碧禄存主震动，失运主口舌官非；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "东北",
+        "palace": "艮宫",
+        "star": 4,
+        "star_name": "四绿文曲",
+        "year": 2026
+      },
+      "id": "NS-13",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "2026 年流年飞星：艮宫（东北）临四绿文曲。四绿：四绿文曲当运主文贵；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "南",
+        "palace": "离宫",
+        "star": 5,
+        "star_name": "五黄廉贞",
+        "year": 2026
+      },
+      "id": "NS-14",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "2026 年流年飞星：离宫（南）临五黄廉贞。五黄：五黄廉贞性毒，失运主目疾、火灾；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "北",
+        "palace": "坎宫",
+        "star": 6,
+        "star_name": "六白武曲",
+        "year": 2026
+      },
+      "id": "NS-15",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "2026 年流年飞星：坎宫（北）临六白武曲。六白：六白武曲本宫为乾；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "西南",
+        "palace": "坤宫",
+        "star": 7,
+        "star_name": "七赤破军",
+        "year": 2026
+      },
+      "id": "NS-16",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "2026 年流年飞星：坤宫（西南）临七赤破军。七赤：七赤破军本宫兑，兑为口舌；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "东",
+        "palace": "震宫",
+        "star": 8,
+        "star_name": "八白左辅",
+        "year": 2026
+      },
+      "id": "NS-17",
+      "school": "玄空飞星",
+      "source": "《紫白诀》上篇；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "2026 年流年飞星：震宫（东）临八白左辅。八白：八白左辅主八运，当运主富、安康；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "东南",
+        "palace": "巽宫",
+        "star": 9,
+        "star_name": "九紫右弼",
+        "year": 2026
+      },
+      "id": "NS-18",
+      "school": "玄空飞星",
+      "source": "《紫白诀》上篇；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "2026 年流年飞星：巽宫（东南）临九紫右弼。九紫：九紫右弼主九运，当运主聪明、发富；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "direction": "中",
+        "palace": "中宫",
+        "star": 3,
+        "star_name": "三碧禄存",
+        "year": 2024
+      },
+      "id": "NS-19",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "2024 年流年飞星中宫为三碧禄存（REPORT §3.4：2024–2027 年中宫为三碧、二黑、一白、九紫，两库一致）。流年中宫每年一移，须结合当年坐向盘同参，不可单见中宫星即断。本条只述中宫流年星，不作吉凶分数与具体预测，正式表述待出处原文核对。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2024–2027 年中宫 3/2/1/9）"
+    },
+    {
+      "combination": {
+        "direction": "中",
+        "palace": "中宫",
+        "star": 2,
+        "star_name": "二黑巨门",
+        "year": 2025
+      },
+      "id": "NS-20",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "2025 年流年飞星中宫为二黑巨门（REPORT §3.4：2024–2027 年中宫为三碧、二黑、一白、九紫，两库一致）。流年中宫每年一移，须结合当年坐向盘同参，不可单见中宫星即断。本条只述中宫流年星，不作吉凶分数与具体预测，正式表述待出处原文核对。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2024–2027 年中宫 3/2/1/9）"
+    },
+    {
+      "combination": {
+        "direction": "中",
+        "palace": "中宫",
+        "star": 1,
+        "star_name": "一白贪狼",
+        "year": 2026
+      },
+      "id": "NS-21",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "2026 年流年飞星中宫为一白贪狼（REPORT §3.4：2024–2027 年中宫为三碧、二黑、一白、九紫，两库一致）。流年中宫每年一移，须结合当年坐向盘同参，不可单见中宫星即断。本条只述中宫流年星，不作吉凶分数与具体预测，正式表述待出处原文核对。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2024–2027 年中宫 3/2/1/9）"
+    },
+    {
+      "combination": {
+        "direction": "中",
+        "palace": "中宫",
+        "star": 9,
+        "star_name": "九紫右弼",
+        "year": 2027
+      },
+      "id": "NS-22",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "2027 年流年飞星中宫为九紫右弼（REPORT §3.4：2024–2027 年中宫为三碧、二黑、一白、九紫，两库一致）。流年中宫每年一移，须结合当年坐向盘同参，不可单见中宫星即断。本条只述中宫流年星，不作吉凶分数与具体预测，正式表述待出处原文核对。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2024–2027 年中宫 3/2/1/9）"
+    },
+    {
+      "combination": {
+        "topic": "2026 年流年飞星分布全表",
+        "year": 2026
+      },
+      "id": "NS-23",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "2026 年流年飞星分布（REPORT §3.4，两库一致）：中一白、乾二黑、兑三碧、艮四绿、离五黄、坎六白、坤七赤、震八白、巽九紫。流年星每年一移，须结合当年坐向盘同参，不可单见分布即断。本条只述分布，不作吉凶分数与具体预测，正式表述待出处原文核对。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "detail": "午山",
+        "direction": "南",
+        "topic": "太岁",
+        "year": 2026
+      },
+      "id": "NS-24",
+      "school": "玄空飞星",
+      "source": "《钦定协纪辨方书》卷三义例一·太岁；卷十八年表五·丙午条",
+      "status": "verified",
+      "text": "2026 年为丙午年，太岁在南（午山）。《钦定协纪辨方书》卷十八年表五丙午条列太岁午，卷三谓太岁岁徙一位、十二年一週。太岁为流年方位之一，须结合坐向与当年流年盘同参，不可单凭方位即断。本条只述太岁方位，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（太岁/岁破/三煞/五黄/二黑）"
+    },
+    {
+      "combination": {
+        "detail": "子山",
+        "direction": "北",
+        "topic": "岁破",
+        "year": 2026
+      },
+      "id": "NS-25",
+      "school": "玄空飞星",
+      "source": "《钦定协纪辨方书》卷三义例一·岁破大耗；卷十八年表五·丙午条",
+      "status": "verified",
+      "text": "2026 年为丙午年，岁破在北（子山）。《钦定协纪辨方书》卷三谓岁破为太岁所冲之辰，卷十八年表五丙午条列岁破子，午冲子故在北。岁破为流年方位之一，须结合坐向与当年流年盘同参，不可单凭方位即断。本条只述岁破方位，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（太岁/岁破/三煞/五黄/二黑）"
+    },
+    {
+      "combination": {
+        "detail": "亥子丑",
+        "direction": "北",
+        "topic": "三煞",
+        "year": 2026
+      },
+      "id": "NS-26",
+      "school": "玄空飞星",
+      "source": "《钦定协纪辨方书》卷三义例一·劫煞/灾煞/岁煞/五兵总图；卷十八年表五·丙午条",
+      "status": "verified",
+      "text": "2026 年为丙午年，三煞在北（亥子丑）。《钦定协纪辨方书》卷三以劫煞、灾煞、岁煞为三煞，寅午戌火局三煞在正北亥子丑；卷十八丙午条亦列三煞亥子丑。三煞为流年方位之一，须结合坐向与当年流年盘同参，不可单凭方位即断。本条只述三煞方位，不作吉凶分数与具体预测。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（太岁/岁破/三煞/五黄/二黑）"
+    },
+    {
+      "combination": {
+        "topic": "流年同参口径",
+        "year": 2026
+      },
+      "id": "NS-27",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "流年飞星须结合当年坐向盘同参，不可单见一星即断；九星每年一移，宫位随年而变，须以当年流年分布为准。本条只述使用口径，不作吉凶分数与具体预测；流年分布依 REPORT §3.4，正式表述待出处原文核对。",
+      "type": "annual",
+      "verified_against": "REPORT §3.4（2026 年流年飞星）"
+    },
+    {
+      "combination": {
+        "topic": "流年/月紫白计算分工",
+        "year": 2026
+      },
+      "id": "NS-28",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "流年紫白由 lib/kanyu/zibai 模块计算（REPORT §4 架构）；流月紫白未验证（REPORT §5.8）。本条只述计算分工与验证状态，不作吉凶分数与具体预测，正式表述待出处原文核对。",
+      "type": "annual",
+      "verified_against": "REPORT §4（架构：zibai 流年/月紫白）+ §5.8（流月未验证）"
+    },
+    {
+      "combination": {
+        "count": 11,
+        "topic": "择日事项总数"
+      },
+      "id": "NS-29",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "择日共 11 类事项筛选（REPORT §2.1，fengshui.skill 的 zeri 模块），类别名称与打分细则未见于 REPORT。本条只写总数 11 类，不编事项名称、不编分数；类别名称与宜忌口径待 G11 出处核对，正式表述待典籍原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §2.1（择日 11 类事项筛选 + 打分）"
+    },
+    {
+      "combination": {
+        "topic": "择日历法依赖"
+      },
+      "id": "NS-30",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "择日与单日历法强依赖第三方 lunar_python（REPORT §1.1、§2.1）；缺依赖时单日查询直接失败并提示安装，命卦降级为 2 月 4 日近似立春。本条只述依赖关系，不编择日结果，正式表述待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §1.1/§2.1（择日依赖 lunar_python）"
+    },
+    {
+      "combination": {
+        "topic": "Calc 单日通书对照"
+      },
+      "id": "NS-31",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "FengShuiCalculators 只有单日通书，无择日筛选（REPORT §2.1）；其通书为自研历法实现，择日筛选须以 Skill 的 zeri 模块为准。本条只述功能对照，不编择日结果，正式表述待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §2.1（Calc 只有单日通书）"
+    },
+    {
+      "combination": {
+        "topic": "立春分年按日不按时刻"
+      },
+      "id": "NS-32",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "立春分年按日不按时刻（INC-3/F-3）：lunar_python 在 2026-02-04 00:00–03:59 返回丙午年，立春当日约 4 小时窗口错划一年（REPORT §3.4）。择日与命卦年份须按精确时刻判定，修完以 G7 五个时刻回归为准。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（INC-3 立春分年）"
+    },
+    {
+      "combination": {
+        "topic": "Calc 节气系统性偏早"
+      },
+      "id": "NS-33",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "Calc 节气时刻系统性偏早 2–10 分钟（INC-2/F-2，REPORT §3.5）：实测 8 个节气对 HKO 0/8 在 ±1 分钟内。节气时刻用于分年与换月边界判定，偏差会污染择日输入；历法以 lunar_python 精确时刻为准。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.5（INC-2 节气偏差）"
+    },
+    {
+      "combination": {
+        "topic": "择日月历未完成"
+      },
+      "id": "NS-34",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "择日月历未完成（REPORT §5.6）：Skill 路线图中的择日月历、罗盘定向、户型对位均未完成；择日目前只有 11 类事项筛选，无完整通书日历与择日月历。本条只述缺口状态，不编月历内容。",
+      "type": "zeri",
+      "verified_against": "REPORT §5.6（择日月历未完成）"
+    },
+    {
+      "combination": {
+        "topic": "范围外功能未验证"
+      },
+      "id": "NS-35",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "替卦、流月、择日等范围外功能未验证（REPORT §5.8）：本轮未核对替卦、流月与择日细则，Calc 奇门亦未交叉核对。本条只述验证边界，不编择日结论，正式表述待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §5.8（范围外功能未验证）"
+    },
+    {
+      "combination": {
+        "topic": "择日打分机制"
+      },
+      "id": "NS-36",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "Skill 择日含 11 类事项筛选与打分（REPORT §2.1），打分依赖 lunar_python；具体分数算法与分值未见于 REPORT，本条不编任何分数。打分口径待 G11 出处核对，正式表述待典籍原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §2.1（择日打分）"
+    },
+    {
+      "combination": {
+        "topic": "通书黄历对照"
+      },
+      "id": "NS-37",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "通书黄历对照（REPORT §2.1）：Skill 只有单日信息（依赖 lunar_python），Calc 通书完整；Skill 择日有筛选，Calc 无筛选。本条只述功能对照，不编通书内容，正式表述待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §2.1（通书黄历对照）"
+    },
+    {
+      "combination": {
+        "topic": "缺历法依赖时退化"
+      },
+      "id": "NS-38",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "未装 lunar_python 时历法退化（REPORT §1.1、§3.5 F-6）：单日查询直接失败并提示安装；节气月按每月 6 日近似，立春按 2 月 4 日近似。本条只述降级行为，不编历法数值，正式表述待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §1.1/§3.5 F-6（缺依赖退化）"
+    },
+    {
+      "combination": {
+        "topic": "立春分年边界回归点"
+      },
+      "id": "NS-39",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "立春分年边界回归点（G7，REPORT §6）：立春当日 00:00、03:00、03:55、04:02、04:10 五个时刻的年份判定须与 HKO 时刻一致。Skill 约 4 小时窗口、Calc 约 7 分钟窗口待修，修完以此五点回归为准。",
+      "type": "zeri",
+      "verified_against": "REPORT §6 G7（立春分年边界回归）"
+    },
+    {
+      "combination": {
+        "topic": "24 节气 HKO 全量核对现状"
+      },
+      "id": "NS-40",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "24 节气 HKO 全量核对现状（G8，REPORT §6）：Skill 4/4 在 ±1 分钟内，Calc 0/8 在 ±1 分钟内，其余 15 个节气未核对。全部 24 节气时刻与 HKO 在 ±1 分钟内才算通过，本条只述现状，不编时刻数值。",
+      "type": "zeri",
+      "verified_against": "REPORT §6 G8（24 节气 HKO 全量核对）"
+    },
+    {
+      "combination": {
+        "calc": "1月5日16:18，与 HKO 差 −5 分钟",
+        "hko": "1月5日16:23",
+        "skill": "未验证",
+        "solar_term": "小寒",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-41",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "小寒时刻核对（REPORT §3.4，HKO 公布，UTC+8）：HKO 1月5日16:23；Skill 未验证；Calc 1月5日16:18，与 HKO 差 −5 分钟。用于分年换月边界判定，待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "1月20日09:40，与 HKO 差 −5 分钟",
+        "hko": "1月20日09:45",
+        "skill": "未验证",
+        "solar_term": "大寒",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-42",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "大寒时刻核对（REPORT §3.4，HKO 公布，UTC+8）：HKO 1月20日09:45；Skill 未验证；Calc 1月20日09:40，与 HKO 差 −5 分钟。用于分年换月边界判定，待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "2月4日03:55，与 HKO 差 −7 分钟",
+        "hko": "2月4日04:02",
+        "skill": "2月4日04:02:08，与 HKO 差 +8 秒",
+        "solar_term": "立春",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-43",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "立春时刻核对（REPORT §3.4，HKO 公布，UTC+8）：HKO 2月4日04:02；Skill 2月4日04:02:08，与 HKO 差 +8 秒；Calc 2月4日03:55，与 HKO 差 −7 分钟。用于分年换月边界判定，待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "2月18日23:45，与 HKO 差 −7 分钟",
+        "hko": "2月18日23:52",
+        "skill": "2月18日23:51:56，与 HKO 差 −4 秒",
+        "solar_term": "雨水",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-44",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "雨水时刻核对（REPORT §3.4，HKO 公布，UTC+8）：HKO 2月18日23:52；Skill 2月18日23:51:56，与 HKO 差 −4 秒；Calc 2月18日23:45，与 HKO 差 −7 分钟。用于分年换月边界判定，待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "3月20日22:36，与 HKO 差 −10 分钟",
+        "hko": "3月20日22:46",
+        "skill": "3月20日22:45:59，与 HKO 差 −1 秒",
+        "solar_term": "春分",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-45",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "春分时刻核对（REPORT §3.4，HKO 公布，UTC+8）：HKO 3月20日22:46；Skill 3月20日22:45:59，与 HKO 差 −1 秒；Calc 3月20日22:36，与 HKO 差 −10 分钟。用于分年换月边界判定，待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "6月21日16:19，与 HKO 差 −6 分钟",
+        "hko": "6月21日16:25",
+        "skill": "6月21日16:24:30，与 HKO 差 −30 秒",
+        "solar_term": "夏至",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-46",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "夏至时刻核对（REPORT §3.4，HKO 公布，UTC+8）：HKO 6月21日16:25；Skill 6月21日16:24:30，与 HKO 差 −30 秒；Calc 6月21日16:19，与 HKO 差 −6 分钟。用于分年换月边界判定，待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "9月23日08:08，与 HKO 差 +3 分钟",
+        "hko": "9月23日08:05",
+        "skill": "未验证",
+        "solar_term": "秋分",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-47",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "秋分时刻核对（REPORT §3.4，HKO 公布，UTC+8）：HKO 9月23日08:05；Skill 未验证；Calc 9月23日08:08，与 HKO 差 +3 分钟。用于分年换月边界判定，待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "12月22日04:48，与 HKO 差 −2 分钟",
+        "hko": "12月22日04:50",
+        "skill": "未验证",
+        "solar_term": "冬至",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-48",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "冬至时刻核对（REPORT §3.4，HKO 公布，UTC+8）：HKO 12月22日04:50；Skill 未验证；Calc 12月22日04:48，与 HKO 差 −2 分钟。用于分年换月边界判定，待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "待核对",
+        "hko": "待核对",
+        "skill": "3月5日21:59:00，与 HKO 差 0 秒",
+        "solar_term": "惊蛰",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-49",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "惊蛰时刻核对（REPORT §3.4 注）：Skill/lunar_python 3月5日21:59:00，与 HKO 差 0 秒；Calc 值未见于 REPORT。本条只述已核对值，不编 Calc 数值，正式表述待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "待核对",
+        "hko": "待核对",
+        "skill": "待核对",
+        "solar_term": "清明",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-50",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "清明时刻核对（REPORT §3.4 注）：Skill 值与旁证来源一致，但 HKO 原页未直接打开核对，具体时刻未见于 REPORT。本条不编时刻数值，待 G8 全量核对，正式表述待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    },
+    {
+      "combination": {
+        "calc": "待核对",
+        "hko": "待核对",
+        "skill": "待核对",
+        "solar_term": "小暑",
+        "topic": "节气时刻核对"
+      },
+      "id": "NS-51",
+      "school": "玄空飞星",
+      "source": "待核对",
+      "status": "待核对",
+      "text": "小暑时刻核对（REPORT §3.4 注）：Skill 值与旁证来源一致，但 HKO 原页未直接打开核对，具体时刻未见于 REPORT。本条不编时刻数值，待 G8 全量核对，正式表述待出处原文核对。",
+      "type": "zeri",
+      "verified_against": "REPORT §3.4（节气时刻 vs HKO）"
+    }
+  ],
+  "note": "2026-11-25 出处核对轮（v0.3.0-verification）：51 条 numeric 全 pass（REPORT §3.4/§3.5）；NS-01..18 星性改写后 CEO 复核 verified 11 条、待核对 40 条（NS-01/03/04/08/09/10/12/13/17/18 因《玄空秘旨》引文未获佐证降回待核对），NS-24..26 太岁/岁破/三煞据《钦定协纪辨方书》verified；NS-19..23/27/28 为分布事实与口径陈述、NS-29..51 为历法核对事实，均无古籍断语可核，保持待核对（不硬塞出处）。verified 仅指出处核对通过。",
+  "version": "v0.3.0-verification"
+}

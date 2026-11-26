@@ -1,11 +1,12 @@
 # 风水排盘 · 产品前端
 
-> 状态（2026-11-25）：**演示数据前端，引擎未接通**。
+> 状态（2026-11-26）：**前端已接 JS 引擎真计算，HTTP 后端未接通**。
+> 盘数、命卦、流年、择日单日计算由 `js/engine.js`（Python 引擎移植）计算，
+> 断语由 `data/library/` 四文件前端副本按 combination 匹配；A1/A2/A3 自检面板在仓库前端。
+> 地图页已补 OpenStreetMap 底图 + OpenTopoData 高程采样（免 key）。
 > 门禁未全绿——G4/G5/G7/G8 已绿、G6 已裁决（Skill 对、Calc 错），
-> G9 命卦外部对照、G11 断语出处核查未绿，API 切换门禁未满足，0 项可交付，
-> 不得对外宣称“已验证准确”。每页顶部均有“原型演示数据，非真实排盘结果。”
-> 断语库已有 206 条（`data/library/`，SCHEMA v0.2.0），但前端仍只用本地演示数据，
-> 未接断语库、未接引擎。
+> G1（Calc 许可证）、G9（命卦外部对照）、G10（罗盘接入验证）、G11（出处 130/206）仍未全绿，
+> 不得对外宣称“已验证准确”。支付未接，价格 `[价格待定]`。
 
 ## 规范来源
 
@@ -37,10 +38,14 @@ python3 -m http.server 8321
 | `index.html` | 8 页结构 + 全部静态文案（逐字照原型）；盘数类内容留空，由 JS 渲染 |
 | `css/tokens.css` | 设计 tokens（宣纸/墨/朱砂/古金/松绿、字阶、圆角、断点），逐字抽自原型 `:root` |
 | `css/app.css` | 应用样式（原型内联 CSS 转抄，色值一律走 tokens） |
-| `data/fengshui-data.json` | **唯一数据层**：A1/A3/A2 九宫、命卦 4 例、2026 流年、24 山、立春口径、形势 9 子项（脚本由 prototype-data.json 生成，逐值核对过） |
-| `js/api.js` | 引擎 API 层：`EngineAPI` 接口 + `LocalDataAdapter`（当前唯一实现）；不实现后端调用 |
+| `data/fengshui-data.json` | 形势峦头演示数据（盘数部分已不再读取） |
+| `data/presets.json` | A1/A2/A3 预置算例期望值（REPORT §3.2 三表，自检用） |
+| `data/library/*.json` | 断语库四文件前端副本（与 `../../data/library/` 逐字节一致，206 条） |
+| `js/engine.js` | 前端计算引擎：Python 引擎移植（纯函数，Node 可导入） |
+| `js/api.js` | 引擎 API 层：JS 引擎适配器 + 断语 combination 匹配 |
 | `js/app.js` | UI 逻辑：路由、九宫、命卦、罗盘、择日、报告、形势；只经 `EngineAPI` 拿数 |
-| `API_CONTRACT.md` | 接引擎 API 的接口约定（v0.1.0-draft，未接通） |
+| `js/map.js` | 形势页地图与高程采样：Leaflet + OSM 瓦片、OpenTopoData 5×5 网格、失败降级 |
+| `API_CONTRACT.md` | 接口约定（v0.2.0-js-engine：本地 JS 适配器已实现，HTTP 后端仍为约定稿） |
 | `TEST-REPORT.md` | E2E 冒烟 + UI 自查报告 |
 | `tests/` | Playwright E2E（见下） |
 
@@ -59,23 +64,32 @@ python3 -m http.server 8321
 
 ## 数据层与 UI 分离
 
-- 盘数、命卦、流年、24 山、立春、形势子项/标记/来源一律从
-  `data/fengshui-data.json` 读取；`js/app.js` 不硬编码任何盘数。
-- 首页档案卡、盘切换器、命卦选择器、流年年份切换、形势子项/来源表、
-  人工复核步骤均由 JS 从数据层渲染。
-- A2 山星只取 `mountain_star_skill`（Skill 口径），不混用、不平均；
-  A2 警告（三处：首页卡片、九宫盘面、解读页）原样保留。
+- 盘数、命卦、流年、24 山、立春/节气、择日单日计算由 `js/engine.js` 真实计算，
+  经 `js/api.js` 的 `JsEngineAdapter` 交给 UI；`js/app.js` 不硬编码盘数。
+- `data/presets.json` 只作 A1/A2/A3 自检期望（REPORT §3.2），自检面板逐盘比对 27 项。
+- 断语由 `data/library/` 四文件前端副本按 combination 匹配；无匹配时明示无匹配，不编造。
+  格局条目中 `combination.case` 为具体算例时，只对同元运/坐山/向首的盘展示。
+- `data/fengshui-data.json` 只保留形势页演示上下文（A1/A3）、9 子项、复核步骤、来源表与占位文案；
+  旧 charts/mingua/annual 演示数已不再被前端读取。
+- A2 山星按 G6 裁决的 Skill 口径计算（五入中借坐山子阴逆飞），Calc 反向算法已禁用，
+  不展示 Calc 山星值、不平均、不混用；A2 警告保留。
+- 形势页地图落点与高程采样由 `js/map.js` 实现：OSM 瓦片失败、Leaflet CDN 失败、
+  OpenTopoData 失败均有降级提示；采样结果只填核查清单「依据」，结论一律待人工复核。
 
 ## 测试
 
 ```sh
+node tests/engine-node-test.js   # Node 对照测试：JS 引擎 vs Python 引擎 + REPORT §3.2（一条命令）
 cd tests
 npm install          # 只装 playwright-core（用本机已缓存的 Chromium）
 npm test             # 启动本地静态服务 + 跑 E2E 冒烟
 ```
 
+本轮结果（2026-11-26）：Node 对照 PASS 35 / FAIL 0；Playwright E2E 28 passed。详见 `TEST-REPORT.md`。
+
 ## 已知未做（按原型留档）
 
 - P2-2：形势页 MODULE_PLAN §3.3 方位关注点未随切换器联动进 9 项文案。
-- P2-5：320px 下“水口”标记余量未实测（本轮已补 320px 截图，见 TEST-REPORT.md）。
-- 引擎、断语库、支付均未接通（见 API_CONTRACT.md）。
+- 支付未接通（价格 [价格待定]）；HTTP 后端未接（前端用 JS 引擎本地计算）。
+- 门禁未全绿：G1、G9、G10、G11 仍未全绿（G11 为 130 verified / 76 待核对），不得宣称已验证准确。
+- 形势页理气上下文仍为 A1/A3 演示盘切换，不随自定义盘联动；地图采样结论一律待人工复核。

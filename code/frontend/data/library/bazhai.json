@@ -1,0 +1,1159 @@
+{
+  "count": 64,
+  "entries": [
+    {
+      "combination": {
+        "auspicious_direction": "生气",
+        "direction": "东南",
+        "direction_palace": "巽",
+        "east_west": "东四命",
+        "ming_gua": 1,
+        "ming_gua_name": "坎",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-01",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦一白坎，属东四命。生气方为巽（东南），属四吉之一；同表四吉为生气巽、延年离、天医震、伏位坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "延年",
+        "direction": "南",
+        "direction_palace": "离",
+        "east_west": "东四命",
+        "ming_gua": 1,
+        "ming_gua_name": "坎",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-02",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦一白坎，属东四命。延年方为离（南），属四吉之一；同表四吉为生气巽、延年离、天医震、伏位坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "天医",
+        "direction": "东",
+        "direction_palace": "震",
+        "east_west": "东四命",
+        "ming_gua": 1,
+        "ming_gua_name": "坎",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-03",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦一白坎，属东四命。天医方为震（东），属四吉之一；同表四吉为生气巽、延年离、天医震、伏位坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "伏位",
+        "direction": "北",
+        "direction_palace": "坎",
+        "east_west": "东四命",
+        "ming_gua": 1,
+        "ming_gua_name": "坎",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-04",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦一白坎，属东四命。伏位方为坎（北），属四吉之一；同表四吉为生气巽、延年离、天医震、伏位坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "祸害",
+        "direction": "西",
+        "direction_palace": "兑",
+        "east_west": "东四命",
+        "ming_gua": 1,
+        "ming_gua_name": "坎",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-05",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦一白坎，属东四命。祸害方为兑（西），属四凶之一；同表四凶为祸害兑、六煞乾、五鬼艮、绝命坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "六煞",
+        "direction": "西北",
+        "direction_palace": "乾",
+        "east_west": "东四命",
+        "ming_gua": 1,
+        "ming_gua_name": "坎",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-06",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦一白坎，属东四命。六煞方为乾（西北），属四凶之一；同表四凶为祸害兑、六煞乾、五鬼艮、绝命坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "五鬼",
+        "direction": "东北",
+        "direction_palace": "艮",
+        "east_west": "东四命",
+        "ming_gua": 1,
+        "ming_gua_name": "坎",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-07",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦一白坎，属东四命。五鬼方为艮（东北），属四凶之一；同表四凶为祸害兑、六煞乾、五鬼艮、绝命坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "绝命",
+        "direction": "西南",
+        "direction_palace": "坤",
+        "east_west": "东四命",
+        "ming_gua": 1,
+        "ming_gua_name": "坎",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-08",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦一白坎，属东四命。绝命方为坤（西南），属四凶之一；同表四凶为祸害兑、六煞乾、五鬼艮、绝命坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "生气",
+        "direction": "东北",
+        "direction_palace": "艮",
+        "east_west": "西四命",
+        "ming_gua": 2,
+        "ming_gua_name": "坤",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-09",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦二黑坤，属西四命。生气方为艮（东北），属四吉之一；同表四吉为生气艮、延年乾、天医兑、伏位坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "延年",
+        "direction": "西北",
+        "direction_palace": "乾",
+        "east_west": "西四命",
+        "ming_gua": 2,
+        "ming_gua_name": "坤",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-10",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦二黑坤，属西四命。延年方为乾（西北），属四吉之一；同表四吉为生气艮、延年乾、天医兑、伏位坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "天医",
+        "direction": "西",
+        "direction_palace": "兑",
+        "east_west": "西四命",
+        "ming_gua": 2,
+        "ming_gua_name": "坤",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-11",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦二黑坤，属西四命。天医方为兑（西），属四吉之一；同表四吉为生气艮、延年乾、天医兑、伏位坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "伏位",
+        "direction": "西南",
+        "direction_palace": "坤",
+        "east_west": "西四命",
+        "ming_gua": 2,
+        "ming_gua_name": "坤",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-12",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦二黑坤，属西四命。伏位方为坤（西南），属四吉之一；同表四吉为生气艮、延年乾、天医兑、伏位坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "祸害",
+        "direction": "东",
+        "direction_palace": "震",
+        "east_west": "西四命",
+        "ming_gua": 2,
+        "ming_gua_name": "坤",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-13",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦二黑坤，属西四命。祸害方为震（东），属四凶之一；同表四凶为祸害震、六煞离、五鬼巽、绝命坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "六煞",
+        "direction": "南",
+        "direction_palace": "离",
+        "east_west": "西四命",
+        "ming_gua": 2,
+        "ming_gua_name": "坤",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-14",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦二黑坤，属西四命。六煞方为离（南），属四凶之一；同表四凶为祸害震、六煞离、五鬼巽、绝命坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "五鬼",
+        "direction": "东南",
+        "direction_palace": "巽",
+        "east_west": "西四命",
+        "ming_gua": 2,
+        "ming_gua_name": "坤",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-15",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦二黑坤，属西四命。五鬼方为巽（东南），属四凶之一；同表四凶为祸害震、六煞离、五鬼巽、绝命坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "绝命",
+        "direction": "北",
+        "direction_palace": "坎",
+        "east_west": "西四命",
+        "ming_gua": 2,
+        "ming_gua_name": "坤",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-16",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦二黑坤，属西四命。绝命方为坎（北），属四凶之一；同表四凶为祸害震、六煞离、五鬼巽、绝命坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "生气",
+        "direction": "南",
+        "direction_palace": "离",
+        "east_west": "东四命",
+        "ming_gua": 3,
+        "ming_gua_name": "震",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-17",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦三碧震，属东四命。生气方为离（南），属四吉之一；同表四吉为生气离、延年巽、天医坎、伏位震。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "延年",
+        "direction": "东南",
+        "direction_palace": "巽",
+        "east_west": "东四命",
+        "ming_gua": 3,
+        "ming_gua_name": "震",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-18",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦三碧震，属东四命。延年方为巽（东南），属四吉之一；同表四吉为生气离、延年巽、天医坎、伏位震。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "天医",
+        "direction": "北",
+        "direction_palace": "坎",
+        "east_west": "东四命",
+        "ming_gua": 3,
+        "ming_gua_name": "震",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-19",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦三碧震，属东四命。天医方为坎（北），属四吉之一；同表四吉为生气离、延年巽、天医坎、伏位震。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "伏位",
+        "direction": "东",
+        "direction_palace": "震",
+        "east_west": "东四命",
+        "ming_gua": 3,
+        "ming_gua_name": "震",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-20",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦三碧震，属东四命。伏位方为震（东），属四吉之一；同表四吉为生气离、延年巽、天医坎、伏位震。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "祸害",
+        "direction": "西南",
+        "direction_palace": "坤",
+        "east_west": "东四命",
+        "ming_gua": 3,
+        "ming_gua_name": "震",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-21",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦三碧震，属东四命。祸害方为坤（西南），属四凶之一；同表四凶为祸害坤、六煞艮、五鬼乾、绝命兑。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "六煞",
+        "direction": "东北",
+        "direction_palace": "艮",
+        "east_west": "东四命",
+        "ming_gua": 3,
+        "ming_gua_name": "震",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-22",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦三碧震，属东四命。六煞方为艮（东北），属四凶之一；同表四凶为祸害坤、六煞艮、五鬼乾、绝命兑。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "五鬼",
+        "direction": "西北",
+        "direction_palace": "乾",
+        "east_west": "东四命",
+        "ming_gua": 3,
+        "ming_gua_name": "震",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-23",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦三碧震，属东四命。五鬼方为乾（西北），属四凶之一；同表四凶为祸害坤、六煞艮、五鬼乾、绝命兑。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "绝命",
+        "direction": "西",
+        "direction_palace": "兑",
+        "east_west": "东四命",
+        "ming_gua": 3,
+        "ming_gua_name": "震",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-24",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦三碧震，属东四命。绝命方为兑（西），属四凶之一；同表四凶为祸害坤、六煞艮、五鬼乾、绝命兑。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "生气",
+        "direction": "北",
+        "direction_palace": "坎",
+        "east_west": "东四命",
+        "ming_gua": 4,
+        "ming_gua_name": "巽",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-25",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦四绿巽，属东四命。生气方为坎（北），属四吉之一；同表四吉为生气坎、延年震、天医离、伏位巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "延年",
+        "direction": "东",
+        "direction_palace": "震",
+        "east_west": "东四命",
+        "ming_gua": 4,
+        "ming_gua_name": "巽",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-26",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦四绿巽，属东四命。延年方为震（东），属四吉之一；同表四吉为生气坎、延年震、天医离、伏位巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "天医",
+        "direction": "南",
+        "direction_palace": "离",
+        "east_west": "东四命",
+        "ming_gua": 4,
+        "ming_gua_name": "巽",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-27",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦四绿巽，属东四命。天医方为离（南），属四吉之一；同表四吉为生气坎、延年震、天医离、伏位巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "伏位",
+        "direction": "东南",
+        "direction_palace": "巽",
+        "east_west": "东四命",
+        "ming_gua": 4,
+        "ming_gua_name": "巽",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-28",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦四绿巽，属东四命。伏位方为巽（东南），属四吉之一；同表四吉为生气坎、延年震、天医离、伏位巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "祸害",
+        "direction": "西北",
+        "direction_palace": "乾",
+        "east_west": "东四命",
+        "ming_gua": 4,
+        "ming_gua_name": "巽",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-29",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦四绿巽，属东四命。祸害方为乾（西北），属四凶之一；同表四凶为祸害乾、六煞兑、五鬼坤、绝命艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "六煞",
+        "direction": "西",
+        "direction_palace": "兑",
+        "east_west": "东四命",
+        "ming_gua": 4,
+        "ming_gua_name": "巽",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-30",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦四绿巽，属东四命。六煞方为兑（西），属四凶之一；同表四凶为祸害乾、六煞兑、五鬼坤、绝命艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "五鬼",
+        "direction": "西南",
+        "direction_palace": "坤",
+        "east_west": "东四命",
+        "ming_gua": 4,
+        "ming_gua_name": "巽",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-31",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦四绿巽，属东四命。五鬼方为坤（西南），属四凶之一；同表四凶为祸害乾、六煞兑、五鬼坤、绝命艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "绝命",
+        "direction": "东北",
+        "direction_palace": "艮",
+        "east_west": "东四命",
+        "ming_gua": 4,
+        "ming_gua_name": "巽",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-32",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦四绿巽，属东四命。绝命方为艮（东北），属四凶之一；同表四凶为祸害乾、六煞兑、五鬼坤、绝命艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "生气",
+        "direction": "西",
+        "direction_palace": "兑",
+        "east_west": "西四命",
+        "ming_gua": 6,
+        "ming_gua_name": "乾",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-33",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦六白乾，属西四命。生气方为兑（西），属四吉之一；同表四吉为生气兑、延年坤、天医艮、伏位乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "延年",
+        "direction": "西南",
+        "direction_palace": "坤",
+        "east_west": "西四命",
+        "ming_gua": 6,
+        "ming_gua_name": "乾",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-34",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦六白乾，属西四命。延年方为坤（西南），属四吉之一；同表四吉为生气兑、延年坤、天医艮、伏位乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "天医",
+        "direction": "东北",
+        "direction_palace": "艮",
+        "east_west": "西四命",
+        "ming_gua": 6,
+        "ming_gua_name": "乾",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-35",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦六白乾，属西四命。天医方为艮（东北），属四吉之一；同表四吉为生气兑、延年坤、天医艮、伏位乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "伏位",
+        "direction": "西北",
+        "direction_palace": "乾",
+        "east_west": "西四命",
+        "ming_gua": 6,
+        "ming_gua_name": "乾",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-36",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦六白乾，属西四命。伏位方为乾（西北），属四吉之一；同表四吉为生气兑、延年坤、天医艮、伏位乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "祸害",
+        "direction": "东南",
+        "direction_palace": "巽",
+        "east_west": "西四命",
+        "ming_gua": 6,
+        "ming_gua_name": "乾",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-37",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦六白乾，属西四命。祸害方为巽（东南），属四凶之一；同表四凶为祸害巽、六煞坎、五鬼震、绝命离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "六煞",
+        "direction": "北",
+        "direction_palace": "坎",
+        "east_west": "西四命",
+        "ming_gua": 6,
+        "ming_gua_name": "乾",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-38",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦六白乾，属西四命。六煞方为坎（北），属四凶之一；同表四凶为祸害巽、六煞坎、五鬼震、绝命离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "五鬼",
+        "direction": "东",
+        "direction_palace": "震",
+        "east_west": "西四命",
+        "ming_gua": 6,
+        "ming_gua_name": "乾",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-39",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦六白乾，属西四命。五鬼方为震（东），属四凶之一；同表四凶为祸害巽、六煞坎、五鬼震、绝命离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "绝命",
+        "direction": "南",
+        "direction_palace": "离",
+        "east_west": "西四命",
+        "ming_gua": 6,
+        "ming_gua_name": "乾",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-40",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦六白乾，属西四命。绝命方为离（南），属四凶之一；同表四凶为祸害巽、六煞坎、五鬼震、绝命离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "生气",
+        "direction": "西北",
+        "direction_palace": "乾",
+        "east_west": "西四命",
+        "ming_gua": 7,
+        "ming_gua_name": "兑",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-41",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦七赤兑，属西四命。生气方为乾（西北），属四吉之一；同表四吉为生气乾、延年艮、天医坤、伏位兑。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "延年",
+        "direction": "东北",
+        "direction_palace": "艮",
+        "east_west": "西四命",
+        "ming_gua": 7,
+        "ming_gua_name": "兑",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-42",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦七赤兑，属西四命。延年方为艮（东北），属四吉之一；同表四吉为生气乾、延年艮、天医坤、伏位兑。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "天医",
+        "direction": "西南",
+        "direction_palace": "坤",
+        "east_west": "西四命",
+        "ming_gua": 7,
+        "ming_gua_name": "兑",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-43",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦七赤兑，属西四命。天医方为坤（西南），属四吉之一；同表四吉为生气乾、延年艮、天医坤、伏位兑。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "伏位",
+        "direction": "西",
+        "direction_palace": "兑",
+        "east_west": "西四命",
+        "ming_gua": 7,
+        "ming_gua_name": "兑",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-44",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦七赤兑，属西四命。伏位方为兑（西），属四吉之一；同表四吉为生气乾、延年艮、天医坤、伏位兑。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "祸害",
+        "direction": "北",
+        "direction_palace": "坎",
+        "east_west": "西四命",
+        "ming_gua": 7,
+        "ming_gua_name": "兑",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-45",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦七赤兑，属西四命。祸害方为坎（北），属四凶之一；同表四凶为祸害坎、六煞巽、五鬼离、绝命震。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "六煞",
+        "direction": "东南",
+        "direction_palace": "巽",
+        "east_west": "西四命",
+        "ming_gua": 7,
+        "ming_gua_name": "兑",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-46",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦七赤兑，属西四命。六煞方为巽（东南），属四凶之一；同表四凶为祸害坎、六煞巽、五鬼离、绝命震。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "五鬼",
+        "direction": "南",
+        "direction_palace": "离",
+        "east_west": "西四命",
+        "ming_gua": 7,
+        "ming_gua_name": "兑",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-47",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦七赤兑，属西四命。五鬼方为离（南），属四凶之一；同表四凶为祸害坎、六煞巽、五鬼离、绝命震。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "绝命",
+        "direction": "东",
+        "direction_palace": "震",
+        "east_west": "西四命",
+        "ming_gua": 7,
+        "ming_gua_name": "兑",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-48",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦七赤兑，属西四命。绝命方为震（东），属四凶之一；同表四凶为祸害坎、六煞巽、五鬼离、绝命震。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "待核对：REPORT §3.3 未列本命卦（G9 未绿）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "生气",
+        "direction": "西南",
+        "direction_palace": "坤",
+        "east_west": "西四命",
+        "ming_gua": 8,
+        "ming_gua_name": "艮",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-49",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦八白艮，属西四命。生气方为坤（西南），属四吉之一；同表四吉为生气坤、延年兑、天医乾、伏位艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "延年",
+        "direction": "西",
+        "direction_palace": "兑",
+        "east_west": "西四命",
+        "ming_gua": 8,
+        "ming_gua_name": "艮",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-50",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦八白艮，属西四命。延年方为兑（西），属四吉之一；同表四吉为生气坤、延年兑、天医乾、伏位艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "天医",
+        "direction": "西北",
+        "direction_palace": "乾",
+        "east_west": "西四命",
+        "ming_gua": 8,
+        "ming_gua_name": "艮",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-51",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦八白艮，属西四命。天医方为乾（西北），属四吉之一；同表四吉为生气坤、延年兑、天医乾、伏位艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "伏位",
+        "direction": "东北",
+        "direction_palace": "艮",
+        "east_west": "西四命",
+        "ming_gua": 8,
+        "ming_gua_name": "艮",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-52",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦八白艮，属西四命。伏位方为艮（东北），属四吉之一；同表四吉为生气坤、延年兑、天医乾、伏位艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "祸害",
+        "direction": "南",
+        "direction_palace": "离",
+        "east_west": "西四命",
+        "ming_gua": 8,
+        "ming_gua_name": "艮",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-53",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦八白艮，属西四命。祸害方为离（南），属四凶之一；同表四凶为祸害离、六煞震、五鬼坎、绝命巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "六煞",
+        "direction": "东",
+        "direction_palace": "震",
+        "east_west": "西四命",
+        "ming_gua": 8,
+        "ming_gua_name": "艮",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-54",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦八白艮，属西四命。六煞方为震（东），属四凶之一；同表四凶为祸害离、六煞震、五鬼坎、绝命巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "五鬼",
+        "direction": "北",
+        "direction_palace": "坎",
+        "east_west": "西四命",
+        "ming_gua": 8,
+        "ming_gua_name": "艮",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-55",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦八白艮，属西四命。五鬼方为坎（北），属四凶之一；同表四凶为祸害离、六煞震、五鬼坎、绝命巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "绝命",
+        "direction": "东南",
+        "direction_palace": "巽",
+        "east_west": "西四命",
+        "ming_gua": 8,
+        "ming_gua_name": "艮",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-56",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦八白艮，属西四命。绝命方为巽（东南），属四凶之一；同表四凶为祸害离、六煞震、五鬼坎、绝命巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "生气",
+        "direction": "东",
+        "direction_palace": "震",
+        "east_west": "东四命",
+        "ming_gua": 9,
+        "ming_gua_name": "离",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-57",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦九紫离，属东四命。生气方为震（东），属四吉之一；同表四吉为生气震、延年坎、天医巽、伏位离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "延年",
+        "direction": "北",
+        "direction_palace": "坎",
+        "east_west": "东四命",
+        "ming_gua": 9,
+        "ming_gua_name": "离",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-58",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦九紫离，属东四命。延年方为坎（北），属四吉之一；同表四吉为生气震、延年坎、天医巽、伏位离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "天医",
+        "direction": "东南",
+        "direction_palace": "巽",
+        "east_west": "东四命",
+        "ming_gua": 9,
+        "ming_gua_name": "离",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-59",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦九紫离，属东四命。天医方为巽（东南），属四吉之一；同表四吉为生气震、延年坎、天医巽、伏位离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "伏位",
+        "direction": "南",
+        "direction_palace": "离",
+        "east_west": "东四命",
+        "ming_gua": 9,
+        "ming_gua_name": "离",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-60",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦九紫离，属东四命。伏位方为离（南），属四吉之一；同表四吉为生气震、延年坎、天医巽、伏位离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "祸害",
+        "direction": "东北",
+        "direction_palace": "艮",
+        "east_west": "东四命",
+        "ming_gua": 9,
+        "ming_gua_name": "离",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-61",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦九紫离，属东四命。祸害方为艮（东北），属四凶之一；同表四凶为祸害艮、六煞坤、五鬼兑、绝命乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "六煞",
+        "direction": "西南",
+        "direction_palace": "坤",
+        "east_west": "东四命",
+        "ming_gua": 9,
+        "ming_gua_name": "离",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-62",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦九紫离，属东四命。六煞方为坤（西南），属四凶之一；同表四凶为祸害艮、六煞坤、五鬼兑、绝命乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "五鬼",
+        "direction": "西",
+        "direction_palace": "兑",
+        "east_west": "东四命",
+        "ming_gua": 9,
+        "ming_gua_name": "离",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-63",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦九紫离，属东四命。五鬼方为兑（西），属四凶之一；同表四凶为祸害艮、六煞坤、五鬼兑、绝命乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    },
+    {
+      "combination": {
+        "auspicious_direction": "绝命",
+        "direction": "西北",
+        "direction_palace": "乾",
+        "east_west": "东四命",
+        "ming_gua": 9,
+        "ming_gua_name": "离",
+        "ming_gua_note": ""
+      },
+      "id": "BZ-64",
+      "school": "八宅",
+      "source": "《阳宅三要》卷一 大游年歌·八门套九星",
+      "status": "verified",
+      "text": "命卦九紫离，属东四命。绝命方为乾（西北），属四凶之一；同表四凶为祸害艮、六煞坤、五鬼兑、绝命乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
+      "type": "bazhai",
+      "verified_against": "REPORT §3.3 表（命卦/八宅）"
+    }
+  ],
+  "note": "2026-11-25 出处核对轮（v0.3.0-verification）：64 条 numeric 全 pass（引擎 younian() 重算）；游年对应与四吉/四凶归类有《阳宅三要》卷一游年歌、《安居金镜》卷四变爻、《八宅明镜》卷上星煞吉凶原文支持，32 条 verified、32 条 revise_verified。命卦公式外部对照（G9）仍未绿，全部条目保留 G9 限定句；verified 仅指游年对应出处核对通过。",
+  "version": "v0.3.0-verification"
+}

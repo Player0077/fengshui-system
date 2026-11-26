@@ -72,15 +72,17 @@ input[aria-invalid="true"]{border-color:var(--cinnabar);border-width:2px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 th{background:var(--tint-gold)}
+.terrain-sources-table{table-layout:fixed}
+.terrain-sources-table th,.terrain-sources-table td{overflow-wrap:anywhere}
 .mini9{display:grid;grid-template-columns:repeat(3,1fr);max-width:var(--layout-mini9-max);margin:12px auto;border:2px solid var(--gold);border-radius:var(--radius);overflow:hidden}
 .mini9 div{border:1px solid var(--line);padding:14px 4px;text-align:center;min-width:0;background:var(--card)}
 .mini9 .good{color:var(--pine);font-weight:700}.mini9 .bad{color:var(--cinnabar);font-weight:700}
 .compass-wrap{max-width:var(--layout-grid9-max);margin:12px auto;text-align:center}
 .compass-wrap svg{width:100%;height:auto;display:block}
-.terrain-map{position:relative;max-width:var(--layout-grid9-max);margin:12px auto}
-.terrain-map svg{width:100%;height:auto;display:block;max-width:100%}
-.terrain-marker{position:absolute;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--gold);border-radius:var(--radius-pill);padding:6px 10px;font-size:var(--font-size-small);min-height:44px;white-space:nowrap;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis}
-.terrain-marker[aria-pressed="true"]{background:var(--cinnabar);color:var(--on-light);border-color:var(--cinnabar);font-weight:700}
+#terrain-map{height:360px;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:var(--card)}
+#terrain-map .leaflet-container{font-family:var(--font-sans)}
+.terrain-canvas{max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--on-light)}
+#terrain-heatmap{width:250px}
 .check-row{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .check-row label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0}
 .check-row input{width:20px;height:20px;accent-color:var(--cinnabar);flex:none}

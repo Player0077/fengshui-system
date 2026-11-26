@@ -1,0 +1,1627 @@
+{
+  "count": 81,
+  "entries": [
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 1,
+        "mountain_star": 1,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-11",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；向星亦为一白贪狼，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 2,
+        "mountain_star": 1,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-12",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星2二黑巨门同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 3,
+        "mountain_star": 1,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-13",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《周易·说卦传》第七章、第十一章",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星3三碧禄存同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 4,
+        "mountain_star": 1,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-14",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 5,
+        "mountain_star": 1,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-15",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《飞星赋》第二段（青楼染疾注）",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A1",
+        "direction": "SW",
+        "facing": "午",
+        "facing_star": 6,
+        "mountain_star": 1,
+        "palace": "坤宫",
+        "period": 8,
+        "sitting": "子",
+        "yun_star": 5
+      },
+      "id": "FS-16",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星6六白武曲同聚坤宫，此组合见于八运坐子向午盘。一白贪狼当运主聪明、文贵；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（八运坐子向午，坤宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 7,
+        "mountain_star": 1,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-17",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《周易·说卦传》第十一章",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 8,
+        "mountain_star": 1,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-18",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星8八白左辅同宫，在已核对的盘中出现于两宫（离宫与巽宫），故本条不指定单一宫位。一白贪狼当运主聪明、文贵；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（离宫；山星为 Skill 值，见 G6_RULING §6）与 A3 表（巽宫）；同一组合出现于两宫，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 9,
+        "mountain_star": 1,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-19",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "待核对",
+      "text": "山星1一白贪狼与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 1,
+        "mountain_star": 2,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-20",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星2二黑巨门与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 2,
+        "mountain_star": 2,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-21",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "山星2二黑巨门与向星2二黑巨门同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；向星亦为二黑巨门，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 3,
+        "mountain_star": 2,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-22",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《周易·说卦传》第七章、第十一章",
+      "status": "verified",
+      "text": "山星2二黑巨门与向星3三碧禄存同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 4,
+        "mountain_star": 2,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-23",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星2二黑巨门与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A1",
+        "direction": "E",
+        "facing": "午",
+        "facing_star": 5,
+        "mountain_star": 2,
+        "palace": "震宫",
+        "period": 8,
+        "sitting": "子",
+        "yun_star": 6
+      },
+      "id": "FS-24",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "山星2二黑巨门与向星5五黄廉贞同聚震宫，此组合见于八运坐子向午盘。二黑巨门余运为病符；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（八运坐子向午，震宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 6,
+        "mountain_star": 2,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-25",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "山星2二黑巨门与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A2",
+        "direction": "NE",
+        "facing": "午",
+        "facing_star": 7,
+        "mountain_star": 2,
+        "palace": "艮宫",
+        "period": 9,
+        "sitting": "子",
+        "yun_star": 3
+      },
+      "id": "FS-26",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "山星2二黑巨门与向星7七赤破军同聚艮宫，此组合见于九运坐子向午盘。二黑巨门余运为病符；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（九运坐子向午，艮宫；山星为 Skill 值，见 G6_RULING §6）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 8,
+        "mountain_star": 2,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-27",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星2二黑巨门与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A3",
+        "direction": "E",
+        "facing": "巽",
+        "facing_star": 9,
+        "mountain_star": 2,
+        "palace": "震宫",
+        "period": 8,
+        "sitting": "乾",
+        "yun_star": 6
+      },
+      "id": "FS-28",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星2二黑巨门与向星9九紫右弼同聚震宫，此组合见于八运坐乾向巽盘。二黑巨门余运为病符；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A3 表（八运坐乾向巽，震宫）"
+    },
+    {
+      "combination": {
+        "case": "A3",
+        "direction": "SW",
+        "facing": "巽",
+        "facing_star": 1,
+        "mountain_star": 3,
+        "palace": "坤宫",
+        "period": 8,
+        "sitting": "乾",
+        "yun_star": 5
+      },
+      "id": "FS-29",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星3三碧禄存与向星1一白贪狼同聚坤宫，此组合见于八运坐乾向巽盘。三碧禄存本宫震，震为雷主震动；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A3 表（八运坐乾向巽，坤宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 2,
+        "mountain_star": 3,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-30",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "山星3三碧禄存与向星2二黑巨门同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。三碧禄存本宫震，震为雷主震动；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 3,
+        "mountain_star": 3,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-31",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章",
+      "status": "verified",
+      "text": "山星3三碧禄存与向星3三碧禄存同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。三碧禄存本宫震，震为雷主震动；向星亦为三碧禄存，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A1",
+        "direction": "SE",
+        "facing": "午",
+        "facing_star": 4,
+        "mountain_star": 3,
+        "palace": "巽宫",
+        "period": 8,
+        "sitting": "子",
+        "yun_star": 7
+      },
+      "id": "FS-32",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星3三碧禄存与向星4四绿文曲同聚巽宫，此组合见于八运坐子向午盘。三碧禄存本宫震，震为雷主震动；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（八运坐子向午，巽宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 5,
+        "mountain_star": 3,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-33",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章；《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "山星3三碧禄存与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。三碧禄存本宫震，震为雷主震动；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A2",
+        "direction": "W",
+        "facing": "午",
+        "facing_star": 6,
+        "mountain_star": 3,
+        "palace": "兑宫",
+        "period": 9,
+        "sitting": "子",
+        "yun_star": 2
+      },
+      "id": "FS-34",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "山星3三碧禄存与向星6六白武曲同聚兑宫，此组合见于九运坐子向午盘。三碧禄存本宫震，震为雷主震动；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（九运坐子向午，兑宫；山星为 Skill 值，见 G6_RULING §6）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 7,
+        "mountain_star": 3,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-35",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章；《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "山星3三碧禄存与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。三碧禄存本宫震，震为雷主震动；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 8,
+        "mountain_star": 3,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-36",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星3三碧禄存与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。三碧禄存本宫震，震为雷主震动；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 9,
+        "mountain_star": 3,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-37",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第七章、第十一章；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星3三碧禄存与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。三碧禄存本宫震，震为雷主震动；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 1,
+        "mountain_star": 4,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-38",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A3",
+        "direction": "N",
+        "facing": "巽",
+        "facing_star": 2,
+        "mountain_star": 4,
+        "palace": "坎宫",
+        "period": 8,
+        "sitting": "乾",
+        "yun_star": 4
+      },
+      "id": "FS-39",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星2二黑巨门同聚坎宫，此组合见于八运坐乾向巽盘。四绿文曲当运主文贵；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A3 表（八运坐乾向巽，坎宫）"
+    },
+    {
+      "combination": {
+        "case": "A1",
+        "direction": "C",
+        "facing": "午",
+        "facing_star": 3,
+        "mountain_star": 4,
+        "palace": "中宫",
+        "period": 8,
+        "sitting": "子",
+        "yun_star": 8
+      },
+      "id": "FS-40",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《周易·说卦传》第七章、第十一章",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星3三碧禄存同聚中宫，此组合见于八运坐子向午盘。四绿文曲当运主文贵；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（八运坐子向午，中宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 4,
+        "mountain_star": 4,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-41",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；向星亦为四绿文曲，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A2",
+        "direction": "NW",
+        "facing": "午",
+        "facing_star": 5,
+        "mountain_star": 4,
+        "palace": "乾宫",
+        "period": 9,
+        "sitting": "子",
+        "yun_star": 1
+      },
+      "id": "FS-42",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《飞星赋》第二段（青楼染疾注）",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星5五黄廉贞同聚乾宫，此组合见于九运坐子向午盘。四绿文曲当运主文贵；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（九运坐子向午，乾宫；山星为 Skill 值，见 G6_RULING §6）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 6,
+        "mountain_star": 4,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-43",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 7,
+        "mountain_star": 4,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-44",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《周易·说卦传》第十一章",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 8,
+        "mountain_star": 4,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-45",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 9,
+        "mountain_star": 4,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-46",
+      "school": "玄空飞星",
+      "source": "《玄空秘旨》九星应验；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "待核对",
+      "text": "山星4四绿文曲与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 1,
+        "mountain_star": 5,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-47",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星5五黄廉贞与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A1",
+        "direction": "NW",
+        "facing": "午",
+        "facing_star": 2,
+        "mountain_star": 5,
+        "palace": "乾宫",
+        "period": 8,
+        "sitting": "子",
+        "yun_star": 9
+      },
+      "id": "FS-48",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "山星5五黄廉贞与向星2二黑巨门同聚乾宫，此组合见于八运坐子向午盘。五黄廉贞性毒，失运主目疾、火灾；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（八运坐子向午，乾宫）"
+    },
+    {
+      "combination": {
+        "case": "A3",
+        "direction": "S",
+        "facing": "巽",
+        "facing_star": 3,
+        "mountain_star": 5,
+        "palace": "离宫",
+        "period": 8,
+        "sitting": "乾",
+        "yun_star": 3
+      },
+      "id": "FS-49",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第七章、第十一章",
+      "status": "verified",
+      "text": "山星5五黄廉贞与向星3三碧禄存同聚离宫，此组合见于八运坐乾向巽盘。五黄廉贞性毒，失运主目疾、火灾；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A3 表（八运坐乾向巽，离宫）"
+    },
+    {
+      "combination": {
+        "case": "A2",
+        "direction": "C",
+        "facing": "午",
+        "facing_star": 4,
+        "mountain_star": 5,
+        "palace": "中宫",
+        "period": 9,
+        "sitting": "子",
+        "yun_star": 9
+      },
+      "id": "FS-50",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星5五黄廉贞与向星4四绿文曲同聚中宫，此组合见于九运坐子向午盘。五黄廉贞性毒，失运主目疾、火灾；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（九运坐子向午，中宫；山星为 Skill 值，见 G6_RULING §6）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 5,
+        "mountain_star": 5,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-51",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "山星5五黄廉贞与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；向星亦为五黄廉贞，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 6,
+        "mountain_star": 5,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-52",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "山星5五黄廉贞与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 7,
+        "mountain_star": 5,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-53",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "山星5五黄廉贞与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 8,
+        "mountain_star": 5,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-54",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星5五黄廉贞与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 9,
+        "mountain_star": 5,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-55",
+      "school": "玄空飞星",
+      "source": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星5五黄廉贞与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A1",
+        "direction": "W",
+        "facing": "午",
+        "facing_star": 1,
+        "mountain_star": 6,
+        "palace": "兑宫",
+        "period": 8,
+        "sitting": "子",
+        "yun_star": 1
+      },
+      "id": "FS-56",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星6六白武曲与向星1一白贪狼同聚兑宫，此组合见于八运坐子向午盘。六白武曲本宫为乾；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（八运坐子向午，兑宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 2,
+        "mountain_star": 6,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-57",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "山星6六白武曲与向星2二黑巨门同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。六白武曲本宫为乾；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A2",
+        "direction": "SE",
+        "facing": "午",
+        "facing_star": 3,
+        "mountain_star": 6,
+        "palace": "巽宫",
+        "period": 9,
+        "sitting": "子",
+        "yun_star": 8
+      },
+      "id": "FS-58",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《周易·说卦传》第七章、第十一章",
+      "status": "verified",
+      "text": "山星6六白武曲与向星3三碧禄存同聚巽宫，此组合见于九运坐子向午盘。六白武曲本宫为乾；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（九运坐子向午，巽宫；山星为 Skill 值，见 G6_RULING §6）"
+    },
+    {
+      "combination": {
+        "case": "A3",
+        "direction": "NE",
+        "facing": "巽",
+        "facing_star": 4,
+        "mountain_star": 6,
+        "palace": "艮宫",
+        "period": 8,
+        "sitting": "乾",
+        "yun_star": 2
+      },
+      "id": "FS-59",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星6六白武曲与向星4四绿文曲同聚艮宫，此组合见于八运坐乾向巽盘。六白武曲本宫为乾；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A3 表（八运坐乾向巽，艮宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 5,
+        "mountain_star": 6,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-60",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "山星6六白武曲与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。六白武曲本宫为乾；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 6,
+        "mountain_star": 6,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-61",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "山星6六白武曲与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。六白武曲本宫为乾；向星亦为六白武曲，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 7,
+        "mountain_star": 6,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-62",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "山星6六白武曲与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。六白武曲本宫为乾；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 8,
+        "mountain_star": 6,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-63",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "山星6六白武曲与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。六白武曲本宫为乾；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 9,
+        "mountain_star": 6,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-64",
+      "school": "玄空飞星",
+      "source": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "山星6六白武曲与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。六白武曲本宫为乾；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 1,
+        "mountain_star": 7,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-65",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星7七赤破军与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A2",
+        "direction": "E",
+        "facing": "午",
+        "facing_star": 2,
+        "mountain_star": 7,
+        "palace": "震宫",
+        "period": 9,
+        "sitting": "子",
+        "yun_star": 7
+      },
+      "id": "FS-66",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "山星7七赤破军与向星2二黑巨门同聚震宫，此组合见于九运坐子向午盘。七赤破军本宫兑，兑为口舌；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（九运坐子向午，震宫；山星为 Skill 值，见 G6_RULING §6）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 3,
+        "mountain_star": 7,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-67",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《周易·说卦传》第七章、第十一章",
+      "status": "verified",
+      "text": "山星7七赤破军与向星3三碧禄存同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 4,
+        "mountain_star": 7,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-68",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星7七赤破军与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A3",
+        "direction": "W",
+        "facing": "巽",
+        "facing_star": 5,
+        "mountain_star": 7,
+        "palace": "兑宫",
+        "period": 8,
+        "sitting": "乾",
+        "yun_star": 1
+      },
+      "id": "FS-69",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "山星7七赤破军与向星5五黄廉贞同聚兑宫，此组合见于八运坐乾向巽盘。七赤破军本宫兑，兑为口舌；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A3 表（八运坐乾向巽，兑宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 6,
+        "mountain_star": 7,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-70",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "山星7七赤破军与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 7,
+        "mountain_star": 7,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-71",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章",
+      "status": "verified",
+      "text": "山星7七赤破军与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；向星亦为七赤破军，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 8,
+        "mountain_star": 7,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-72",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星7七赤破军与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A1",
+        "direction": "NE",
+        "facing": "午",
+        "facing_star": 9,
+        "mountain_star": 7,
+        "palace": "艮宫",
+        "period": 8,
+        "sitting": "子",
+        "yun_star": 2
+      },
+      "id": "FS-73",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星7七赤破军与向星9九紫右弼同聚艮宫，此组合见于八运坐子向午盘。七赤破军本宫兑，兑为口舌；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（八运坐子向午，艮宫）"
+    },
+    {
+      "combination": {
+        "case": "A2",
+        "direction": "SW",
+        "facing": "午",
+        "facing_star": 1,
+        "mountain_star": 8,
+        "palace": "坤宫",
+        "period": 9,
+        "sitting": "子",
+        "yun_star": 6
+      },
+      "id": "FS-74",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星8八白左辅与向星1一白贪狼同聚坤宫，此组合见于九运坐子向午盘。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（九运坐子向午，坤宫；山星为 Skill 值，见 G6_RULING §6）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 2,
+        "mountain_star": 8,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-75",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "山星8八白左辅与向星2二黑巨门同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 3,
+        "mountain_star": 8,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-76",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《周易·说卦传》第七章、第十一章",
+      "status": "verified",
+      "text": "山星8八白左辅与向星3三碧禄存同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 4,
+        "mountain_star": 8,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-77",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星8八白左辅与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 5,
+        "mountain_star": 8,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-78",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "山星8八白左辅与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A3",
+        "direction": "NW",
+        "facing": "巽",
+        "facing_star": 6,
+        "mountain_star": 8,
+        "palace": "乾宫",
+        "period": 8,
+        "sitting": "乾",
+        "yun_star": 9
+      },
+      "id": "FS-79",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "山星8八白左辅与向星6六白武曲同聚乾宫，此组合见于八运坐乾向巽盘。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A3 表（八运坐乾向巽，乾宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 7,
+        "mountain_star": 8,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-80",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星8八白左辅与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A1",
+        "direction": "S",
+        "facing": "午",
+        "facing_star": 8,
+        "mountain_star": 8,
+        "palace": "离宫",
+        "period": 8,
+        "sitting": "子",
+        "yun_star": 3
+      },
+      "id": "FS-81",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星与向星同为8八白左辅，同聚离宫，此组合见于八运坐子向午盘。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；向星亦为八白左辅，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（八运坐子向午，离宫）"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 9,
+        "mountain_star": 8,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-82",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星8八白左辅与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 1,
+        "mountain_star": 9,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-83",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星9九紫右弼与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 2,
+        "mountain_star": 9,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-84",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "status": "verified",
+      "text": "山星9九紫右弼与向星2二黑巨门同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 3,
+        "mountain_star": 9,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-85",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《周易·说卦传》第七章、第十一章",
+      "status": "verified",
+      "text": "山星9九紫右弼与向星3三碧禄存同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 4,
+        "mountain_star": 9,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-86",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《玄空秘旨》九星应验",
+      "status": "待核对",
+      "text": "山星9九紫右弼与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 5,
+        "mountain_star": 9,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-87",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》第二段（青楼染疾注）",
+      "status": "verified",
+      "text": "山星9九紫右弼与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 6,
+        "mountain_star": 9,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-88",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "status": "verified",
+      "text": "山星9九紫右弼与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 7,
+        "mountain_star": 9,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-89",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星9九紫右弼与向星7七赤破军同宫，在已核对的盘中出现于两宫（坎宫与中宫），故本条不指定单一宫位。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A1 表（坎宫）与 A3 表（中宫）；同一组合出现于两宫，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "待核对",
+        "direction": "待核对",
+        "facing": "待核对",
+        "facing_star": 8,
+        "mountain_star": 9,
+        "palace": "待核对",
+        "period": "待核对",
+        "sitting": "待核对",
+        "yun_star": "待核对"
+      },
+      "id": "FS-90",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星9九紫右弼与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "通用山向组合矩阵（山星×向星 9×9）；未见于 REPORT §3.2 A1/A2/A3 三盘，宫位待核对"
+    },
+    {
+      "combination": {
+        "case": "A2",
+        "direction": "N",
+        "facing": "午",
+        "facing_star": 9,
+        "mountain_star": 9,
+        "palace": "坎宫",
+        "period": 9,
+        "sitting": "子",
+        "yun_star": 5
+      },
+      "id": "FS-91",
+      "school": "玄空飞星",
+      "source": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "status": "verified",
+      "text": "山星与向星同为9九紫右弼，同聚坎宫，此组合见于九运坐子向午盘。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；向星亦为九紫右弼，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "type": "flying_star",
+      "verified_against": "REPORT §3.2 A2 表（九运坐子向午，坎宫；山星为 Skill 值，见 G6_RULING §6）"
+    }
+  ],
+  "note": "2026-11-25 出处核对轮（v0.3.0-verification）：81 条 numeric 全 pass（REPORT §3.2 三表+引擎重算，A2 山星 Skill/G6 口径不变）；星性逐子断言按古籍原文改写；CEO 复核后 49 条 verified、32 条待核对（32 条因《玄空秘旨》引文定位无法再开且未获佐证降回待核对，见 VERIFICATION-REPORT.md CEO 复核节）。8 条组合称谓（一四同宫/二三斗牛/二五交加/三七盗劫）经核对无篇章级原文支持，称谓句已删、改述为通用星性句，称谓本身仍待核对（见 VERIFICATION-REPORT.md 缺口清单）。verified 仅指出处核对通过，不代表产品已验证准确。",
+  "version": "v0.3.0-verification"
+}
