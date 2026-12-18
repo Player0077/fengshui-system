@@ -2,8 +2,15 @@
  * 风水排盘 · 形势峦头地图标记与地形分析（js/map.js）— 个人使用
  * ----------------------------------------------------------------------------
  * 底图三层可切换（奥维式）：卫星影像 Esri World Imagery（默认，可叠加
- * Esri World_Hillshade 半透明山体阴影）/ 地形 OpenTopoMap（等高线山影）/
- * 街道 OpenStreetMap；瓦片在线免费加载，无法内置全国离线图（界面已注明）。
+ * Esri World_Hillshade 半透明山体阴影，并默认叠加 Esri
+ * World_Boundaries_and_Places 地名注记层、中文开关可关；地形/街道层自带
+ * 文字不叠注记）/ 地形 OpenTopoMap（等高线山影）/ 街道 OpenStreetMap；
+ * 瓦片在线免费加载，无法内置全国离线图（界面已注明）。
+ * 地图上方地点搜索：地名走 Nominatim（防抖 700ms、串行、请求间隔
+ * ≥1.1s、15s 超时；县+村连写查不准时提取村名 + 当前地图 viewbox 偏置
+ * 自动重试一次并优先展示重试结果）；坐标「纬度,经度」（兼容中文逗号/
+ * 空格）严格校验后直接定位采样，不走 Nominatim。结果列表点选定位放大
+ * 并触发既有采样；无结果/失败明示不编造；同名村多，界面提醒看清市县。
  * Leaflet CDN 动态注入，失败降级为经纬度定位采样。高程多源降级链（均免 key）：主源 OpenTopoData
  * https://api.opentopodata.org/v1/srtm30m（SRTM 30m 级地表模型值），
  * 失败自动切备源 Open-Elevation
@@ -703,6 +710,20 @@ var HILLSHADE_LAYER = {
   maxZoom: 16, opacity: 0.45,
 };
 
+/* 卫星层默认叠加的地名注记层（地名/边界文字，解决卫星影像无字找不到
+ * 地方）；中文开关「地名注记」可关。地形/街道层自带文字，不叠注记：
+ * 切走卫星层时注记层移除，切回按开关状态恢复（labelsVisible 纯函数）。 */
+var LABELS_LAYER = {
+  id: 'place-labels', name: '地名注记',
+  url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+  attribution: 'Labels © Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS User Community',
+  maxZoom: 19,
+};
+
+function labelsVisible(baseLayerId, labelsOn) {
+  return !!labelsOn && baseLayerId === 'satellite';
+}
+
 function baseLayerById(id) {
   for (var i = 0; i < BASE_LAYERS.length; i++) if (BASE_LAYERS[i].id === id) return BASE_LAYERS[i];
   return null;
@@ -733,6 +754,7 @@ var LEGEND_ITEMS = [
   { key: 'sectors', text: '八方标签：各方位平均高程与标记点的高差（+ 高于标记点，− 低于标记点）' },
   { key: 'circle', text: '红圈：分析半径范围（1 / 3 / 5 km）' },
   { key: 'quick', text: '祖坟标记点与候选穴位 1–3：快捷定位点，候选穴位须现场复核、不保证吉凶' },
+  { key: 'labels', text: '地名注记：卫星影像上叠加的地名/边界文字（可关）；地形/街道层自带文字，不叠加' },
 ];
 
 /* 米制偏移 → 经纬度（与 buildGridPoints 同一换算口径）。 */
@@ -826,6 +848,270 @@ function annotationGeometry(lat, lon, radiusM, stats) {
   };
 }
 
+/* ================= 地点搜索（纯函数 + 可注入取数器） =================
+ * 地名走 Nominatim（免 key 公共接口，遵守其使用政策：防抖、串行、
+ * 请求间隔 ≥1.1s、结果 ≤5）；坐标输入不走接口。所有结果文本在界面层
+ * 一律 textContent 插入，不拼 innerHTML。 */
+
+var PLACE_SEARCH = {
+  NOMINATIM_URL: 'https://nominatim.openstreetmap.org/search',
+  LIMIT: 5,
+  DEBOUNCE_MS: 700,
+  MIN_INTERVAL_MS: 1100,
+  TIMEOUT_MS: 15000,
+  MAX_RESULTS: 5,
+};
+
+/* 解析搜索框输入：
+ * {kind:'empty'} | {kind:'coords',lat,lon}
+ * | {kind:'invalid-coords',reason} | {kind:'place',query}
+ * 坐标兼容英文逗号/中文逗号/空格分隔；两段均为数字（或一段数字、另一段
+ * 数字开头但格式坏）按坐标意图严格校验，非法明示、不当作地名去搜。
+ * 地名含空格/逗号（如「阳原县 东井集镇」）不受影响。 */
+function parseSearchInput(raw) {
+  if (typeof raw !== 'string') return { kind: 'empty' };
+  var s = raw.trim();
+  if (!s) return { kind: 'empty' };
+  var parts = s.split(/[,，\s]+/).filter(function (p) { return p.length > 0; });
+  function numericish(p) { return /^[+-]?[\d.]/.test(p); }
+  var coordIntent = parts.length === 2 &&
+    ((STRICT_NUMBER_RE.test(parts[0]) && STRICT_NUMBER_RE.test(parts[1])) ||
+     (STRICT_NUMBER_RE.test(parts[0]) && numericish(parts[1])) ||
+     (numericish(parts[0]) && STRICT_NUMBER_RE.test(parts[1])) ||
+     (numericish(parts[0]) && numericish(parts[1])));
+  if (!coordIntent && parts.length > 2 && /[,，]/.test(s) &&
+      STRICT_NUMBER_RE.test(parts[0]) && numericish(parts[1])) {
+    coordIntent = true; /* 「40.17,114.10,多余」按坐标格式错误明示 */
+  }
+  if (coordIntent) {
+    var lat = parts.length === 2 ? parseCoordValue(parts[0], -90, 90) : null;
+    var lon = parts.length === 2 ? parseCoordValue(parts[1], -180, 180) : null;
+    if (lat !== null && lon !== null) return { kind: 'coords', lat: lat, lon: lon };
+    var bothStrict = parts.length === 2 &&
+      STRICT_NUMBER_RE.test(parts[0]) && STRICT_NUMBER_RE.test(parts[1]);
+    return {
+      kind: 'invalid-coords',
+      reason: bothStrict
+        ? '坐标超出范围：纬度须在 -90~90、经度须在 -180~180，请检查后重试（未发送搜索）。'
+        : '坐标格式不正确：请按「纬度,经度」输入纯数字，如 40.174388,114.107010（未发送搜索）。',
+    };
+  }
+  return { kind: 'place', query: s };
+}
+
+/* 县+村连写时提取村名（或末段地名）供重试：
+ * 「阳原县东井集镇西庄村」→「西庄村」、「河北省张家口市阳原县」→「阳原县」、
+ * 「阳原县 西庄村」→「西庄村」。逐段剥掉省/市/县/区/镇/乡/街道等行政
+ * 前缀；无可剥前缀（如只输「西庄村」）返回 null，不做无意义重试。 */
+function extractRetryKeyword(query) {
+  if (typeof query !== 'string') return null;
+  var segments = query.trim().split(/[\s,，、]+/).filter(function (p) { return p.length > 0; });
+  if (!segments.length) return null;
+  var normalized = segments.join('');
+  var working = segments[segments.length - 1];
+  var multiSuffixes = ['自治县', '自治州', '街道', '地区'];
+  var singleSuffixes = '省市县区镇乡旗盟';
+  for (var guard = 0; guard < 8; guard++) {
+    var stripped = null;
+    for (var i = 1; i < working.length; i++) {
+      var suffixLen = 0;
+      for (var m = 0; m < multiSuffixes.length; m++) {
+        if (working.slice(i, i + multiSuffixes[m].length) === multiSuffixes[m]) {
+          suffixLen = multiSuffixes[m].length;
+          break;
+        }
+      }
+      if (!suffixLen && singleSuffixes.indexOf(working[i]) >= 0) suffixLen = 1;
+      if (!suffixLen) continue;
+      var remainder = working.slice(i + suffixLen);
+      if (remainder.length >= 2) stripped = remainder;
+      break; /* 只看最早的行政后缀：余下太短说明已是末段地名 */
+    }
+    if (!stripped) break;
+    working = stripped;
+  }
+  if (working.length < 2 || working === normalized) return null;
+  return working;
+}
+
+/* 当前地图范围 → Nominatim viewbox 参数值「left,top,right,bottom」
+ * （西,北,东,南）。入参 {west,south,east,north}（或 left/bottom/right/top）。
+ * 非法/跨 ±180° 经线返回 null（不带偏置，不给错范围）。 */
+function buildViewbox(bounds) {
+  if (!bounds || typeof bounds !== 'object') return null;
+  var west = typeof bounds.west === 'number' ? bounds.west : bounds.left;
+  var east = typeof bounds.east === 'number' ? bounds.east : bounds.right;
+  var north = typeof bounds.north === 'number' ? bounds.north : bounds.top;
+  var south = typeof bounds.south === 'number' ? bounds.south : bounds.bottom;
+  var vals = [west, east, north, south];
+  for (var i = 0; i < vals.length; i++) {
+    if (typeof vals[i] !== 'number' || !isFinite(vals[i])) return null;
+  }
+  west = Math.max(-180, Math.min(180, west));
+  east = Math.max(-180, Math.min(180, east));
+  north = Math.max(-90, Math.min(90, north));
+  south = Math.max(-90, Math.min(90, south));
+  if (!(west < east) || !(south < north)) return null;
+  return [west, north, east, south].map(function (v) { return v.toFixed(6); }).join(',');
+}
+
+function buildNominatimUrl(query, viewbox) {
+  var url = PLACE_SEARCH.NOMINATIM_URL + '?format=jsonv2&limit=' + PLACE_SEARCH.LIMIT +
+    '&accept-language=zh-CN&q=' + encodeURIComponent(query);
+  if (typeof viewbox === 'string' && viewbox) url += '&viewbox=' + viewbox + '&bounded=0';
+  return url;
+}
+
+/* Nominatim jsonv2 结果规范化：只保留有合法经纬度与非空 display_name
+ * 的条目（坐标字符串严格校验），文本原样保留供 textContent 展示。 */
+function normalizeSearchResults(data) {
+  if (!Array.isArray(data)) return [];
+  var out = [];
+  data.forEach(function (item) {
+    if (!item || typeof item !== 'object') return;
+    var name = typeof item.display_name === 'string' ? item.display_name.trim() : '';
+    if (!name) return;
+    var lat = parseCoordValue(String(item.lat), -90, 90);
+    var lon = parseCoordValue(String(item.lon), -180, 180);
+    if (lat === null || lon === null) return;
+    out.push({
+      displayName: name.slice(0, 300),
+      lat: lat,
+      lon: lon,
+      type: typeof item.addresstype === 'string' ? item.addresstype
+        : (typeof item.type === 'string' ? item.type : ''),
+      className: typeof item['class'] === 'string' ? item['class'] : '',
+    });
+  });
+  return out.slice(0, PLACE_SEARCH.MAX_RESULTS);
+}
+
+/* 合并首查与重试结果：重试结果优先展示，按坐标去重，上限 MAX_RESULTS。 */
+function mergeSearchResults(primary, retryResults) {
+  var seen = {};
+  var out = [];
+  (retryResults || []).concat(primary || []).forEach(function (r) {
+    if (!r || out.length >= PLACE_SEARCH.MAX_RESULTS) return;
+    var key = r.lat.toFixed(5) + ',' + r.lon.toFixed(5);
+    if (seen[key]) return;
+    seen[key] = true;
+    out.push(r);
+  });
+  return out;
+}
+
+/* 是否需要村名重试：可提取村名，且首查无结果、或结果里没有含村名的、
+ * 或含村名但不含县名核心（如同名村在别的县）——即「查不准」。
+ * 首查已命中本县本村则不重试，省一次请求也不被 viewbox 偏置带偏。 */
+function shouldRetrySearch(query, results) {
+  var keyword = extractRetryKeyword(query);
+  if (!keyword) return false;
+  if (!results || !results.length) return true;
+  var hasKeyword = results.some(function (r) { return r.displayName.indexOf(keyword) >= 0; });
+  if (!hasKeyword) return true;
+  var normalized = String(query).split(/[\s,，、]+/).join('');
+  if (normalized.slice(normalized.length - keyword.length) !== keyword) return false;
+  var prefix = normalized.slice(0, normalized.length - keyword.length);
+  var m = prefix.match(/([^\s省市县区镇乡]{2,}?)(?:自治县|县|区|市)$/);
+  if (!m) return false;
+  var countyCore = m[1];
+  return !results.some(function (r) { return r.displayName.indexOf(countyCore) >= 0; });
+}
+
+/* 点选结果的合适放大级别（按 Nominatim addresstype/type）。 */
+function zoomForSearchResult(result) {
+  var t = result && typeof result.type === 'string' ? result.type : '';
+  var table = {
+    country: 5, state: 7, region: 7, province: 7, city: 11, county: 11,
+    district: 11, borough: 12, town: 12, township: 12, suburb: 13,
+    village: 13, hamlet: 14, neighbourhood: 14, quarter: 14,
+    road: 15, building: 16, house: 16,
+  };
+  return Object.prototype.hasOwnProperty.call(table, t) ? table[t] : 13;
+}
+
+/* 创建地点搜索器：串行队列（后发搜索等前一完成）、请求开始间隔
+ * ≥ minIntervalMs、timeoutMs 超时（AbortController + 竞速兜底）。
+ * search(query, viewbox) → {query, results, retried, retryKeyword}；
+ * 查不准时自动以村名 + viewbox 偏置重试一次并合并（重试优先）。
+ * 接口失败/返回异常抛错，由界面明示，不编造结果。
+ * deps 可注入 fetchFn/sleep/now 等供 Node 测试。 */
+function createPlaceSearcher(deps) {
+  deps = deps || {};
+  var fetchFn = deps.fetchFn || function (url, opts) { return fetch(url, opts); };
+  var sleep = deps.sleep || function (ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  };
+  var now = deps.now || function () { return Date.now(); };
+  var timeoutMs = deps.timeoutMs == null ? PLACE_SEARCH.TIMEOUT_MS : deps.timeoutMs;
+  var minIntervalMs = deps.minIntervalMs == null ? PLACE_SEARCH.MIN_INTERVAL_MS : deps.minIntervalMs;
+  var lastRequestStart = 0;
+  var chain = Promise.resolve();
+
+  function fetchJsonOnce(url) {
+    var wait = Math.max(0, minIntervalMs - (now() - lastRequestStart));
+    var paced = wait > 0 ? sleep(wait) : Promise.resolve();
+    return paced.then(function () {
+      lastRequestStart = now();
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = null;
+      var timeoutPromise = new Promise(function (resolve, reject) {
+        timer = setTimeout(function () {
+          if (controller) { try { controller.abort(); } catch (e) { /* 忽略 */ } }
+          var err = new Error('地点搜索请求超时（' + Math.round(timeoutMs / 1000) + ' 秒）');
+          err.code = 'timeout';
+          reject(err);
+        }, timeoutMs);
+      });
+      var fetchPromise = Promise.resolve()
+        .then(function () { return fetchFn(url, controller ? { signal: controller.signal } : {}); })
+        .then(function (resp) {
+          if (!resp || !resp.ok) {
+            var err = new Error('地点搜索请求失败（HTTP ' + (resp ? resp.status : '无响应') + '）');
+            err.status = resp ? resp.status : null;
+            throw err;
+          }
+          return resp.json();
+        })
+        .then(function (data) {
+          if (!Array.isArray(data)) throw new Error('地点搜索接口返回异常');
+          return data;
+        });
+      return Promise.race([fetchPromise, timeoutPromise]).then(function (data) {
+        clearTimeout(timer);
+        return data;
+      }, function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
+    });
+  }
+
+  function doSearch(query, viewbox) {
+    return fetchJsonOnce(buildNominatimUrl(query, null)).then(function (data) {
+      var results = normalizeSearchResults(data);
+      var keyword = extractRetryKeyword(query);
+      if (!shouldRetrySearch(query, results)) {
+        return { query: query, results: results, retried: false, retryKeyword: keyword };
+      }
+      return fetchJsonOnce(buildNominatimUrl(keyword, viewbox)).then(function (retryData) {
+        return {
+          query: query,
+          results: mergeSearchResults(results, normalizeSearchResults(retryData)),
+          retried: true,
+          retryKeyword: keyword,
+        };
+      });
+    });
+  }
+
+  return function searchPlace(query, viewbox) {
+    var run = chain.then(function () { return doSearch(query, viewbox); });
+    chain = run.then(function () {}, function () {});
+    return run;
+  };
+}
+
 var TerrainPure = {
   CONST: TERRAIN_CONST, SECTORS8: SECTORS8,
   validCoords: validCoords, parseCoordValue: parseCoordValue,
@@ -836,7 +1122,13 @@ var TerrainPure = {
   chunkPoints: chunkPoints, buildElevationUrl: buildElevationUrl,
   parseElevationResults: parseElevationResults, createElevationFetcher: createElevationFetcher,
   BASE_LAYERS: BASE_LAYERS, DEFAULT_BASE_LAYER_ID: DEFAULT_BASE_LAYER_ID,
-  HILLSHADE_LAYER: HILLSHADE_LAYER, baseLayerById: baseLayerById,
+  HILLSHADE_LAYER: HILLSHADE_LAYER, LABELS_LAYER: LABELS_LAYER,
+  labelsVisible: labelsVisible, baseLayerById: baseLayerById,
+  PLACE_SEARCH: PLACE_SEARCH, parseSearchInput: parseSearchInput,
+  extractRetryKeyword: extractRetryKeyword, buildViewbox: buildViewbox,
+  buildNominatimUrl: buildNominatimUrl, normalizeSearchResults: normalizeSearchResults,
+  mergeSearchResults: mergeSearchResults, shouldRetrySearch: shouldRetrySearch,
+  zoomForSearchResult: zoomForSearchResult, createPlaceSearcher: createPlaceSearcher,
   QUICK_POINTS: QUICK_POINTS, quickPointById: quickPointById, LEGEND_ITEMS: LEGEND_ITEMS,
   offsetLatLon: offsetLatLon, pointAtAzimuth: pointAtAzimuth,
   sectorFanPoints: sectorFanPoints, ridgeLineEndpoints: ridgeLineEndpoints,
@@ -859,8 +1151,10 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
   var extentCircle = null;
   var baseTileLayers = {}; /* id -> Leaflet tileLayer（三层底图） */
   var hillshadeTileLayer = null;
+  var labelsTileLayer = null;
   var currentBaseLayerId = DEFAULT_BASE_LAYER_ID;
   var hillshadeOn = false;
+  var labelsOn = true; /* 地名注记默认开（仅卫星层叠加） */
   var annotationGroup = null; /* 采样标注层（失败整组清空） */
   var quickGroup = null; /* 祖坟/候选穴位参考点层（常驻） */
   var annotationCount = 0;
@@ -878,6 +1172,10 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
   var requestChain = Promise.resolve();
   /* 多源降级链取数器（单例：请求间隔状态跨采样保持，防打爆公共接口） */
   var elevationFetcher = createElevationFetcher({});
+  /* 地点搜索器（单例：串行 + 间隔状态跨搜索保持，守 Nominatim 政策） */
+  var placeSearcher = createPlaceSearcher({});
+  var searchDebounceTimer = null;
+  var searchSeq = 0;
 
   function byId(id) { return document.getElementById(id); }
   function setText(id, text) {
@@ -1259,6 +1557,8 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     });
     var hs = byId('btn-terrain-hillshade');
     if (hs) hs.setAttribute('aria-pressed', String(hillshadeOn));
+    var lb = byId('btn-terrain-labels');
+    if (lb) lb.setAttribute('aria-pressed', String(labelsOn));
   }
 
   function applyHillshade() {
@@ -1268,6 +1568,17 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     try {
       if (show && !onMap) hillshadeTileLayer.addTo(map);
       if (!show && onMap && typeof map.removeLayer === 'function') map.removeLayer(hillshadeTileLayer);
+    } catch (e) { /* 忽略 */ }
+  }
+
+  /* 地名注记仅叠卫星层：切走移除、切回按开关恢复（labelsVisible 口径） */
+  function applyLabels() {
+    if (!map || !labelsTileLayer) return;
+    var show = labelsVisible(currentBaseLayerId, labelsOn);
+    var onMap = typeof map.hasLayer === 'function' ? map.hasLayer(labelsTileLayer) : false;
+    try {
+      if (show && !onMap) labelsTileLayer.addTo(map);
+      if (!show && onMap && typeof map.removeLayer === 'function') map.removeLayer(labelsTileLayer);
     } catch (e) { /* 忽略 */ }
   }
 
@@ -1286,12 +1597,27 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
         } catch (e) { /* 忽略 */ }
       });
       applyHillshade();
+      applyLabels();
     }
     syncLayerButtons();
     setText('terrain-layer-status', '当前底图：' + def.name +
       (id === 'satellite' && hillshadeOn ? ' + 山体阴影叠加' : '') +
+      (id === 'satellite' && labelsOn ? ' + 地名注记' : '') +
+      (id !== 'satellite' ? '（自带地名文字，不叠加注记层）' : '') +
       '。瓦片在线免费加载，无法内置全国离线图。');
     return true;
+  }
+
+  function toggleLabels() {
+    labelsOn = !labelsOn;
+    applyLabels();
+    syncLayerButtons();
+    setText('terrain-layer-status', labelsOn
+      ? (currentBaseLayerId === 'satellite'
+        ? '已叠加地名注记（Esri World_Boundaries_and_Places，卫星影像上显示地名/边界文字）。瓦片在线免费加载，无法内置全国离线图。'
+        : '地名注记已开启，切到卫星影像时叠加显示（地形/街道层自带文字，不叠加）。')
+      : '已关闭地名注记。');
+    return labelsOn;
   }
 
   function toggleHillshade() {
@@ -1314,6 +1640,126 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
       '，经度 ' + fmtCoord(q.lon) + '），正在采样…' +
       (q.kind === 'candidate' ? '候选穴位须现场复核、不保证吉凶。' : ''));
     return setPoint(q.lat, q.lon, { pan: true, zoom: 13 });
+  }
+
+  /* ---- 地点搜索（地图上方搜索框） ----
+   * 地名：输入防抖 700ms 自动搜（回车/点「搜索」立即搜），串行 + 间隔
+   * ≥1.1s 由 placeSearcher 保证；坐标：回车/点「搜索」直接定位采样，
+   * 不走 Nominatim（输入中途的半截坐标不误触发采样）。
+   * 结果/状态文本全部 textContent；新搜索先清旧列表，无结果/失败明示。 */
+  function clearSearchResults() {
+    var list = byId('terrain-search-results');
+    if (list) while (list.firstChild) list.removeChild(list.firstChild);
+  }
+
+  function renderSearchResults(results) {
+    clearSearchResults();
+    var list = byId('terrain-search-results');
+    if (!list) return;
+    results.forEach(function (r) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'terrain-search-result';
+      var nameSpan = document.createElement('span');
+      nameSpan.className = 'terrain-search-result-name';
+      nameSpan.textContent = r.displayName;
+      var coordSpan = document.createElement('span');
+      coordSpan.className = 'small terrain-search-result-coord';
+      coordSpan.textContent = '纬度 ' + fmtCoord(r.lat) + '，经度 ' + fmtCoord(r.lon);
+      btn.appendChild(nameSpan);
+      btn.appendChild(coordSpan);
+      btn.addEventListener('click', function () { selectSearchResult(r); });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  function selectSearchResult(r) {
+    ensureMap();
+    setText('terrain-search-status', '已定位：' + r.displayName + '，正在采样…');
+    return setPoint(r.lat, r.lon, { pan: true, zoom: zoomForSearchResult(r) });
+  }
+
+  function currentViewbox() {
+    if (!map || typeof map.getBounds !== 'function') return null;
+    try {
+      var b = map.getBounds();
+      return buildViewbox({
+        west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth(),
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function runSearch(raw) {
+    var parsed = parseSearchInput(typeof raw === 'string' ? raw : '');
+    searchSeq += 1;
+    var mySeq = searchSeq;
+    if (parsed.kind === 'empty') {
+      clearSearchResults();
+      setText('terrain-search-status', '请输入地名（如 阳原县某某村）或坐标「纬度,经度」。');
+      return Promise.resolve(false);
+    }
+    if (parsed.kind === 'invalid-coords') {
+      clearSearchResults();
+      setText('terrain-search-status', parsed.reason);
+      return Promise.resolve(false);
+    }
+    if (parsed.kind === 'coords') {
+      clearSearchResults();
+      ensureMap();
+      setText('terrain-search-status', '坐标定位：纬度 ' + fmtCoord(parsed.lat) +
+        '，经度 ' + fmtCoord(parsed.lon) + '，正在采样…');
+      return setPoint(parsed.lat, parsed.lon, { pan: true, zoom: 13 });
+    }
+    clearSearchResults(); /* 先清旧列表，搜索中/失败都不残留误导 */
+    setText('terrain-search-status', '正在搜索「' + parsed.query + '」…');
+    return placeSearcher(parsed.query, currentViewbox()).then(function (res) {
+      if (mySeq !== searchSeq) return false; /* 已有更新的搜索，丢弃旧结果 */
+      if (!res.results.length) {
+        clearSearchResults();
+        setText('terrain-search-status', '未找到「' + parsed.query +
+          '」。可以换个写法（只输村名、或县名+村名），或直接输入坐标「纬度,经度」。');
+        return false;
+      }
+      renderSearchResults(res.results);
+      setText('terrain-search-status', '找到 ' + res.results.length + ' 个结果' +
+        (res.retried ? '（已按「' + res.retryKeyword + '」在当前地图范围附近重试，优先展示）' : '') +
+        '。同名村多，看清结果里的市县再点选，点选后自动定位采样。');
+      return true;
+    }).catch(function (err) {
+      if (mySeq !== searchSeq) return false;
+      clearSearchResults();
+      setText('terrain-search-status', '搜索失败：' + String(err && err.message || err) +
+        '。地点搜索接口（Nominatim）暂不可用或网络不通，未显示任何结果；' +
+        '可以稍后重试，或直接输入坐标「纬度,经度」、点击地图标记。');
+      return false;
+    });
+  }
+
+  function searchFromInput() {
+    if (searchDebounceTimer) { clearTimeout(searchDebounceTimer); searchDebounceTimer = null; }
+    var input = byId('terrain-search-input');
+    return runSearch(input ? input.value : '');
+  }
+
+  function onSearchInput() {
+    var input = byId('terrain-search-input');
+    var parsed = parseSearchInput(input ? input.value : '');
+    if (searchDebounceTimer) { clearTimeout(searchDebounceTimer); searchDebounceTimer = null; }
+    if (parsed.kind === 'empty') {
+      searchSeq += 1; /* 作废在途搜索结果，避免清空后旧列表冒出来 */
+      clearSearchResults();
+      setText('terrain-search-status', '输入地名自动搜索；坐标「纬度,经度」输入后按回车或点「搜索」。同名村多，看清结果里的市县再点选。');
+      return;
+    }
+    if (parsed.kind !== 'place') return; /* 坐标等回车/按钮，不防抖误触发 */
+    searchDebounceTimer = setTimeout(function () {
+      searchDebounceTimer = null;
+      runSearch(input.value);
+    }, PLACE_SEARCH.DEBOUNCE_MS);
   }
 
   function drawExtent(lat, lon) {
@@ -1469,13 +1915,20 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
       });
       hillshadeTileLayer = L.tileLayer(HILLSHADE_LAYER.url, {
         maxZoom: HILLSHADE_LAYER.maxZoom, attribution: HILLSHADE_LAYER.attribution,
-        opacity: HILLSHADE_LAYER.opacity,
+        opacity: HILLSHADE_LAYER.opacity, zIndex: 2,
       });
       if (hillshadeTileLayer && typeof hillshadeTileLayer.on === 'function') {
         hillshadeTileLayer.on('tileerror', onTileError);
       }
+      labelsTileLayer = L.tileLayer(LABELS_LAYER.url, {
+        maxZoom: LABELS_LAYER.maxZoom, attribution: LABELS_LAYER.attribution, zIndex: 3,
+      });
+      if (labelsTileLayer && typeof labelsTileLayer.on === 'function') {
+        labelsTileLayer.on('tileerror', onTileError);
+      }
       if (baseTileLayers[currentBaseLayerId]) baseTileLayers[currentBaseLayerId].addTo(map);
       applyHillshade();
+      applyLabels();
       renderQuickPoints();
       if (lastStats && hasPoint) renderAnnotations(current.lat, current.lon, lastStats);
       marker = L.circleMarker([current.lat, current.lon], {
@@ -1586,6 +2039,20 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
       ensureMap();
       toggleHillshade();
     });
+    var labelsBtn = byId('btn-terrain-labels');
+    if (labelsBtn) labelsBtn.addEventListener('click', function () {
+      ensureMap();
+      toggleLabels();
+    });
+    var searchInput = byId('terrain-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', onSearchInput);
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); searchFromInput(); }
+      });
+    }
+    var searchBtn = byId('btn-terrain-search');
+    if (searchBtn) searchBtn.addEventListener('click', function () { searchFromInput(); });
     syncLayerButtons();
     var copyBtn = byId('btn-terrain-copy');
     if (copyBtn) copyBtn.addEventListener('click', copyCoords);
@@ -1665,6 +2132,8 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     ensureExplanations: ensureExplanations,
     setBaseLayer: setBaseLayer,
     toggleHillshade: toggleHillshade,
+    toggleLabels: toggleLabels,
+    searchPlace: runSearch,
     goQuickPoint: goQuickPoint,
     pure: TerrainPure,
     getState: function () {
@@ -1672,7 +2141,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
         lat: current.lat, lon: current.lon, hasPoint: hasPoint,
         radiusM: radiusM, sittingAzimuth: sittingAzimuth,
         leafletState: leafletState, mapReady: !!map,
-        baseLayerId: currentBaseLayerId, hillshadeOn: hillshadeOn,
+        baseLayerId: currentBaseLayerId, hillshadeOn: hillshadeOn, labelsOn: labelsOn,
         annotationCount: annotationCount,
       };
     },

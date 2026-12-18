@@ -385,7 +385,10 @@ function makeFakeDom() {
   ['terrain-lat', 'terrain-lng', 'terrain-coords', 'terrain-copy-status',
    'terrain-elevation', 'terrain-stats', 'terrain-map', 'terrain-map-status',
    'terrain-analysis', 'terrain-sectors', 'terrain-items',
-   'btn-terrain-copy', 'terrain-radius', 'terrain-sitting'].forEach((id) => ensure(id));
+   'btn-terrain-copy', 'terrain-radius', 'terrain-sitting',
+   'btn-terrain-labels', 'btn-terrain-hillshade', 'terrain-layer-status',
+   'terrain-search-input', 'btn-terrain-search', 'terrain-search-status',
+   'terrain-search-results'].forEach((id) => ensure(id));
   ensure('terrain-heatmap', 'canvas'); ensure('terrain-profile', 'canvas');
   const itemsBox = ensure('terrain-items');
   T.BASIS_IDS.forEach((id) => {
@@ -504,6 +507,60 @@ async function domTests() {
     events.some((e) => e.type === 'terrain-sample-error'));
   check('请求间隔/重试延迟逻辑触发（记录到 ≥1000ms 延迟）',
     timerDelays.some((ms) => ms >= 1000), JSON.stringify(timerDelays.slice(0, 20)));
+
+  /* 场景 4：地名注记默认开、开关可关、切层不丢开关状态 */
+  check('地名注记默认开', TM.getState().labelsOn === true);
+  check('注记开关关闭/开启', TM.toggleLabels() === false && TM.getState().labelsOn === false &&
+    TM.toggleLabels() === true);
+  TM.setBaseLayer('terrain');
+  check('切地形层注记开关状态保留（切回卫星按开关恢复）',
+    TM.getState().labelsOn === true && TM.getState().baseLayerId === 'terrain' &&
+    byIdMap.get('terrain-layer-status').textContent.indexOf('不叠加注记层') >= 0);
+  TM.setBaseLayer('satellite');
+  check('切回卫星层状态文案含地名注记',
+    byIdMap.get('terrain-layer-status').textContent.indexOf('地名注记') >= 0);
+
+  /* 场景 5：地名搜索出结果渲染（textContent）+ 无结果清旧列表 + 坐标直达 */
+  const searchUrls = [];
+  sandbox.fetch = (url) => {
+    if (url.indexOf('nominatim.openstreetmap.org') >= 0) {
+      searchUrls.push(url);
+      const q = decodeURIComponent(url.split('&q=')[1].split('&')[0]);
+      if (q.indexOf('不存在') >= 0) return okJson([]);
+      return okJson([
+        { display_name: '西庄村, 东井集镇, 阳原县, 张家口市', lat: '40.170000', lon: '114.100000', addresstype: 'village' },
+        { display_name: '<img src=x onerror=alert(1)>村, 蔚县', lat: '39.800000', lon: '114.500000', addresstype: 'village' },
+      ]);
+    }
+    return okJson(topoPayload(url, 100));
+  };
+  ok = await TM.searchPlace('阳原县西庄村');
+  const resultList = byIdMap.get('terrain-search-results');
+  check('地名搜索成功且结果列表渲染 2 条', ok === true && resultList.children.length === 2);
+  check('结果文本含市县供辨认、XSS 串按纯文本呈现',
+    resultList.textContent.indexOf('西庄村, 东井集镇, 阳原县') >= 0 &&
+    resultList.textContent.indexOf('<img src=x onerror=alert(1)>村') >= 0);
+  check('搜索状态提醒同名村看清市县',
+    byIdMap.get('terrain-search-status').textContent.indexOf('同名村多，看清结果里的市县') >= 0);
+  ok = await TM.searchPlace('不存在的村子xyz');
+  check('无结果明示且旧列表已清（不残留误导）',
+    ok === false && resultList.children.length === 0 &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('未找到') >= 0);
+  const nominatimBefore = searchUrls.length;
+  ok = await TM.searchPlace('91,114');
+  check('非法坐标明示且不发搜索请求',
+    ok === false && searchUrls.length === nominatimBefore &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('超出范围') >= 0);
+  ok = await TM.searchPlace('40.174388，114.107010');
+  check('坐标（中文逗号）直达定位采样且不走 Nominatim',
+    ok === true && searchUrls.length === nominatimBefore &&
+    byIdMap.get('terrain-coords').textContent.indexOf('40.174388') >= 0 &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('坐标定位') >= 0);
+  sandbox.fetch = () => httpError(500);
+  ok = await TM.searchPlace('阳原县东庄村');
+  check('搜索接口失败明示且列表为空',
+    ok === false && resultList.children.length === 0 &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('搜索失败') >= 0);
 }
 
 
@@ -531,6 +588,15 @@ function layerGeometryTests() {
   check('图层中文名', T.BASE_LAYERS.map((l) => l.name).join('/') === '卫星影像/地形等高线/街道地图' &&
     T.HILLSHADE_LAYER.name === '山体阴影');
   check('未知图层 id 返回 null', T.baseLayerById('nope') === null);
+  check('地名注记 Esri World_Boundaries_and_Places URL（{z}/{y}/{x}）+ 署名 + 中文名',
+    T.LABELS_LAYER.url ===
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}' &&
+    T.LABELS_LAYER.name === '地名注记' && /Esri/.test(T.LABELS_LAYER.attribution));
+  check('注记开关逻辑：仅卫星层 + 开关开才显示（切走隐藏、切回按开关恢复）',
+    T.labelsVisible('satellite', true) === true &&
+    T.labelsVisible('satellite', false) === false &&
+    T.labelsVisible('terrain', true) === false &&
+    T.labelsVisible('street', true) === false);
 
   check('快捷点 4 个：祖坟 + 候选 1–3 坐标精确',
     T.QUICK_POINTS.length === 4 &&
@@ -545,7 +611,7 @@ function layerGeometryTests() {
   check('图例覆盖全部标记且候选注明复核不保证吉凶',
     /靠山最高峰/.test(legendText) && /水口最低处/.test(legendText) && /疑似山脊/.test(legendText) &&
     /明堂/.test(legendText) && /青龙/.test(legendText) && /八方标签/.test(legendText) &&
-    /候选穴位须现场复核、不保证吉凶/.test(legendText));
+    /候选穴位须现场复核、不保证吉凶/.test(legendText) && /地名注记/.test(legendText));
 
   console.log('== 标注几何（扇形/脊线/方位标签） ==');
   /* 北高南低 13×13：最高在北缘、最低在南缘 */
@@ -596,9 +662,190 @@ function layerGeometryTests() {
     east1km.lon > 114 && near(east1km.lat, 40, 0.0001));
 }
 
+function searchPureTests() {
+  console.log('== 地点搜索纯函数：坐标解析 / 重试关键词 / viewbox / 结果规范化 ==');
+  check('搜索常量：防抖 700ms、间隔 ≥1100ms、超时 15s、limit 5',
+    T.PLACE_SEARCH.DEBOUNCE_MS === 700 && T.PLACE_SEARCH.MIN_INTERVAL_MS === 1100 &&
+    T.PLACE_SEARCH.TIMEOUT_MS === 15000 && T.PLACE_SEARCH.LIMIT === 5);
+  const c1 = T.parseSearchInput('40.174388,114.107010');
+  check('坐标英文逗号直达', c1.kind === 'coords' && c1.lat === 40.174388 && c1.lon === 114.107010);
+  const c2 = T.parseSearchInput('40.174388，114.107010');
+  check('坐标中文逗号直达', c2.kind === 'coords' && c2.lat === 40.174388 && c2.lon === 114.107010);
+  const c3 = T.parseSearchInput(' 40.174388 114.107010 ');
+  check('坐标空格分隔直达', c3.kind === 'coords' && c3.lat === 40.174388);
+  const c4 = T.parseSearchInput(' 40.174388 , 114.107010 ');
+  check('坐标逗号带空格直达', c4.kind === 'coords' && c4.lon === 114.107010);
+  check('纬度 91 明示超范围（不当地名搜）',
+    T.parseSearchInput('91,114').kind === 'invalid-coords' &&
+    /超出范围/.test(T.parseSearchInput('91,114').reason));
+  check('经度 181 明示超范围', T.parseSearchInput('40,181').kind === 'invalid-coords');
+  check('坐标格式坏明示（40abc / 多余段）',
+    T.parseSearchInput('40abc,114').kind === 'invalid-coords' &&
+    T.parseSearchInput('40.17,114.10,多余').kind === 'invalid-coords' &&
+    /格式不正确/.test(T.parseSearchInput('40abc,114').reason));
+  check('地名（含空格/县村连写）按地名搜',
+    T.parseSearchInput('阳原县西庄村').kind === 'place' &&
+    T.parseSearchInput('阳原县 东井集镇').kind === 'place' &&
+    T.parseSearchInput('东井集镇, 阳原县').kind === 'place');
+  check('空输入为 empty', T.parseSearchInput('  ').kind === 'empty' && T.parseSearchInput(null).kind === 'empty');
+
+  check('重试关键词：县+镇+村连写提取村名',
+    T.extractRetryKeyword('阳原县东井集镇西庄村') === '西庄村');
+  check('重试关键词：省市县连写提取县名',
+    T.extractRetryKeyword('河北省张家口市阳原县') === '阳原县');
+  check('重试关键词：空格分隔取末段村名',
+    T.extractRetryKeyword('阳原县 西庄村') === '西庄村');
+  check('重试关键词：县+镇提取镇名',
+    T.extractRetryKeyword('阳原县东井集镇') === '东井集镇');
+  check('重试关键词：只输村名/县名不重试',
+    T.extractRetryKeyword('西庄村') === null && T.extractRetryKeyword('阳原县') === null &&
+    T.extractRetryKeyword('北京市') === null);
+
+  check('viewbox 构造 left,top,right,bottom（西,北,东,南）',
+    T.buildViewbox({ west: 113.9, south: 40.0, east: 114.3, north: 40.3 }) ===
+      '113.900000,40.300000,114.300000,40.000000');
+  check('viewbox 非法返回 null（倒置/NaN/跨经线）',
+    T.buildViewbox({ west: 114.3, south: 40.0, east: 113.9, north: 40.3 }) === null &&
+    T.buildViewbox({ west: NaN, south: 40, east: 114, north: 41 }) === null &&
+    T.buildViewbox(null) === null);
+  check('Nominatim URL：format/limit/zh-CN/q 编码',
+    T.buildNominatimUrl('阳原县西庄村', null) ===
+      'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=zh-CN&q=' +
+      encodeURIComponent('阳原县西庄村'));
+  check('Nominatim URL 重试带 viewbox + bounded=0',
+    /&viewbox=113\.900000,40\.300000,114\.300000,40\.000000&bounded=0$/.test(
+      T.buildNominatimUrl('西庄村', '113.900000,40.300000,114.300000,40.000000')));
+
+  const norm = T.normalizeSearchResults([
+    { display_name: '西庄村, 东井集镇, 阳原县, 张家口市, 河北省, 中国', lat: '40.170000', lon: '114.100000', addresstype: 'village', class: 'place' },
+    { display_name: '', lat: '40.1', lon: '114.1' },
+    { display_name: '坏坐标', lat: 'abc', lon: '114.1' },
+    { display_name: '越界', lat: '91', lon: '114.1' },
+    null,
+    { display_name: '<img src=x onerror=alert(1)>村, 阳原县', lat: '40.18', lon: '114.11', type: 'hamlet' },
+  ]);
+  check('结果规范化：过滤空名/坏坐标/越界，坐标转数字',
+    norm.length === 2 && norm[0].lat === 40.17 && norm[0].type === 'village');
+  check('结果文本原样保留（界面 textContent 展示，不在此转义/拼 HTML）',
+    norm[1].displayName.indexOf('<img') === 0);
+  check('非数组结果规范化为空', T.normalizeSearchResults({ error: 'x' }).length === 0);
+
+  const merged = T.mergeSearchResults(
+    [{ displayName: '阳原县', lat: 40.1, lon: 114.1 }, { displayName: '西庄村（首查）', lat: 40.17, lon: 114.1 }],
+    [{ displayName: '西庄村（重试）', lat: 40.17, lon: 114.1 }, { displayName: '东庄村', lat: 40.18, lon: 114.12 }]);
+  check('合并优先重试结果 + 按坐标去重',
+    merged.map((r) => r.displayName).join('|') === '西庄村（重试）|东庄村|阳原县');
+
+  check('查不准判定：无结果重试', T.shouldRetrySearch('阳原县西庄村', []) === true);
+  check('查不准判定：结果不含村名重试',
+    T.shouldRetrySearch('阳原县西庄村', [{ displayName: '阳原县, 张家口市' }]) === true);
+  check('查不准判定：同名村在别的县重试',
+    T.shouldRetrySearch('阳原县西庄村', [{ displayName: '西庄村, 某镇, 蔚县, 张家口市' }]) === true);
+  check('查准不重试：本县本村命中',
+    T.shouldRetrySearch('阳原县西庄村', [{ displayName: '西庄村, 东井集镇, 阳原县, 张家口市' }]) === false);
+  check('无可提取村名不重试', T.shouldRetrySearch('西庄村', []) === false);
+
+  check('点选 zoom 按类型：村 13 / 镇 12 / 县 11 / 默认 13',
+    T.zoomForSearchResult({ type: 'village' }) === 13 &&
+    T.zoomForSearchResult({ type: 'town' }) === 12 &&
+    T.zoomForSearchResult({ type: 'county' }) === 11 &&
+    T.zoomForSearchResult({ type: 'whatever' }) === 13 &&
+    T.zoomForSearchResult(null) === 13);
+}
+
+async function searcherTests() {
+  console.log('== 地点搜索器：串行 / 间隔 ≥1.1s / 村名重试 / 失败抛错（mock fetch） ==');
+  const viewbox = '113.900000,40.300000,114.300000,40.000000';
+  {
+    /* 首查只回县城（不含村名）→ 村名+viewbox 重试，重试结果优先 */
+    const clock = fakeClock();
+    const urls = [];
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => {
+        urls.push(url);
+        const q = decodeURIComponent(url.split('&q=')[1].split('&')[0]);
+        if (q === '阳原县西庄村') {
+          return okJson([{ display_name: '阳原县, 张家口市, 河北省', lat: '40.100000', lon: '114.150000', addresstype: 'county' }]);
+        }
+        return okJson([{ display_name: '西庄村, 东井集镇, 阳原县, 张家口市', lat: '40.170000', lon: '114.100000', addresstype: 'village' }]);
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('阳原县西庄村', viewbox);
+    check('查不准自动重试：两次请求、第二次 q=村名且带 viewbox&bounded=0',
+      urls.length === 2 && decodeURIComponent(urls[1].split('&q=')[1].split('&')[0]) === '西庄村' &&
+      urls[1].indexOf('&viewbox=' + viewbox + '&bounded=0') >= 0, urls.join(' '));
+    check('重试结果优先展示且 retried 标记',
+      r.retried === true && r.retryKeyword === '西庄村' &&
+      r.results[0].displayName.indexOf('西庄村') === 0 && r.results.length === 2);
+    check('重试请求间隔 ≥1100ms', clock.sleeps.length >= 1 && clock.sleeps.every((ms) => ms >= 1100),
+      JSON.stringify(clock.sleeps));
+  }
+  {
+    /* 首查命中本县本村 → 不重试；并发两次搜索串行且间隔 ≥1.1s */
+    const clock = fakeClock();
+    const urls = [];
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => {
+        urls.push(url);
+        inFlight++; maxInFlight = Math.max(maxInFlight, inFlight);
+        return Promise.resolve().then(() => {
+          inFlight--;
+          return { ok: true, status: 200, json: () => Promise.resolve([
+            { display_name: '西庄村, 东井集镇, 阳原县', lat: '40.17', lon: '114.10' }]) };
+        });
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const both = await Promise.all([search('阳原县西庄村', viewbox), search('阳原县西庄村', viewbox)]);
+    check('查准不重试（每搜 1 次请求）', urls.length === 2 && both.every((r) => r.retried === false));
+    check('并发搜索串行执行（同时在途 ≤1）', maxInFlight === 1);
+    check('串行搜索间隔 ≥1100ms', clock.sleeps.every((ms) => ms >= 1100), JSON.stringify(clock.sleeps));
+  }
+  {
+    const clock = fakeClock();
+    const search = T.createPlaceSearcher({
+      fetchFn: () => httpError(500), sleep: clock.sleep, now: clock.now,
+    });
+    let err = null;
+    try { await search('阳原县西庄村', viewbox); } catch (e) { err = e; }
+    check('接口 HTTP 500 抛错明示（不编造结果）', !!err && /HTTP 500/.test(err.message));
+  }
+  {
+    const clock = fakeClock();
+    const search = T.createPlaceSearcher({
+      fetchFn: () => okJson({ error: 'Unable to geocode' }), sleep: clock.sleep, now: clock.now,
+    });
+    let err = null;
+    try { await search('某地', null); } catch (e) { err = e; }
+    check('接口返回非数组抛错明示', !!err && /返回异常/.test(err.message));
+  }
+  {
+    const clock = fakeClock();
+    const search = T.createPlaceSearcher({
+      fetchFn: () => new Promise(() => {}), sleep: clock.sleep, now: clock.now, timeoutMs: 20,
+    });
+    let err = null;
+    try { await search('某地', null); } catch (e) { err = e; }
+    check('搜索超时抛错明示', !!err && /超时/.test(err.message));
+  }
+  {
+    const clock = fakeClock();
+    const search = T.createPlaceSearcher({
+      fetchFn: () => okJson([]), sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('不存在的村子xyz', null);
+    check('无结果返回空数组（界面明示未找到）', r.results.length === 0 && r.retried === false);
+  }
+}
+
 (async () => {
   try {
     layerGeometryTests();
+    searchPureTests();
+    await searcherTests();
     await elevationChainTests();
     explainTests();
     await domTests();

@@ -321,7 +321,13 @@ window.L = {
     var el = document.getElementById(id);
     var m = {
       _click: null, _onMap: [],
-      setView: function () { return m; },
+      setView: function (ll, z) { window.__terrainStubView = [ll, z]; return m; },
+      getBounds: function () {
+        return {
+          getWest: function () { return 113.9; }, getSouth: function () { return 40.0; },
+          getEast: function () { return 114.3; }, getNorth: function () { return 40.3; },
+        };
+      },
       on: function (ev, fn) { if (ev === 'click') m._click = fn; return m; },
       invalidateSize: function () { return m; },
       hasLayer: function (l) { return m._onMap.indexOf(l) >= 0; },
@@ -399,6 +405,22 @@ window.__terrainStubAnnoTexts = function () {
       offset += locs.length;
       await route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ status: 'OK', results }) });
     });
+  }
+
+  /* Nominatim mock：handler(q, url) 返回结果数组或 {status}；记录请求 URL */
+  async function stubNominatim(page, handler) {
+    const urls = [];
+    await page.route('**/nominatim.openstreetmap.org/**', async (route) => {
+      const url = new URL(route.request().url());
+      urls.push(url);
+      const out = handler(url.searchParams.get('q') || '', url);
+      if (out && out.status) {
+        await route.fulfill({ status: out.status, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'error' });
+      } else {
+        await route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(out || []) });
+      }
+    });
+    return urls;
   }
 
   test('地图落点采样成功：经纬度/高程/热力图/依据出现', async ({ page }) => {
@@ -538,6 +560,137 @@ window.__terrainStubAnnoTexts = function () {
     expect(attributions).toContain('Esri');
     expect(attributions).toContain('OpenTopoMap');
     expect(attributions).toContain('OpenStreetMap');
+  });
+
+  test('地名注记：卫星层默认叠加、开关可关、切走移除切回按开关恢复', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    const labelsBtn = page.locator('#btn-terrain-labels');
+    await expect(labelsBtn).toContainText('地名注记');
+    await expect(labelsBtn).toHaveAttribute('aria-pressed', 'true');
+    const onMapUrls = () => page.evaluate(() => window.__terrainStubMap._onMap.map((l) => l.arg));
+    const LABELS_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+    expect(await onMapUrls()).toContain(LABELS_URL);
+    const labelsAttribution = await page.evaluate(() =>
+      (window.__terrainStubTileLayers || []).filter((l) => l.arg.indexOf('World_Boundaries_and_Places') >= 0)
+        .map((l) => l.opts.attribution).join(' '));
+    expect(labelsAttribution).toContain('Esri');
+    await expect(page.locator('#terrain-legend')).toContainText('地名注记');
+    /* 关闭注记 → 卫星层上移除 */
+    await labelsBtn.click();
+    await expect(labelsBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(await onMapUrls()).not.toContain(LABELS_URL);
+    /* 关着切到地形再切回卫星 → 仍不叠加（按开关状态） */
+    await page.locator('[data-base-layer="terrain"]').click();
+    expect(await onMapUrls()).not.toContain(LABELS_URL);
+    await page.locator('[data-base-layer="satellite"]').click();
+    expect(await onMapUrls()).not.toContain(LABELS_URL);
+    /* 重新开启 → 卫星层恢复叠加；开着切街道 → 移除（自带文字不叠） */
+    await labelsBtn.click();
+    await expect(labelsBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(await onMapUrls()).toContain(LABELS_URL);
+    await page.locator('[data-base-layer="street"]').click();
+    expect(await onMapUrls()).not.toContain(LABELS_URL);
+    await expect(page.locator('#terrain-layer-status')).toContainText('不叠加注记层');
+    await page.locator('[data-base-layer="satellite"]').click();
+    expect(await onMapUrls()).toContain(LABELS_URL);
+    const state = await page.evaluate(() => window.TerrainMap.getState());
+    expect(state.labelsOn).toBe(true);
+  });
+
+  test('地点搜索：地名防抖出结果，点选定位放大并自动采样（结果文本纯文本）', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    const urls = await stubNominatim(page, () => ([
+      { display_name: '西庄村, 东井集镇, 阳原县, 张家口市, 河北省, 中国', lat: '40.170000', lon: '114.100000', addresstype: 'village' },
+      { display_name: '<img src=x onerror=alert(1)>村, 蔚县, 张家口市', lat: '39.800000', lon: '114.500000', addresstype: 'village' },
+    ]));
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('#terrain-search-status')).toContainText('同名村多，看清结果里的市县');
+    await page.locator('#terrain-search-input').fill('阳原县西庄村');
+    const results = page.locator('#terrain-search-results .terrain-search-result');
+    await expect(results).toHaveCount(2, { timeout: 10000 });
+    await expect(results.first()).toContainText('西庄村, 东井集镇, 阳原县');
+    await expect(page.locator('#terrain-search-status')).toContainText('找到 2 个结果');
+    /* XSS：接口文本按纯文本呈现，不生成 img 元素 */
+    await expect(page.locator('#terrain-search-results img')).toHaveCount(0);
+    await expect(results.nth(1)).toContainText('<img src=x onerror=alert(1)>村');
+    expect(urls.length).toBe(1);
+    expect(urls[0].searchParams.get('format')).toBe('jsonv2');
+    expect(urls[0].searchParams.get('limit')).toBe('5');
+    expect(urls[0].searchParams.get('accept-language')).toBe('zh-CN');
+    expect(urls[0].searchParams.get('q')).toBe('阳原县西庄村');
+    await results.first().click();
+    await expect(page.locator('#terrain-coords')).toContainText('40.170000');
+    await expect(page.locator('#terrain-coords')).toContainText('114.100000');
+    await expect(page.locator('#terrain-elevation')).toContainText('184.0 米', { timeout: 15000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('已定位：西庄村');
+    const view = await page.evaluate(() => window.__terrainStubView);
+    expect(view).toEqual([[40.17, 114.1], 13]);
+  });
+
+  test('地点搜索：县+村查不准自动村名+viewbox 重试，重试结果优先', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    const urls = await stubNominatim(page, (q) => (q === '阳原县西庄村'
+      ? [{ display_name: '阳原县, 张家口市, 河北省, 中国', lat: '40.100000', lon: '114.150000', addresstype: 'county' }]
+      : [{ display_name: '西庄村, 东井集镇, 阳原县, 张家口市', lat: '40.170000', lon: '114.100000', addresstype: 'village' }]));
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.locator('#terrain-search-input').fill('阳原县西庄村');
+    const results = page.locator('#terrain-search-results .terrain-search-result');
+    await expect(results.first()).toContainText('西庄村, 东井集镇, 阳原县', { timeout: 15000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('已按「西庄村」在当前地图范围附近重试');
+    expect(urls.length).toBe(2);
+    expect(urls[1].searchParams.get('q')).toBe('西庄村');
+    expect(urls[1].searchParams.get('viewbox')).toBe('113.900000,40.300000,114.300000,40.000000');
+    expect(urls[1].searchParams.get('bounded')).toBe('0');
+  });
+
+  test('地点搜索：无结果/失败明示且不残留旧列表', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    await stubNominatim(page, (q) => {
+      if (q.indexOf('不存在') >= 0) return [];
+      if (q.indexOf('故障') >= 0) return { status: 500 };
+      return [{ display_name: '西庄村, 东井集镇, 阳原县', lat: '40.170000', lon: '114.100000', addresstype: 'village' }];
+    });
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    const results = page.locator('#terrain-search-results .terrain-search-result');
+    await page.locator('#terrain-search-input').fill('阳原县西庄村');
+    await expect(results).toHaveCount(1, { timeout: 10000 });
+    await page.locator('#terrain-search-input').fill('不存在的村子xyz');
+    await expect(page.locator('#terrain-search-status')).toContainText('未找到「不存在的村子xyz」', { timeout: 15000 });
+    await expect(results).toHaveCount(0);
+    await page.locator('#terrain-search-input').fill('故障村');
+    await expect(page.locator('#terrain-search-status')).toContainText('搜索失败', { timeout: 15000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('未显示任何结果');
+    await expect(results).toHaveCount(0);
+  });
+
+  test('地点搜索：坐标直达定位采样不走 Nominatim，非法坐标明示', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    const urls = await stubNominatim(page, () => []);
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.locator('#terrain-search-input').fill('91,114');
+    await page.locator('#btn-terrain-search').click();
+    await expect(page.locator('#terrain-search-status')).toContainText('坐标超出范围');
+    expect(urls.length).toBe(0);
+    await page.locator('#terrain-search-input').fill('40.174388，114.107010');
+    await page.locator('#btn-terrain-search').click();
+    await expect(page.locator('#terrain-coords')).toContainText('40.174388');
+    await expect(page.locator('#terrain-coords')).toContainText('114.107010');
+    await expect(page.locator('#terrain-elevation')).toContainText('184.0 米', { timeout: 15000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('坐标定位');
+    expect(urls.length).toBe(0);
+    const view = await page.evaluate(() => window.__terrainStubView);
+    expect(view).toEqual([[40.174388, 114.10701], 13]);
   });
 
   test('快捷定位：祖坟/候选按钮可见，点击定位采样并标出四点与分析标注', async ({ page }) => {
