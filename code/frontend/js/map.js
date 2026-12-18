@@ -6,11 +6,16 @@
  * World_Boundaries_and_Places 地名注记层、中文开关可关；地形/街道层自带
  * 文字不叠注记）/ 地形 OpenTopoMap（等高线山影）/ 街道 OpenStreetMap；
  * 瓦片在线免费加载，无法内置全国离线图（界面已注明）。
- * 地图上方地点搜索：地名走 Nominatim（防抖 700ms、串行、请求间隔
- * ≥1.1s、15s 超时；县+村连写查不准时提取村名 + 当前地图 viewbox 偏置
- * 自动重试一次并优先展示重试结果）；坐标「纬度,经度」（兼容中文逗号/
- * 空格）严格校验后直接定位采样，不走 Nominatim。结果列表点选定位放大
- * 并触发既有采样；无结果/失败明示不编造；同名村多，界面提醒看清市县。
+ * 地图上方地点搜索：地名多源降级，主源 Photon
+ * https://photon.komoot.io/api/（GeoJSON），失败（网络/超时/HTTP 错误/
+ * 响应格式异常，或按村名重试口径仍无可用结果）自动切备源 Nominatim；
+ * 两源都失败才明示搜索失败，界面标注本次实际搜索源（防抖 700ms、
+ * 串行、请求间隔 ≥1.1s、15s 超时，切换时仍串行不并发；县+村连写
+ * 查不准时提取村名重试一次并优先展示重试结果，Photon 重试带当前地图
+ * 中心 lat/lon 偏置、Nominatim 重试带 viewbox 偏置；同一次搜索只用
+ * 一个源的结果，不混源）；坐标「纬度,经度」（兼容中文逗号/空格）严格
+ * 校验后直接定位采样，不走搜索接口。结果列表点选定位放大并触发既有
+ * 采样；无结果/失败明示不编造、不残留旧结果；同名村多，提醒看清市县。
  * Leaflet CDN 动态注入，失败降级为经纬度定位采样。高程多源降级链（均免 key）：主源 OpenTopoData
  * https://api.opentopodata.org/v1/srtm30m（SRTM 30m 级地表模型值），
  * 失败自动切备源 Open-Elevation
@@ -849,11 +854,13 @@ function annotationGeometry(lat, lon, radiusM, stats) {
 }
 
 /* ================= 地点搜索（纯函数 + 可注入取数器） =================
- * 地名走 Nominatim（免 key 公共接口，遵守其使用政策：防抖、串行、
- * 请求间隔 ≥1.1s、结果 ≤5）；坐标输入不走接口。所有结果文本在界面层
- * 一律 textContent 插入，不拼 innerHTML。 */
+ * 地名多源降级（均免 key 公共接口）：主源 Photon、备源 Nominatim。
+ * 遵守公共接口礼貌口径：防抖、串行、请求间隔 ≥1.1s、结果 ≤5，源
+ * 切换时仍走同一串行队列与间隔，不并发打接口。坐标输入不走接口。
+ * 所有结果文本在界面层一律 textContent 插入，不拼 innerHTML。 */
 
 var PLACE_SEARCH = {
+  PHOTON_URL: 'https://photon.komoot.io/api/',
   NOMINATIM_URL: 'https://nominatim.openstreetmap.org/search',
   LIMIT: 5,
   DEBOUNCE_MS: 700,
@@ -861,6 +868,13 @@ var PLACE_SEARCH = {
   TIMEOUT_MS: 15000,
   MAX_RESULTS: 5,
 };
+
+/* 地点搜索降级链（顺序即优先级，与高程链同口径：同一次搜索只用一个
+ * 源的结果，不混源；主源整轮失败/无可用结果才切备源整轮重搜）。 */
+var SEARCH_SOURCES = [
+  { id: 'photon', name: 'Photon', url: PLACE_SEARCH.PHOTON_URL },
+  { id: 'nominatim', name: 'Nominatim', url: PLACE_SEARCH.NOMINATIM_URL },
+];
 
 /* 解析搜索框输入：
  * {kind:'empty'} | {kind:'coords',lat,lon}
@@ -962,8 +976,54 @@ function buildNominatimUrl(query, viewbox) {
   return url;
 }
 
+/* 当前地图范围中心 → Photon lat/lon 偏置。入参可为 bounds 对象
+ * {west,south,east,north} 或 buildViewbox 的字符串「西,北,东,南」。
+ * 非法/倒置返回 null（不带偏置，不给错中心）。 */
+function boundsCenter(bounds) {
+  var west, east, north, south;
+  if (typeof bounds === 'string') {
+    var parts = bounds.split(',');
+    if (parts.length !== 4) return null;
+    west = parseCoordValue(parts[0], -180, 180);
+    north = parseCoordValue(parts[1], -90, 90);
+    east = parseCoordValue(parts[2], -180, 180);
+    south = parseCoordValue(parts[3], -90, 90);
+    if (west === null || east === null || north === null || south === null) return null;
+  } else if (bounds && typeof bounds === 'object') {
+    west = typeof bounds.west === 'number' ? bounds.west : bounds.left;
+    east = typeof bounds.east === 'number' ? bounds.east : bounds.right;
+    north = typeof bounds.north === 'number' ? bounds.north : bounds.top;
+    south = typeof bounds.south === 'number' ? bounds.south : bounds.bottom;
+    var vals = [west, east, north, south];
+    for (var i = 0; i < vals.length; i++) {
+      if (typeof vals[i] !== 'number' || !isFinite(vals[i])) return null;
+    }
+    west = Math.max(-180, Math.min(180, west));
+    east = Math.max(-180, Math.min(180, east));
+    north = Math.max(-90, Math.min(90, north));
+    south = Math.max(-90, Math.min(90, south));
+  } else {
+    return null;
+  }
+  if (!(west < east) || !(south < north)) return null;
+  return { lat: (north + south) / 2, lon: (west + east) / 2 };
+}
+
+/* Photon 搜索 URL：q + limit，村名重试时带 lat/lon 地图中心偏置
+ * （Photon 官方参数 lat/lon，仅偏置排序不作硬过滤）。偏置非法则不带。 */
+function buildPhotonUrl(query, bias) {
+  var url = PLACE_SEARCH.PHOTON_URL + '?q=' + encodeURIComponent(query) +
+    '&limit=' + PLACE_SEARCH.LIMIT;
+  if (bias && validCoords(bias.lat, bias.lon)) {
+    url += '&lat=' + bias.lat.toFixed(6) + '&lon=' + bias.lon.toFixed(6);
+  }
+  return url;
+}
+
 /* Nominatim jsonv2 结果规范化：只保留有合法经纬度与非空 display_name
- * 的条目（坐标字符串严格校验），文本原样保留供 textContent 展示。 */
+ * 的条目（坐标字符串严格校验），文本原样保留供 textContent 展示。
+ * 两源规范化为同一形状 {displayName,lat,lon,type,className,source,
+ * sourceName}，村名重试判定/合并去重/点选 zoom 共用一套口径。 */
 function normalizeSearchResults(data) {
   if (!Array.isArray(data)) return [];
   var out = [];
@@ -981,9 +1041,76 @@ function normalizeSearchResults(data) {
       type: typeof item.addresstype === 'string' ? item.addresstype
         : (typeof item.type === 'string' ? item.type : ''),
       className: typeof item['class'] === 'string' ? item['class'] : '',
+      source: 'nominatim',
+      sourceName: 'Nominatim',
     });
   });
   return out.slice(0, PLACE_SEARCH.MAX_RESULTS);
+}
+
+/* Photon GeoJSON 结果规范化：features[].geometry.coordinates 为
+ * [lng,lat]（经度在前，勿写反），properties 含 name/city/state/
+ * country 等。displayName 按 name→locality/district→city→county→
+ * state→country 拼接去重（与 Nominatim display_name 同为「小地名,
+ * …, 市县」形状，村名重试的本县判定与同名村提醒共用）。只保留坐标
+ * 为有限数字且在范围内、至少有一段地名文本的条目。 */
+function normalizePhotonResults(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.features)) return [];
+  var out = [];
+  data.features.forEach(function (feature) {
+    if (!feature || typeof feature !== 'object') return;
+    var geom = feature.geometry;
+    var coords = geom && typeof geom === 'object' ? geom.coordinates : null;
+    if (!Array.isArray(coords) || coords.length < 2) return;
+    var lon = coords[0];
+    var lat = coords[1];
+    if (!validCoords(lat, lon)) return;
+    var props = feature.properties && typeof feature.properties === 'object'
+      ? feature.properties : {};
+    var parts = [];
+    ['name', 'locality', 'district', 'city', 'county', 'state', 'country'].forEach(function (key) {
+      var v = typeof props[key] === 'string' ? props[key].trim() : '';
+      if (v && parts.indexOf(v) < 0) parts.push(v);
+    });
+    if (!parts.length) return;
+    out.push({
+      displayName: parts.join(', ').slice(0, 300),
+      lat: lat,
+      lon: lon,
+      type: typeof props.type === 'string' ? props.type
+        : (typeof props.osm_value === 'string' ? props.osm_value : ''),
+      className: typeof props.osm_key === 'string' ? props.osm_key : '',
+      source: 'photon',
+      sourceName: 'Photon',
+    });
+  });
+  return out.slice(0, PLACE_SEARCH.MAX_RESULTS);
+}
+
+/* 单源响应解析：格式异常（Photon 非 GeoJSON features 数组 /
+ * Nominatim 非数组）抛错触发切源；格式正常但条目全不可用返回空数组，
+ * 由搜索器按村名重试口径处理后再决定是否切源。 */
+function parsePhotonResults(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.features)) {
+    throw new Error('Photon 返回异常（非 GeoJSON features）');
+  }
+  return normalizePhotonResults(data);
+}
+
+function parseNominatimResults(data) {
+  if (!Array.isArray(data)) throw new Error('Nominatim 返回异常');
+  return normalizeSearchResults(data);
+}
+
+/* 实际搜索源标注文案（纯函数，界面状态行用）：
+ * 主源成功「搜索源：Photon」；切备源写明原因（不可用/无可用结果）。 */
+function searchSourceLabel(res) {
+  if (!res || !res.source) return '';
+  if (!res.fallbackUsed) return '搜索源：' + res.source.name;
+  var reason = res.fallbackReason === 'no-results'
+    ? '主源 Photon 未找到可用结果'
+    : '主源 Photon 不可用';
+  return reason + '，已切换 ' + res.source.name + '（搜索源：' + res.source.name + '）';
 }
 
 /* 合并首查与重试结果：重试结果优先展示，按坐标去重，上限 MAX_RESULTS。 */
@@ -1018,24 +1145,37 @@ function shouldRetrySearch(query, results) {
   return !results.some(function (r) { return r.displayName.indexOf(countyCore) >= 0; });
 }
 
-/* 点选结果的合适放大级别（按 Nominatim addresstype/type）。 */
+/* 点选结果的合适放大级别（按两源规范化后的 type：Nominatim
+ * addresstype/type、Photon properties.type/osm_value）。 */
 function zoomForSearchResult(result) {
   var t = result && typeof result.type === 'string' ? result.type : '';
   var table = {
     country: 5, state: 7, region: 7, province: 7, city: 11, county: 11,
     district: 11, borough: 12, town: 12, township: 12, suburb: 13,
-    village: 13, hamlet: 14, neighbourhood: 14, quarter: 14,
+    village: 13, locality: 13, hamlet: 14, neighbourhood: 14, quarter: 14,
     road: 15, building: 16, house: 16,
   };
   return Object.prototype.hasOwnProperty.call(table, t) ? table[t] : 13;
 }
 
 /* 创建地点搜索器：串行队列（后发搜索等前一完成）、请求开始间隔
- * ≥ minIntervalMs、timeoutMs 超时（AbortController + 竞速兜底）。
- * search(query, viewbox) → {query, results, retried, retryKeyword}；
- * 查不准时自动以村名 + viewbox 偏置重试一次并合并（重试优先）。
- * 接口失败/返回异常抛错，由界面明示，不编造结果。
- * deps 可注入 fetchFn/sleep/now 等供 Node 测试。 */
+ * ≥ minIntervalMs、timeoutMs 超时（AbortController + 竞速兜底），
+ * 多源切换共用同一队列与间隔，不并发打接口。
+ * search(query, boundsOrViewbox) →
+ *   {query, results, retried, retryKeyword, source, fallbackUsed,
+ *    fallbackReason, attempts}
+ * 单源内口径（两源一致）：首查不带偏置；查不准（无结果/结果不含
+ * 村名/同名村在别的县）时以村名重试一次并合并（重试优先、坐标
+ * 去重），Photon 重试带地图中心 lat/lon 偏置、Nominatim 重试带
+ * viewbox 偏置。
+ * 降级口径：主源 Photon 整轮失败（网络/超时/HTTP 错误/响应格式
+ * 异常，含重试请求失败）或整轮无可用结果（首查为空且村名重试后
+ * 仍为空，或无可提取村名时首查为空）→ 切备源 Nominatim 整轮重搜，
+ * 不混源、不残留主源部分结果。主源已有可用结果但查不准、重试为空
+ * 时保留主源合并结果，不切源。备源成功返回其结果（可为空数组，
+ * 界面明示未找到并标注已切换）；备源也失败抛错，error.attempts
+ * 记录两源失败/无结果原因，由界面明示搜索失败，不编造结果。
+ * deps 可注入 fetchFn/sleep/now/sources 等供 Node 测试。 */
 function createPlaceSearcher(deps) {
   deps = deps || {};
   var fetchFn = deps.fetchFn || function (url, opts) { return fetch(url, opts); };
@@ -1043,12 +1183,13 @@ function createPlaceSearcher(deps) {
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   };
   var now = deps.now || function () { return Date.now(); };
+  var sources = deps.sources || SEARCH_SOURCES;
   var timeoutMs = deps.timeoutMs == null ? PLACE_SEARCH.TIMEOUT_MS : deps.timeoutMs;
   var minIntervalMs = deps.minIntervalMs == null ? PLACE_SEARCH.MIN_INTERVAL_MS : deps.minIntervalMs;
   var lastRequestStart = 0;
   var chain = Promise.resolve();
 
-  function fetchJsonOnce(url) {
+  function fetchJsonOnce(source, url) {
     var wait = Math.max(0, minIntervalMs - (now() - lastRequestStart));
     var paced = wait > 0 ? sleep(wait) : Promise.resolve();
     return paced.then(function () {
@@ -1058,7 +1199,7 @@ function createPlaceSearcher(deps) {
       var timeoutPromise = new Promise(function (resolve, reject) {
         timer = setTimeout(function () {
           if (controller) { try { controller.abort(); } catch (e) { /* 忽略 */ } }
-          var err = new Error('地点搜索请求超时（' + Math.round(timeoutMs / 1000) + ' 秒）');
+          var err = new Error(source.name + ' 请求超时（' + Math.round(timeoutMs / 1000) + ' 秒）');
           err.code = 'timeout';
           reject(err);
         }, timeoutMs);
@@ -1067,46 +1208,112 @@ function createPlaceSearcher(deps) {
         .then(function () { return fetchFn(url, controller ? { signal: controller.signal } : {}); })
         .then(function (resp) {
           if (!resp || !resp.ok) {
-            var err = new Error('地点搜索请求失败（HTTP ' + (resp ? resp.status : '无响应') + '）');
+            var err = new Error(source.name + ' 请求失败（HTTP ' + (resp ? resp.status : '无响应') + '）');
             err.status = resp ? resp.status : null;
             throw err;
           }
           return resp.json();
-        })
-        .then(function (data) {
-          if (!Array.isArray(data)) throw new Error('地点搜索接口返回异常');
-          return data;
         });
       return Promise.race([fetchPromise, timeoutPromise]).then(function (data) {
         clearTimeout(timer);
         return data;
       }, function (err) {
         clearTimeout(timer);
+        /* 网络层错误（fetch reject）补上源名，界面才能写明哪源不可用 */
+        if (err && !err.status && err.code !== 'timeout' &&
+            String(err.message || '').indexOf(source.name) !== 0) {
+          var wrapped = new Error(source.name + ' 请求失败（' + String(err.message || err) + '）');
+          wrapped.cause = err;
+          throw wrapped;
+        }
         throw err;
       });
     });
   }
 
-  function doSearch(query, viewbox) {
-    return fetchJsonOnce(buildNominatimUrl(query, null)).then(function (data) {
-      var results = normalizeSearchResults(data);
+  function sourceUrl(source, query, bias, viewbox) {
+    return source.id === 'photon'
+      ? buildPhotonUrl(query, bias)
+      : buildNominatimUrl(query, viewbox);
+  }
+
+  function parseSourceResults(source, data) {
+    return source.id === 'photon' ? parsePhotonResults(data) : parseNominatimResults(data);
+  }
+
+  /* 单源整轮搜索：首查 + 必要时村名偏置重试。失败抛错（切源信号），
+   * 成功返回 {results, retried, retryKeyword}，results 可为空。 */
+  function searchFromSource(source, query, bias, viewbox) {
+    return fetchJsonOnce(source, sourceUrl(source, query, null, null)).then(function (data) {
+      var results = parseSourceResults(source, data);
       var keyword = extractRetryKeyword(query);
       if (!shouldRetrySearch(query, results)) {
-        return { query: query, results: results, retried: false, retryKeyword: keyword };
+        return { results: results, retried: false, retryKeyword: keyword };
       }
-      return fetchJsonOnce(buildNominatimUrl(keyword, viewbox)).then(function (retryData) {
-        return {
-          query: query,
-          results: mergeSearchResults(results, normalizeSearchResults(retryData)),
-          retried: true,
-          retryKeyword: keyword,
-        };
-      });
+      return fetchJsonOnce(source, sourceUrl(source, keyword, bias, viewbox))
+        .then(function (retryData) {
+          return {
+            results: mergeSearchResults(results, parseSourceResults(source, retryData)),
+            retried: true,
+            retryKeyword: keyword,
+          };
+        });
     });
   }
 
-  return function searchPlace(query, viewbox) {
-    var run = chain.then(function () { return doSearch(query, viewbox); });
+  function doSearch(query, boundsOrViewbox) {
+    var viewbox = typeof boundsOrViewbox === 'string'
+      ? (boundsCenter(boundsOrViewbox) ? boundsOrViewbox : null)
+      : buildViewbox(boundsOrViewbox);
+    var bias = boundsCenter(boundsOrViewbox);
+    var attempts = [];
+    var chain2 = Promise.reject(new Error('尚未尝试任何搜索源'));
+    sources.forEach(function (source, idx) {
+      chain2 = chain2.catch(function () {
+        return searchFromSource(source, query, bias, viewbox).then(function (r) {
+          var isLast = idx === sources.length - 1;
+          if (!r.results.length && !isLast) {
+            /* 无可用结果且还有备源：记录后抛切源信号，不把空结果当成功 */
+            attempts.push({
+              source: source.id, name: source.name, outcome: 'no-results',
+              message: source.name + ' 未找到可用结果',
+            });
+            var err = new Error(source.name + ' 未找到可用结果');
+            err.code = 'no-results';
+            throw err;
+          }
+          return {
+            query: query,
+            results: r.results,
+            retried: r.retried,
+            retryKeyword: r.retryKeyword,
+            source: source,
+            fallbackUsed: idx > 0,
+            fallbackReason: idx > 0
+              ? (attempts[0] && attempts[0].outcome === 'no-results' ? 'no-results' : 'error')
+              : null,
+            attempts: attempts,
+          };
+        }, function (err) {
+          if (!(err && err.code === 'no-results')) {
+            attempts.push({
+              source: source.id, name: source.name, outcome: 'error',
+              message: String(err && err.message || err),
+            });
+          }
+          throw err;
+        });
+      });
+    });
+    return chain2.catch(function () {
+      var err = new Error(attempts.map(function (a) { return a.message; }).join('；'));
+      err.attempts = attempts;
+      throw err;
+    });
+  }
+
+  return function searchPlace(query, boundsOrViewbox) {
+    var run = chain.then(function () { return doSearch(query, boundsOrViewbox); });
     chain = run.then(function () {}, function () {});
     return run;
   };
@@ -1124,9 +1331,15 @@ var TerrainPure = {
   BASE_LAYERS: BASE_LAYERS, DEFAULT_BASE_LAYER_ID: DEFAULT_BASE_LAYER_ID,
   HILLSHADE_LAYER: HILLSHADE_LAYER, LABELS_LAYER: LABELS_LAYER,
   labelsVisible: labelsVisible, baseLayerById: baseLayerById,
-  PLACE_SEARCH: PLACE_SEARCH, parseSearchInput: parseSearchInput,
+  PLACE_SEARCH: PLACE_SEARCH, SEARCH_SOURCES: SEARCH_SOURCES,
+  parseSearchInput: parseSearchInput,
   extractRetryKeyword: extractRetryKeyword, buildViewbox: buildViewbox,
-  buildNominatimUrl: buildNominatimUrl, normalizeSearchResults: normalizeSearchResults,
+  boundsCenter: boundsCenter,
+  buildPhotonUrl: buildPhotonUrl, buildNominatimUrl: buildNominatimUrl,
+  normalizeSearchResults: normalizeSearchResults,
+  normalizePhotonResults: normalizePhotonResults,
+  parsePhotonResults: parsePhotonResults, parseNominatimResults: parseNominatimResults,
+  searchSourceLabel: searchSourceLabel,
   mergeSearchResults: mergeSearchResults, shouldRetrySearch: shouldRetrySearch,
   zoomForSearchResult: zoomForSearchResult, createPlaceSearcher: createPlaceSearcher,
   QUICK_POINTS: QUICK_POINTS, quickPointById: quickPointById, LEGEND_ITEMS: LEGEND_ITEMS,
@@ -1172,7 +1385,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
   var requestChain = Promise.resolve();
   /* 多源降级链取数器（单例：请求间隔状态跨采样保持，防打爆公共接口） */
   var elevationFetcher = createElevationFetcher({});
-  /* 地点搜索器（单例：串行 + 间隔状态跨搜索保持，守 Nominatim 政策） */
+  /* 地点搜索器（单例：串行 + 间隔状态跨搜索/切源保持，不并发打接口） */
   var placeSearcher = createPlaceSearcher({});
   var searchDebounceTimer = null;
   var searchSeq = 0;
@@ -1643,9 +1856,10 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
   }
 
   /* ---- 地点搜索（地图上方搜索框） ----
-   * 地名：输入防抖 700ms 自动搜（回车/点「搜索」立即搜），串行 + 间隔
-   * ≥1.1s 由 placeSearcher 保证；坐标：回车/点「搜索」直接定位采样，
-   * 不走 Nominatim（输入中途的半截坐标不误触发采样）。
+   * 地名：输入防抖 700ms 自动搜（回车/点「搜索」立即搜），主源
+   * Photon、失败自动切备源 Nominatim，串行 + 间隔 ≥1.1s 由
+   * placeSearcher 保证，状态行标注实际搜索源；坐标：回车/点「搜索」
+   * 直接定位采样，不走搜索接口（半截坐标不误触发采样）。
    * 结果/状态文本全部 textContent；新搜索先清旧列表，无结果/失败明示。 */
   function clearSearchResults() {
     var list = byId('terrain-search-results');
@@ -1677,17 +1891,20 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
 
   function selectSearchResult(r) {
     ensureMap();
-    setText('terrain-search-status', '已定位：' + r.displayName + '，正在采样…');
+    setText('terrain-search-status', '已定位：' + r.displayName +
+      (r.sourceName ? '（搜索源：' + r.sourceName + '）' : '') + '，正在采样…');
     return setPoint(r.lat, r.lon, { pan: true, zoom: zoomForSearchResult(r) });
   }
 
-  function currentViewbox() {
+  /* 当前地图范围：搜索器据此算 Photon lat/lon 中心偏置与 Nominatim
+   * viewbox 偏置（村名重试用）；地图未就绪返回 null（不带偏置）。 */
+  function currentMapBounds() {
     if (!map || typeof map.getBounds !== 'function') return null;
     try {
       var b = map.getBounds();
-      return buildViewbox({
+      return {
         west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth(),
-      });
+      };
     } catch (e) {
       return null;
     }
@@ -1715,17 +1932,20 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
       return setPoint(parsed.lat, parsed.lon, { pan: true, zoom: 13 });
     }
     clearSearchResults(); /* 先清旧列表，搜索中/失败都不残留误导 */
-    setText('terrain-search-status', '正在搜索「' + parsed.query + '」…');
-    return placeSearcher(parsed.query, currentViewbox()).then(function (res) {
+    setText('terrain-search-status', '正在搜索「' + parsed.query +
+      '」（主源 Photon，失败自动切换 Nominatim）…');
+    return placeSearcher(parsed.query, currentMapBounds()).then(function (res) {
       if (mySeq !== searchSeq) return false; /* 已有更新的搜索，丢弃旧结果 */
       if (!res.results.length) {
         clearSearchResults();
-        setText('terrain-search-status', '未找到「' + parsed.query +
-          '」。可以换个写法（只输村名、或县名+村名），或直接输入坐标「纬度,经度」。');
+        setText('terrain-search-status', '未找到「' + parsed.query + '」（' +
+          searchSourceLabel(res) + '，无可用结果）。可以换个写法' +
+          '（只输村名、或县名+村名），或直接输入坐标「纬度,经度」。');
         return false;
       }
       renderSearchResults(res.results);
-      setText('terrain-search-status', '找到 ' + res.results.length + ' 个结果' +
+      setText('terrain-search-status', '找到 ' + res.results.length + ' 个结果（' +
+        searchSourceLabel(res) + '）' +
         (res.retried ? '（已按「' + res.retryKeyword + '」在当前地图范围附近重试，优先展示）' : '') +
         '。同名村多，看清结果里的市县再点选，点选后自动定位采样。');
       return true;
@@ -1733,7 +1953,8 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
       if (mySeq !== searchSeq) return false;
       clearSearchResults();
       setText('terrain-search-status', '搜索失败：' + String(err && err.message || err) +
-        '。地点搜索接口（Nominatim）暂不可用或网络不通，未显示任何结果；' +
+        '。地点搜索主源 Photon 与备源 Nominatim 均未给出可用结果' +
+        '（接口暂不可用或网络不通），未显示任何结果；' +
         '可以稍后重试，或直接输入坐标「纬度,经度」、点击地图标记。');
       return false;
     });
@@ -1752,7 +1973,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     if (parsed.kind === 'empty') {
       searchSeq += 1; /* 作废在途搜索结果，避免清空后旧列表冒出来 */
       clearSearchResults();
-      setText('terrain-search-status', '输入地名自动搜索；坐标「纬度,经度」输入后按回车或点「搜索」。同名村多，看清结果里的市县再点选。');
+      setText('terrain-search-status', '输入地名自动搜索（主源 Photon，失败自动切换 Nominatim）；坐标「纬度,经度」输入后按回车或点「搜索」。同名村多，看清结果里的市县再点选。');
       return;
     }
     if (parsed.kind !== 'place') return; /* 坐标等回车/按钮，不防抖误触发 */

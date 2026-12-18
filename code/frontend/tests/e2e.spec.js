@@ -407,7 +407,34 @@ window.__terrainStubAnnoTexts = function () {
     });
   }
 
-  /* Nominatim mock：handler(q, url) 返回结果数组或 {status}；记录请求 URL */
+  /* Photon mock（主源）：handler(q, url) 返回 features 数组、{status} 或原始对象；
+   * {abort:true} 模拟主源网络不可达；记录请求 URL */
+  function photonFeature(name, lat, lon, props) {
+    return {
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [lon, lat] },
+      properties: Object.assign({ name, country: '中国' }, props || {}),
+    };
+  }
+  async function stubPhoton(page, handler) {
+    const urls = [];
+    await page.route('**/photon.komoot.io/**', async (route) => {
+      const url = new URL(route.request().url());
+      urls.push(url);
+      const out = handler(url.searchParams.get('q') || '', url);
+      if (out && out.abort) {
+        await route.abort();
+      } else if (out && out.status) {
+        await route.fulfill({ status: out.status, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'error' });
+      } else {
+        const body = Array.isArray(out) ? { type: 'FeatureCollection', features: out } : (out || { type: 'FeatureCollection', features: [] });
+        await route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
+      }
+    });
+    return urls;
+  }
+
+  /* Nominatim mock（备源）：handler(q, url) 返回结果数组或 {status}；记录请求 URL */
   async function stubNominatim(page, handler) {
     const urls = [];
     await page.route('**/nominatim.openstreetmap.org/**', async (route) => {
@@ -600,59 +627,122 @@ window.__terrainStubAnnoTexts = function () {
     expect(state.labelsOn).toBe(true);
   });
 
-  test('地点搜索：地名防抖出结果，点选定位放大并自动采样（结果文本纯文本）', async ({ page }) => {
+  test('地点搜索：Photon 主源地名防抖出结果，点选定位放大并自动采样（结果文本纯文本）', async ({ page }) => {
     await stubLeaflet(page);
     await stubElevationSuccess(page);
-    const urls = await stubNominatim(page, () => ([
-      { display_name: '西庄村, 东井集镇, 阳原县, 张家口市, 河北省, 中国', lat: '40.170000', lon: '114.100000', addresstype: 'village' },
-      { display_name: '<img src=x onerror=alert(1)>村, 蔚县, 张家口市', lat: '39.800000', lon: '114.500000', addresstype: 'village' },
+    const photonUrls = await stubPhoton(page, () => ([
+      photonFeature('西庄村', 40.17, 114.10, { city: '张家口市', county: '阳原县', state: '河北省', type: 'village' }),
+      photonFeature('<img src=x onerror=alert(1)>村', 39.8, 114.5, { city: '蔚县', state: '河北省', type: 'village' }),
     ]));
+    const nominatimUrls = await stubNominatim(page, () => []);
     await gotoPage(page, '#/terrain');
     await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('#terrain-search-status')).toContainText('主源 Photon，失败自动切换 Nominatim');
     await expect(page.locator('#terrain-search-status')).toContainText('同名村多，看清结果里的市县');
     await page.locator('#terrain-search-input').fill('阳原县西庄村');
     const results = page.locator('#terrain-search-results .terrain-search-result');
     await expect(results).toHaveCount(2, { timeout: 10000 });
-    await expect(results.first()).toContainText('西庄村, 东井集镇, 阳原县');
+    await expect(results.first()).toContainText('西庄村, 张家口市, 阳原县');
     await expect(page.locator('#terrain-search-status')).toContainText('找到 2 个结果');
+    await expect(page.locator('#terrain-search-status')).toContainText('搜索源：Photon');
     /* XSS：接口文本按纯文本呈现，不生成 img 元素 */
     await expect(page.locator('#terrain-search-results img')).toHaveCount(0);
     await expect(results.nth(1)).toContainText('<img src=x onerror=alert(1)>村');
-    expect(urls.length).toBe(1);
-    expect(urls[0].searchParams.get('format')).toBe('jsonv2');
-    expect(urls[0].searchParams.get('limit')).toBe('5');
-    expect(urls[0].searchParams.get('accept-language')).toBe('zh-CN');
-    expect(urls[0].searchParams.get('q')).toBe('阳原县西庄村');
+    expect(photonUrls.length).toBe(1);
+    expect(photonUrls[0].searchParams.get('q')).toBe('阳原县西庄村');
+    expect(photonUrls[0].searchParams.get('limit')).toBe('5');
+    expect(photonUrls[0].searchParams.get('lat')).toBeNull();
+    expect(nominatimUrls.length).toBe(0);
     await results.first().click();
     await expect(page.locator('#terrain-coords')).toContainText('40.170000');
     await expect(page.locator('#terrain-coords')).toContainText('114.100000');
     await expect(page.locator('#terrain-elevation')).toContainText('184.0 米', { timeout: 15000 });
     await expect(page.locator('#terrain-search-status')).toContainText('已定位：西庄村');
+    await expect(page.locator('#terrain-search-status')).toContainText('搜索源：Photon');
     const view = await page.evaluate(() => window.__terrainStubView);
     expect(view).toEqual([[40.17, 114.1], 13]);
   });
 
-  test('地点搜索：县+村查不准自动村名+viewbox 重试，重试结果优先', async ({ page }) => {
+  test('地点搜索：县+村查不准自动村名+lat/lon 偏置重试（Photon），重试结果优先', async ({ page }) => {
     await stubLeaflet(page);
     await stubElevationSuccess(page);
-    const urls = await stubNominatim(page, (q) => (q === '阳原县西庄村'
+    const photonUrls = await stubPhoton(page, (q) => (q === '阳原县西庄村'
+      ? [photonFeature('阳原县', 40.10, 114.15, { city: '张家口市', state: '河北省', type: 'county' })]
+      : [photonFeature('西庄村', 40.17, 114.10, { city: '张家口市', county: '阳原县', state: '河北省', type: 'village' })]));
+    const nominatimUrls = await stubNominatim(page, () => []);
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.locator('#terrain-search-input').fill('阳原县西庄村');
+    const results = page.locator('#terrain-search-results .terrain-search-result');
+    await expect(results.first()).toContainText('西庄村, 张家口市, 阳原县', { timeout: 15000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('已按「西庄村」在当前地图范围附近重试');
+    await expect(page.locator('#terrain-search-status')).toContainText('搜索源：Photon');
+    expect(photonUrls.length).toBe(2);
+    expect(photonUrls[1].searchParams.get('q')).toBe('西庄村');
+    /* stub 地图范围 west113.9/south40.0/east114.3/north40.3 → 中心 40.15,114.10 */
+    expect(photonUrls[1].searchParams.get('lat')).toBe('40.150000');
+    expect(photonUrls[1].searchParams.get('lon')).toBe('114.100000');
+    expect(nominatimUrls.length).toBe(0);
+  });
+
+  test('地点搜索：Photon 不可达自动切 Nominatim，状态标注切换且点选采样', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    const photonUrls = await stubPhoton(page, () => ({ abort: true }));
+    const nominatimUrls = await stubNominatim(page, () => ([
+      { display_name: '西庄村, 东井集镇, 阳原县, 张家口市', lat: '40.170000', lon: '114.100000', addresstype: 'village' },
+    ]));
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.locator('#terrain-search-input').fill('阳原县西庄村');
+    const results = page.locator('#terrain-search-results .terrain-search-result');
+    await expect(results).toHaveCount(1, { timeout: 15000 });
+    await expect(results.first()).toContainText('西庄村, 东井集镇, 阳原县');
+    await expect(page.locator('#terrain-search-status')).toContainText('主源 Photon 不可用，已切换 Nominatim');
+    expect(photonUrls.length).toBe(1);
+    expect(nominatimUrls.length).toBe(1);
+    expect(nominatimUrls[0].searchParams.get('format')).toBe('jsonv2');
+    expect(nominatimUrls[0].searchParams.get('limit')).toBe('5');
+    expect(nominatimUrls[0].searchParams.get('accept-language')).toBe('zh-CN');
+    expect(nominatimUrls[0].searchParams.get('q')).toBe('阳原县西庄村');
+    await results.first().click();
+    await expect(page.locator('#terrain-coords')).toContainText('40.170000');
+    await expect(page.locator('#terrain-elevation')).toContainText('184.0 米', { timeout: 15000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('搜索源：Nominatim');
+  });
+
+  test('地点搜索：Photon 无可用结果切 Nominatim 村名重试，标注无结果切换', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    const photonUrls = await stubPhoton(page, () => []);
+    const nominatimUrls = await stubNominatim(page, (q) => (q === '阳原县西庄村'
       ? [{ display_name: '阳原县, 张家口市, 河北省, 中国', lat: '40.100000', lon: '114.150000', addresstype: 'county' }]
       : [{ display_name: '西庄村, 东井集镇, 阳原县, 张家口市', lat: '40.170000', lon: '114.100000', addresstype: 'village' }]));
     await gotoPage(page, '#/terrain');
     await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
     await page.locator('#terrain-search-input').fill('阳原县西庄村');
     const results = page.locator('#terrain-search-results .terrain-search-result');
-    await expect(results.first()).toContainText('西庄村, 东井集镇, 阳原县', { timeout: 15000 });
+    await expect(results.first()).toContainText('西庄村, 东井集镇, 阳原县', { timeout: 20000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('主源 Photon 未找到可用结果，已切换 Nominatim');
     await expect(page.locator('#terrain-search-status')).toContainText('已按「西庄村」在当前地图范围附近重试');
-    expect(urls.length).toBe(2);
-    expect(urls[1].searchParams.get('q')).toBe('西庄村');
-    expect(urls[1].searchParams.get('viewbox')).toBe('113.900000,40.300000,114.300000,40.000000');
-    expect(urls[1].searchParams.get('bounded')).toBe('0');
+    /* Photon 首查+村名 lat/lon 重试仍空 → Nominatim 首查+村名 viewbox 重试 */
+    expect(photonUrls.length).toBe(2);
+    expect(photonUrls[1].searchParams.get('q')).toBe('西庄村');
+    expect(photonUrls[1].searchParams.get('lat')).toBe('40.150000');
+    expect(nominatimUrls.length).toBe(2);
+    expect(nominatimUrls[1].searchParams.get('q')).toBe('西庄村');
+    expect(nominatimUrls[1].searchParams.get('viewbox')).toBe('113.900000,40.300000,114.300000,40.000000');
+    expect(nominatimUrls[1].searchParams.get('bounded')).toBe('0');
   });
 
-  test('地点搜索：无结果/失败明示且不残留旧列表', async ({ page }) => {
+  test('地点搜索：两源无结果/两源失败明示且不残留旧列表', async ({ page }) => {
     await stubLeaflet(page);
     await stubElevationSuccess(page);
+    await stubPhoton(page, (q) => {
+      if (q.indexOf('不存在') >= 0) return [];
+      if (q.indexOf('故障') >= 0) return { status: 500 };
+      return [photonFeature('西庄村', 40.17, 114.10, { city: '张家口市', county: '阳原县', state: '河北省', type: 'village' })];
+    });
     await stubNominatim(page, (q) => {
       if (q.indexOf('不存在') >= 0) return [];
       if (q.indexOf('故障') >= 0) return { status: 500 };
@@ -665,22 +755,27 @@ window.__terrainStubAnnoTexts = function () {
     await expect(results).toHaveCount(1, { timeout: 10000 });
     await page.locator('#terrain-search-input').fill('不存在的村子xyz');
     await expect(page.locator('#terrain-search-status')).toContainText('未找到「不存在的村子xyz」', { timeout: 15000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('已切换 Nominatim');
     await expect(results).toHaveCount(0);
     await page.locator('#terrain-search-input').fill('故障村');
     await expect(page.locator('#terrain-search-status')).toContainText('搜索失败', { timeout: 15000 });
+    await expect(page.locator('#terrain-search-status')).toContainText('Photon');
+    await expect(page.locator('#terrain-search-status')).toContainText('Nominatim');
     await expect(page.locator('#terrain-search-status')).toContainText('未显示任何结果');
     await expect(results).toHaveCount(0);
   });
 
-  test('地点搜索：坐标直达定位采样不走 Nominatim，非法坐标明示', async ({ page }) => {
+  test('地点搜索：坐标直达定位采样不走两源搜索接口，非法坐标明示', async ({ page }) => {
     await stubLeaflet(page);
     await stubElevationSuccess(page);
+    const photonUrls = await stubPhoton(page, () => []);
     const urls = await stubNominatim(page, () => []);
     await gotoPage(page, '#/terrain');
     await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
     await page.locator('#terrain-search-input').fill('91,114');
     await page.locator('#btn-terrain-search').click();
     await expect(page.locator('#terrain-search-status')).toContainText('坐标超出范围');
+    expect(photonUrls.length).toBe(0);
     expect(urls.length).toBe(0);
     await page.locator('#terrain-search-input').fill('40.174388，114.107010');
     await page.locator('#btn-terrain-search').click();
@@ -688,6 +783,7 @@ window.__terrainStubAnnoTexts = function () {
     await expect(page.locator('#terrain-coords')).toContainText('114.107010');
     await expect(page.locator('#terrain-elevation')).toContainText('184.0 米', { timeout: 15000 });
     await expect(page.locator('#terrain-search-status')).toContainText('坐标定位');
+    expect(photonUrls.length).toBe(0);
     expect(urls.length).toBe(0);
     const view = await page.evaluate(() => window.__terrainStubView);
     expect(view).toEqual([[40.174388, 114.10701], 13]);

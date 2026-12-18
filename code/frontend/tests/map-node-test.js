@@ -178,6 +178,17 @@ function topoPayload(url, base) {
   const n = locCount(url);
   return { status: 'OK', results: Array.from({ length: n }, (_, i) => ({ elevation: base + i })) };
 }
+function photonFeature(name, lat, lon, props) {
+  return {
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [lon, lat] },
+    properties: Object.assign({ name, country: '中国' }, props || {}),
+  };
+}
+function photonPayload(features) {
+  return { type: 'FeatureCollection', features };
+}
+function qOf(url) { return new URL(url).searchParams.get('q'); }
 function openElevPayload(url, base) {
   const n = locCount(url);
   return { results: Array.from({ length: n }, (_, i) => ({ latitude: 0, longitude: 0, elevation: base + i })) };
@@ -520,47 +531,74 @@ async function domTests() {
   check('切回卫星层状态文案含地名注记',
     byIdMap.get('terrain-layer-status').textContent.indexOf('地名注记') >= 0);
 
-  /* 场景 5：地名搜索出结果渲染（textContent）+ 无结果清旧列表 + 坐标直达 */
+  /* 场景 5：Photon 主源搜索渲染（textContent）+ 源标注 + 切源 + 无结果清旧列表 + 坐标直达 */
   const searchUrls = [];
+  let photonDown = false;
   sandbox.fetch = (url) => {
-    if (url.indexOf('nominatim.openstreetmap.org') >= 0) {
+    if (url.indexOf('photon.komoot.io') >= 0 || url.indexOf('nominatim.openstreetmap.org') >= 0) {
       searchUrls.push(url);
-      const q = decodeURIComponent(url.split('&q=')[1].split('&')[0]);
+      const q = qOf(url);
+      if (url.indexOf('photon.komoot.io') >= 0) {
+        if (photonDown) return httpError(500);
+        if (q.indexOf('不存在') >= 0) return okJson(photonPayload([]));
+        return okJson(photonPayload([
+          photonFeature('西庄村', 40.17, 114.10,
+            { city: '张家口市', county: '阳原县', state: '河北省', type: 'village' }),
+          photonFeature('<img src=x onerror=alert(1)>村', 39.8, 114.5,
+            { city: '蔚县', state: '河北省', type: 'village' }),
+        ]));
+      }
       if (q.indexOf('不存在') >= 0) return okJson([]);
       return okJson([
         { display_name: '西庄村, 东井集镇, 阳原县, 张家口市', lat: '40.170000', lon: '114.100000', addresstype: 'village' },
-        { display_name: '<img src=x onerror=alert(1)>村, 蔚县', lat: '39.800000', lon: '114.500000', addresstype: 'village' },
       ]);
     }
     return okJson(topoPayload(url, 100));
   };
   ok = await TM.searchPlace('阳原县西庄村');
   const resultList = byIdMap.get('terrain-search-results');
-  check('地名搜索成功且结果列表渲染 2 条', ok === true && resultList.children.length === 2);
+  check('Photon 地名搜索成功且结果列表渲染 2 条（只打主源）',
+    ok === true && resultList.children.length === 2 &&
+    searchUrls.length === 1 && searchUrls[0].indexOf('photon.komoot.io') >= 0);
   check('结果文本含市县供辨认、XSS 串按纯文本呈现',
-    resultList.textContent.indexOf('西庄村, 东井集镇, 阳原县') >= 0 &&
+    resultList.textContent.indexOf('西庄村, 张家口市, 阳原县') >= 0 &&
     resultList.textContent.indexOf('<img src=x onerror=alert(1)>村') >= 0);
-  check('搜索状态提醒同名村看清市县',
+  check('搜索状态标注搜索源 Photon 且提醒同名村看清市县',
+    byIdMap.get('terrain-search-status').textContent.indexOf('搜索源：Photon') >= 0 &&
     byIdMap.get('terrain-search-status').textContent.indexOf('同名村多，看清结果里的市县') >= 0);
+  photonDown = true;
+  ok = await TM.searchPlace('阳原县西庄村');
+  check('Photon 不可用自动切 Nominatim 且状态标注切换',
+    ok === true && resultList.children.length === 1 &&
+    resultList.textContent.indexOf('西庄村, 东井集镇, 阳原县') >= 0 &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('主源 Photon 不可用，已切换 Nominatim') >= 0,
+    byIdMap.get('terrain-search-status').textContent);
+  photonDown = false;
   ok = await TM.searchPlace('不存在的村子xyz');
-  check('无结果明示且旧列表已清（不残留误导）',
+  check('两源无结果明示未找到且旧列表已清（不残留误导）',
     ok === false && resultList.children.length === 0 &&
-    byIdMap.get('terrain-search-status').textContent.indexOf('未找到') >= 0);
-  const nominatimBefore = searchUrls.length;
+    byIdMap.get('terrain-search-status').textContent.indexOf('未找到') >= 0 &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('已切换 Nominatim') >= 0,
+    byIdMap.get('terrain-search-status').textContent);
+  const searchBefore = searchUrls.length;
   ok = await TM.searchPlace('91,114');
   check('非法坐标明示且不发搜索请求',
-    ok === false && searchUrls.length === nominatimBefore &&
+    ok === false && searchUrls.length === searchBefore &&
     byIdMap.get('terrain-search-status').textContent.indexOf('超出范围') >= 0);
   ok = await TM.searchPlace('40.174388，114.107010');
-  check('坐标（中文逗号）直达定位采样且不走 Nominatim',
-    ok === true && searchUrls.length === nominatimBefore &&
+  check('坐标（中文逗号）直达定位采样且不走两源搜索接口',
+    ok === true && searchUrls.length === searchBefore &&
     byIdMap.get('terrain-coords').textContent.indexOf('40.174388') >= 0 &&
     byIdMap.get('terrain-search-status').textContent.indexOf('坐标定位') >= 0);
   sandbox.fetch = () => httpError(500);
   ok = await TM.searchPlace('阳原县东庄村');
-  check('搜索接口失败明示且列表为空',
+  check('两源都失败明示搜索失败且列表为空',
     ok === false && resultList.children.length === 0 &&
-    byIdMap.get('terrain-search-status').textContent.indexOf('搜索失败') >= 0);
+    byIdMap.get('terrain-search-status').textContent.indexOf('搜索失败') >= 0 &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('Photon') >= 0 &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('Nominatim') >= 0 &&
+    byIdMap.get('terrain-search-status').textContent.indexOf('未显示任何结果') >= 0,
+    byIdMap.get('terrain-search-status').textContent);
 }
 
 
@@ -667,6 +705,11 @@ function searchPureTests() {
   check('搜索常量：防抖 700ms、间隔 ≥1100ms、超时 15s、limit 5',
     T.PLACE_SEARCH.DEBOUNCE_MS === 700 && T.PLACE_SEARCH.MIN_INTERVAL_MS === 1100 &&
     T.PLACE_SEARCH.TIMEOUT_MS === 15000 && T.PLACE_SEARCH.LIMIT === 5);
+  check('搜索降级链：主源 Photon、备源 Nominatim（顺序即优先级）',
+    T.SEARCH_SOURCES.map((x) => x.id).join(',') === 'photon,nominatim' &&
+    T.PLACE_SEARCH.PHOTON_URL === 'https://photon.komoot.io/api/' &&
+    T.SEARCH_SOURCES[0].url === T.PLACE_SEARCH.PHOTON_URL &&
+    T.SEARCH_SOURCES[1].url === T.PLACE_SEARCH.NOMINATIM_URL);
   const c1 = T.parseSearchInput('40.174388,114.107010');
   check('坐标英文逗号直达', c1.kind === 'coords' && c1.lat === 40.174388 && c1.lon === 114.107010);
   const c2 = T.parseSearchInput('40.174388，114.107010');
@@ -715,6 +758,26 @@ function searchPureTests() {
   check('Nominatim URL 重试带 viewbox + bounded=0',
     /&viewbox=113\.900000,40\.300000,114\.300000,40\.000000&bounded=0$/.test(
       T.buildNominatimUrl('西庄村', '113.900000,40.300000,114.300000,40.000000')));
+  check('Photon URL：q 编码 + limit=5（首查不带偏置）',
+    T.buildPhotonUrl('阳原县西庄村', null) ===
+      'https://photon.komoot.io/api/?q=' + encodeURIComponent('阳原县西庄村') + '&limit=5');
+  check('地图中心偏置：bounds 对象与 viewbox 字符串同结果',
+    (() => {
+      const a = T.boundsCenter({ west: 113.9, south: 40.0, east: 114.3, north: 40.3 });
+      const b = T.boundsCenter('113.900000,40.300000,114.300000,40.000000');
+      return near(a.lat, 40.15) && near(a.lon, 114.1) && near(b.lat, 40.15) && near(b.lon, 114.1);
+    })());
+  check('地图中心偏置非法返回 null（倒置/NaN/坏串）',
+    T.boundsCenter({ west: 114.3, south: 40.0, east: 113.9, north: 40.3 }) === null &&
+    T.boundsCenter({ west: NaN, south: 40, east: 114, north: 41 }) === null &&
+    T.boundsCenter('abc') === null && T.boundsCenter(null) === null);
+  check('Photon URL 村名重试带 lat/lon 偏置（地图中心）',
+    T.buildPhotonUrl('西庄村', T.boundsCenter({ west: 113.9, south: 40.0, east: 114.3, north: 40.3 })) ===
+      'https://photon.komoot.io/api/?q=' + encodeURIComponent('西庄村') +
+      '&limit=5&lat=40.150000&lon=114.100000');
+  check('Photon URL 偏置非法不带 lat/lon',
+    T.buildPhotonUrl('西庄村', { lat: 91, lon: 114 }) ===
+      'https://photon.komoot.io/api/?q=' + encodeURIComponent('西庄村') + '&limit=5');
 
   const norm = T.normalizeSearchResults([
     { display_name: '西庄村, 东井集镇, 阳原县, 张家口市, 河北省, 中国', lat: '40.170000', lon: '114.100000', addresstype: 'village', class: 'place' },
@@ -729,6 +792,45 @@ function searchPureTests() {
   check('结果文本原样保留（界面 textContent 展示，不在此转义/拼 HTML）',
     norm[1].displayName.indexOf('<img') === 0);
   check('非数组结果规范化为空', T.normalizeSearchResults({ error: 'x' }).length === 0);
+  check('Nominatim 结果带来源标注', norm[0].source === 'nominatim' && norm[0].sourceName === 'Nominatim');
+
+  const pnorm = T.normalizePhotonResults(photonPayload([
+    photonFeature('西庄村', 40.17, 114.10,
+      { city: '张家口市', county: '阳原县', state: '河北省', type: 'village', osm_key: 'place', osm_value: 'village' }),
+    photonFeature('同名市', 40.18, 114.11, { city: '同名市', state: '河北省' }),
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [114.1, 91] }, properties: { name: '越界村' } },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: ['114.1', '40.1'] }, properties: { name: '字符串坐标村' } },
+    { type: 'Feature', geometry: null, properties: { name: '无几何村' } },
+    photonFeature('', 40.19, 114.12, { country: '' }),
+    photonFeature('<img src=x onerror=alert(1)>村', 39.8, 114.5, { city: '蔚县', state: '河北省' }),
+    null,
+  ]));
+  check('Photon 规范化：coordinates [lng,lat] 顺序不写反',
+    pnorm.length === 3 && pnorm[0].lat === 40.17 && pnorm[0].lon === 114.10);
+  check('Photon 规范化：name/city/county/state/country 拼接去重供看清市县',
+    pnorm[0].displayName === '西庄村, 张家口市, 阳原县, 河北省, 中国' &&
+    pnorm[1].displayName === '同名市, 河北省, 中国', pnorm.map((r) => r.displayName).join(' | '));
+  check('Photon 规范化：过滤越界/字符串坐标/无几何/无名，XSS 串原样保留待 textContent',
+    pnorm[2].displayName.indexOf('<img') === 0);
+  check('Photon 结果带来源标注与 type',
+    pnorm[0].source === 'photon' && pnorm[0].sourceName === 'Photon' && pnorm[0].type === 'village');
+  check('Photon 非 GeoJSON 规范化为空、解析抛错（触发切源）',
+    T.normalizePhotonResults({ error: 'x' }).length === 0 &&
+    T.normalizePhotonResults([]).length === 0 &&
+    (() => { try { T.parsePhotonResults({ error: 'x' }); return false; }
+      catch (e) { return /Photon 返回异常/.test(e.message); } })() &&
+    (() => { try { T.parseNominatimResults({ error: 'x' }); return false; }
+      catch (e) { return /Nominatim 返回异常/.test(e.message); } })());
+  check('Photon features 全不可用解析为空数组（按无可用结果处理）',
+    T.parsePhotonResults(photonPayload([
+      { type: 'Feature', geometry: { type: 'Point', coordinates: [999, 999] }, properties: { name: '坏点' } },
+    ])).length === 0);
+  check('实际搜索源标注文案：主源成功 / 切源不可用 / 切源无结果',
+    T.searchSourceLabel({ source: T.SEARCH_SOURCES[0], fallbackUsed: false }) === '搜索源：Photon' &&
+    T.searchSourceLabel({ source: T.SEARCH_SOURCES[1], fallbackUsed: true, fallbackReason: 'error' }) ===
+      '主源 Photon 不可用，已切换 Nominatim（搜索源：Nominatim）' &&
+    T.searchSourceLabel({ source: T.SEARCH_SOURCES[1], fallbackUsed: true, fallbackReason: 'no-results' }) ===
+      '主源 Photon 未找到可用结果，已切换 Nominatim（搜索源：Nominatim）');
 
   const merged = T.mergeSearchResults(
     [{ displayName: '阳原县', lat: 40.1, lon: 114.1 }, { displayName: '西庄村（首查）', lat: 40.17, lon: 114.1 }],
@@ -754,35 +856,178 @@ function searchPureTests() {
 }
 
 async function searcherTests() {
-  console.log('== 地点搜索器：串行 / 间隔 ≥1.1s / 村名重试 / 失败抛错（mock fetch） ==');
+  console.log('== 地点搜索器：Photon 主源 / 村名重试偏置 / 切 Nominatim / 两源失败（mock fetch） ==');
+  const bounds = { west: 113.9, south: 40.0, east: 114.3, north: 40.3 };
   const viewbox = '113.900000,40.300000,114.300000,40.000000';
+  const villageFeature = () => photonFeature('西庄村', 40.17, 114.10,
+    { city: '张家口市', county: '阳原县', state: '河北省', type: 'village' });
+  const villageNominatim = [{ display_name: '西庄村, 东井集镇, 阳原县, 张家口市', lat: '40.170000', lon: '114.100000', addresstype: 'village' }];
   {
-    /* 首查只回县城（不含村名）→ 村名+viewbox 重试，重试结果优先 */
+    /* Photon 首查命中本县本村 → 不重试、不打备源，标注 Photon */
+    const clock = fakeClock();
+    const urls = [];
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => { urls.push(url); return okJson(photonPayload([villageFeature()])); },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('阳原县西庄村', bounds);
+    check('Photon 首查查准：只打主源 1 次、首查不带偏置',
+      urls.length === 1 && urls[0].indexOf('photon.komoot.io') >= 0 &&
+      qOf(urls[0]) === '阳原县西庄村' && urls[0].indexOf('&lat=') < 0, urls.join(' '));
+    check('Photon 成功标注实际源（source/fallbackUsed/文案）',
+      r.source.id === 'photon' && r.fallbackUsed === false && r.retried === false &&
+      r.results[0].source === 'photon' && T.searchSourceLabel(r) === '搜索源：Photon');
+  }
+  {
+    /* Photon 首查只回县城（不含村名）→ 村名 + lat/lon 偏置重试，重试优先 */
+    const clock = fakeClock();
+    const urls = [];
+    const search2 = T.createPlaceSearcher({
+      fetchFn: (url) => {
+        urls.push(url);
+        if (qOf(url) === '阳原县西庄村') {
+          return okJson(photonPayload([
+            photonFeature('阳原县', 40.10, 114.15, { city: '张家口市', state: '河北省', type: 'county' }),
+          ]));
+        }
+        return okJson(photonPayload([villageFeature()]));
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search2('阳原县西庄村', bounds);
+    check('Photon 查不准自动重试：第二次 q=村名且带 lat/lon 地图中心偏置',
+      urls.length === 2 && qOf(urls[1]) === '西庄村' &&
+      urls[1].indexOf('&lat=40.150000&lon=114.100000') >= 0, urls.join(' '));
+    check('Photon 重试结果优先合并、retried 标记、仍标注 Photon',
+      r.retried === true && r.retryKeyword === '西庄村' && r.source.id === 'photon' &&
+      r.results[0].displayName.indexOf('西庄村') === 0 && r.results.length === 2);
+    check('Photon 重试请求间隔 ≥1100ms', clock.sleeps.length >= 1 && clock.sleeps.every((ms) => ms >= 1100),
+      JSON.stringify(clock.sleeps));
+  }
+  {
+    /* Photon 查不准、重试为空但首查有可用县结果 → 保留主源合并结果，不切源 */
     const clock = fakeClock();
     const urls = [];
     const search = T.createPlaceSearcher({
       fetchFn: (url) => {
         urls.push(url);
-        const q = decodeURIComponent(url.split('&q=')[1].split('&')[0]);
-        if (q === '阳原县西庄村') {
-          return okJson([{ display_name: '阳原县, 张家口市, 河北省', lat: '40.100000', lon: '114.150000', addresstype: 'county' }]);
+        if (qOf(url) === '阳原县西庄村') {
+          return okJson(photonPayload([
+            photonFeature('阳原县', 40.10, 114.15, { city: '张家口市', state: '河北省', type: 'county' })]));
         }
-        return okJson([{ display_name: '西庄村, 东井集镇, 阳原县, 张家口市', lat: '40.170000', lon: '114.100000', addresstype: 'village' }]);
+        return okJson(photonPayload([]));
       },
       sleep: clock.sleep, now: clock.now,
     });
-    const r = await search('阳原县西庄村', viewbox);
-    check('查不准自动重试：两次请求、第二次 q=村名且带 viewbox&bounded=0',
-      urls.length === 2 && decodeURIComponent(urls[1].split('&q=')[1].split('&')[0]) === '西庄村' &&
-      urls[1].indexOf('&viewbox=' + viewbox + '&bounded=0') >= 0, urls.join(' '));
-    check('重试结果优先展示且 retried 标记',
-      r.retried === true && r.retryKeyword === '西庄村' &&
-      r.results[0].displayName.indexOf('西庄村') === 0 && r.results.length === 2);
-    check('重试请求间隔 ≥1100ms', clock.sleeps.length >= 1 && clock.sleeps.every((ms) => ms >= 1100),
+    const r = await search('阳原县西庄村', bounds);
+    check('Photon 重试为空但首查可用：保留 Photon 结果不切备源',
+      urls.length === 2 && urls.every((u) => u.indexOf('photon.komoot.io') >= 0) &&
+      r.source.id === 'photon' && r.results.length === 1 && r.retried === true);
+  }
+  {
+    /* Photon 网络失败 → 切 Nominatim 整轮（含其村名 viewbox 重试），标注切换 */
+    const clock = fakeClock();
+    const urls = [];
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => {
+        urls.push(url);
+        if (url.indexOf('photon.komoot.io') >= 0) return Promise.reject(new Error('Failed to fetch'));
+        if (qOf(url) === '阳原县西庄村') {
+          return okJson([{ display_name: '阳原县, 张家口市, 河北省', lat: '40.100000', lon: '114.150000', addresstype: 'county' }]);
+        }
+        return okJson(villageNominatim);
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('阳原县西庄村', bounds);
+    check('Photon 网络失败切 Nominatim：顺序 Photon→Nominatim 首查→村名 viewbox 重试',
+      urls.length === 3 && urls[0].indexOf('photon.komoot.io') >= 0 &&
+      urls[1].indexOf('nominatim.openstreetmap.org') >= 0 && qOf(urls[1]) === '阳原县西庄村' &&
+      qOf(urls[2]) === '西庄村' && urls[2].indexOf('&viewbox=' + viewbox + '&bounded=0') >= 0,
+      urls.join(' '));
+    check('切源成功标注：主源不可用已切换 Nominatim、结果全为备源（不混源）',
+      r.source.id === 'nominatim' && r.fallbackUsed === true && r.fallbackReason === 'error' &&
+      r.results.every((x) => x.source === 'nominatim') &&
+      T.searchSourceLabel(r).indexOf('主源 Photon 不可用，已切换 Nominatim') === 0);
+    check('切源仍守串行间隔 ≥1100ms', clock.sleeps.length >= 2 && clock.sleeps.every((ms) => ms >= 1100),
       JSON.stringify(clock.sleeps));
   }
   {
-    /* 首查命中本县本村 → 不重试；并发两次搜索串行且间隔 ≥1.1s */
+    /* Photon 响应格式异常 → 切 Nominatim */
+    const clock = fakeClock();
+    const urls = [];
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => {
+        urls.push(url);
+        if (url.indexOf('photon.komoot.io') >= 0) return okJson({ error: 'bad shape' });
+        return okJson(villageNominatim);
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('阳原县西庄村', bounds);
+    check('Photon 格式异常切 Nominatim 成功',
+      urls.length === 2 && r.source.id === 'nominatim' && r.fallbackReason === 'error' &&
+      r.attempts[0].message.indexOf('Photon 返回异常') >= 0);
+  }
+  {
+    /* Photon 首查+村名重试都无可用结果 → 切 Nominatim（无结果原因） */
+    const clock = fakeClock();
+    const urls = [];
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => {
+        urls.push(url);
+        if (url.indexOf('photon.komoot.io') >= 0) return okJson(photonPayload([]));
+        return okJson(villageNominatim);
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('阳原县西庄村', bounds);
+    check('Photon 无可用结果先村名重试、仍空才切 Nominatim',
+      urls.length === 3 && qOf(urls[1]) === '西庄村' &&
+      urls[1].indexOf('&lat=40.150000&lon=114.100000') >= 0 &&
+      urls[2].indexOf('nominatim.openstreetmap.org') >= 0, urls.join(' '));
+    check('无结果切源标注原因 no-results',
+      r.source.id === 'nominatim' && r.fallbackReason === 'no-results' &&
+      T.searchSourceLabel(r).indexOf('主源 Photon 未找到可用结果，已切换 Nominatim') === 0);
+  }
+  {
+    /* Photon features 全不可用（坏坐标）→ 按无可用结果切源 */
+    const clock = fakeClock();
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => url.indexOf('photon.komoot.io') >= 0
+        ? okJson(photonPayload([
+            { type: 'Feature', geometry: { type: 'Point', coordinates: [999, 999] }, properties: { name: '坏点' } }]))
+        : okJson(villageNominatim),
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('西庄村', bounds);
+    check('Photon 条目全不可用切 Nominatim', r.source.id === 'nominatim' && r.fallbackReason === 'no-results');
+  }
+  {
+    /* Photon 重试请求失败 → 整轮切 Nominatim，不残留主源县结果混源 */
+    const clock = fakeClock();
+    const urls = [];
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => {
+        urls.push(url);
+        if (url.indexOf('photon.komoot.io') >= 0) {
+          if (qOf(url) === '阳原县西庄村') {
+            return okJson(photonPayload([
+              photonFeature('阳原县', 40.10, 114.15, { city: '张家口市', state: '河北省', type: 'county' })]));
+          }
+          return httpError(500);
+        }
+        return okJson(villageNominatim);
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('阳原县西庄村', bounds);
+    check('Photon 重试失败整轮切 Nominatim（不混源、不残留主源部分结果）',
+      urls.length === 3 && r.source.id === 'nominatim' &&
+      r.results.length === 1 && r.results[0].source === 'nominatim');
+  }
+  {
+    /* 并发两次搜索串行且间隔 ≥1.1s（主源查准，每搜 1 次请求） */
     const clock = fakeClock();
     const urls = [];
     let inFlight = 0;
@@ -793,51 +1038,85 @@ async function searcherTests() {
         inFlight++; maxInFlight = Math.max(maxInFlight, inFlight);
         return Promise.resolve().then(() => {
           inFlight--;
-          return { ok: true, status: 200, json: () => Promise.resolve([
-            { display_name: '西庄村, 东井集镇, 阳原县', lat: '40.17', lon: '114.10' }]) };
+          return { ok: true, status: 200, json: () => Promise.resolve(photonPayload([villageFeature()])) };
         });
       },
       sleep: clock.sleep, now: clock.now,
     });
-    const both = await Promise.all([search('阳原县西庄村', viewbox), search('阳原县西庄村', viewbox)]);
+    const both = await Promise.all([search('阳原县西庄村', bounds), search('阳原县西庄村', bounds)]);
     check('查准不重试（每搜 1 次请求）', urls.length === 2 && both.every((r) => r.retried === false));
     check('并发搜索串行执行（同时在途 ≤1）', maxInFlight === 1);
     check('串行搜索间隔 ≥1100ms', clock.sleeps.every((ms) => ms >= 1100), JSON.stringify(clock.sleeps));
   }
   {
+    /* 两源都 HTTP 500 → 抛错含两源原因（界面明示搜索失败，不编造） */
     const clock = fakeClock();
+    const urls = [];
     const search = T.createPlaceSearcher({
-      fetchFn: () => httpError(500), sleep: clock.sleep, now: clock.now,
+      fetchFn: (url) => { urls.push(url); return httpError(500); },
+      sleep: clock.sleep, now: clock.now,
     });
     let err = null;
-    try { await search('阳原县西庄村', viewbox); } catch (e) { err = e; }
-    check('接口 HTTP 500 抛错明示（不编造结果）', !!err && /HTTP 500/.test(err.message));
+    try { await search('阳原县西庄村', bounds); } catch (e) { err = e; }
+    check('两源都失败抛错且 attempts 记录两源',
+      !!err && err.attempts.length === 2 &&
+      /Photon 请求失败（HTTP 500）/.test(err.message) &&
+      /Nominatim 请求失败（HTTP 500）/.test(err.message), err && err.message);
+    check('两源失败请求顺序 Photon 首查→Nominatim 首查（失败即切、不做无谓重试）',
+      urls.length === 2 && urls[0].indexOf('photon.komoot.io') >= 0 &&
+      urls[1].indexOf('nominatim.openstreetmap.org') >= 0, urls.join(' '));
   }
   {
-    const clock = fakeClock();
-    const search = T.createPlaceSearcher({
-      fetchFn: () => okJson({ error: 'Unable to geocode' }), sleep: clock.sleep, now: clock.now,
-    });
-    let err = null;
-    try { await search('某地', null); } catch (e) { err = e; }
-    check('接口返回非数组抛错明示', !!err && /返回异常/.test(err.message));
-  }
-  {
+    /* 两源都超时 → 抛错含两源超时 */
     const clock = fakeClock();
     const search = T.createPlaceSearcher({
       fetchFn: () => new Promise(() => {}), sleep: clock.sleep, now: clock.now, timeoutMs: 20,
     });
     let err = null;
     try { await search('某地', null); } catch (e) { err = e; }
-    check('搜索超时抛错明示', !!err && /超时/.test(err.message));
+    check('两源超时抛错明示', !!err && /Photon 请求超时/.test(err.message) &&
+      /Nominatim 请求超时/.test(err.message), err && err.message);
   }
   {
+    /* Photon 无结果 + Nominatim 失败 → 抛错（无可用结果且备源不可用） */
     const clock = fakeClock();
     const search = T.createPlaceSearcher({
-      fetchFn: () => okJson([]), sleep: clock.sleep, now: clock.now,
+      fetchFn: (url) => url.indexOf('photon.komoot.io') >= 0
+        ? okJson(photonPayload([])) : httpError(503),
+      sleep: clock.sleep, now: clock.now,
+    });
+    let err = null;
+    try { await search('不存在的村子xyz', null); } catch (e) { err = e; }
+    check('Photon 无结果且备源失败抛错含两源原因',
+      !!err && /Photon 未找到可用结果/.test(err.message) &&
+      /Nominatim 请求失败（HTTP 503）/.test(err.message), err && err.message);
+  }
+  {
+    /* 两源都无结果 → 返回空数组 + 已切换标注（界面明示未找到） */
+    const clock = fakeClock();
+    const urls = [];
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => {
+        urls.push(url);
+        return url.indexOf('photon.komoot.io') >= 0 ? okJson(photonPayload([])) : okJson([]);
+      },
+      sleep: clock.sleep, now: clock.now,
     });
     const r = await search('不存在的村子xyz', null);
-    check('无结果返回空数组（界面明示未找到）', r.results.length === 0 && r.retried === false);
+    check('两源无结果返回空数组且标注已切换 Nominatim',
+      r.results.length === 0 && urls.length === 2 && r.source.id === 'nominatim' &&
+      r.fallbackUsed === true && r.fallbackReason === 'no-results');
+  }
+  {
+    /* Photon 失败 + Nominatim 无结果 → 空数组（备源已搜过，界面明示未找到） */
+    const clock = fakeClock();
+    const search = T.createPlaceSearcher({
+      fetchFn: (url) => url.indexOf('photon.komoot.io') >= 0 ? httpError(500) : okJson([]),
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await search('不存在的村子xyz', null);
+    check('Photon 失败、备源无结果返回空数组标注不可用切换',
+      r.results.length === 0 && r.fallbackReason === 'error');
   }
 }
 

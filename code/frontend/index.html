@@ -238,7 +238,7 @@
 <section class="page" id="page-terrain" aria-labelledby="h-ter">
 <a class="backlink" href="#/home">‹ 返回总览</a>
 <h1 id="h-ter">形势峦头</h1>
-<p class="demo">个人使用工具：点击地图标记地点，自动分析周边高度、地形与山脉形势。地图与高程为真实接口采样（底图默认卫星影像 Esri World Imagery 并叠加地名注记，可切地形等高线 OpenTopoMap / 街道 OpenStreetMap，卫星层可叠加半透明山体阴影；地图上方搜索框可搜地名（Nominatim）或输入坐标定位；高程主源 OpenTopoData SRTM 30m 级、备源 Open-Elevation，失败自动切换并写明实际数据源）；峦头结论一律待人工复核。</p>
+<p class="demo">个人使用工具：点击地图标记地点，自动分析周边高度、地形与山脉形势。地图与高程为真实接口采样（底图默认卫星影像 Esri World Imagery 并叠加地名注记，可切地形等高线 OpenTopoMap / 街道 OpenStreetMap，卫星层可叠加半透明山体阴影；地图上方搜索框可搜地名（主源 Photon、备源 Nominatim，失败自动切换并标注实际搜索源）或输入坐标定位；高程主源 OpenTopoData SRTM 30m 级、备源 Open-Elevation，失败自动切换并写明实际数据源）；峦头结论一律待人工复核。</p>
 <div class="warn">高程为 SRTM 30m 级地表模型值（非实测地面高程），只看大势、看不了小区级结穴；本页不自动判定龙脉吉凶，龙脉只标「疑似，须人工复核」。核查清单「依据」栏为标记点采样实测值，「结论」一律待人工复核，不编造具体山水事实。</div>
 <div class="card"><h2>当前演示盘</h2>
 <div class="seg" role="group" aria-label="演示盘切换器" id="terrain-seg"><!-- 由数据层渲染（仅 A1 / A3，不含 A2） --></div>
@@ -274,7 +274,7 @@
 <input type="text" id="terrain-search-input" placeholder="如 阳原县某某村，或坐标 40.174388,114.107010" autocomplete="off">
 <button type="button" class="btn" id="btn-terrain-search">搜索</button>
 </div>
-<p class="small" id="terrain-search-status" aria-live="polite">输入地名自动搜索；坐标「纬度,经度」输入后按回车或点「搜索」。同名村多，看清结果里的市县再点选。</p>
+<p class="small" id="terrain-search-status" aria-live="polite">输入地名自动搜索（主源 Photon，失败自动切换 Nominatim）；坐标「纬度,经度」输入后按回车或点「搜索」。同名村多，看清结果里的市县再点选。</p>
 <ul class="terrain-search-results" id="terrain-search-results"></ul>
 <div class="btnrow terrain-layers" role="group" aria-label="底图图层切换">
 <button type="button" class="btn secondary" data-base-layer="satellite" aria-pressed="true">卫星影像</button>
@@ -311,7 +311,7 @@
 <p class="small">北上南下，中心格为标记点；颜色由低（蓝）到高（红）。</p>
 <h3>东西向剖面（过标记点）</h3>
 <canvas id="terrain-profile" class="terrain-canvas" width="500" height="160" data-rendered="false" role="img" aria-label="东西向高程剖面：尚未采样"></canvas>
-<p class="small">数据来源：卫星影像 Tiles © Esri（Esri, Maxar, Earthstar Geographics）；地名注记 © Esri（Esri, HERE, Garmin, © OpenStreetMap contributors）；山体阴影 © Esri（Esri, USGS, NOAA）；地形等高线 © OpenTopoMap (CC-BY-SA)、数据 © OpenStreetMap contributors 与 SRTM；街道 © OpenStreetMap contributors；地点搜索 Nominatim（数据 © OpenStreetMap contributors）；瓦片在线免费加载，无法内置全国离线图。高程主源 OpenTopoData SRTM 30m 级、备源 Open-Elevation（均免 key 公共接口，地表模型值），主源失败自动切备源，界面写明本次实际数据源。个人使用；两源都失败时明示暂不可用并给可操作提示，不编造数值。</p></div>
+<p class="small">数据来源：卫星影像 Tiles © Esri（Esri, Maxar, Earthstar Geographics）；地名注记 © Esri（Esri, HERE, Garmin, © OpenStreetMap contributors）；山体阴影 © Esri（Esri, USGS, NOAA）；地形等高线 © OpenTopoMap (CC-BY-SA)、数据 © OpenStreetMap contributors 与 SRTM；街道 © OpenStreetMap contributors；地点搜索主源 Photon（photon.komoot.io）、备源 Nominatim，数据 © OpenStreetMap contributors，主源失败或无可用结果自动切备源，界面标注实际搜索源，两源都失败明示搜索失败不编造结果；瓦片在线免费加载，无法内置全国离线图。高程主源 OpenTopoData SRTM 30m 级、备源 Open-Elevation（均免 key 公共接口，地表模型值），主源失败自动切备源，界面写明本次实际数据源。个人使用；两源都失败时明示暂不可用并给可操作提示，不编造数值。</p></div>
 <div class="card"><h2>峦头核查清单（9 项）</h2>
 <p class="small">每项含通俗解释与判断标准；「依据」栏由标记点采样自动填入实测值（形势分析口径），「本次解读」采样后结合实测高程自动生成一句；「结论」一律待人工复核，龙脉只标「疑似，须人工复核」，判断类只给地形依据、不下吉凶断语。</p>
 <div id="terrain-items"><!-- 9 子项由数据层渲染 --></div>
