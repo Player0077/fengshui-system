@@ -2,11 +2,18 @@
  * 风水排盘 · 形势峦头地图标记与地形分析（js/map.js）— 个人使用
  * ----------------------------------------------------------------------------
  * 底图：Leaflet + OpenStreetMap 瓦片（免 key，CDN 动态注入，失败降级为
- * 经纬度定位采样）。高程：OpenTopoData 公共接口（免 key）
- * https://api.opentopodata.org/v1/srtm30m ，SRTM 30m 级地表模型值。
- * 以标记点为中心 9×9=81 点网格批量采样（半径 1/3/5km 可选，间距=半径/4），
- * 单次请求 ≤100 点、串行且请求间隔 ≥1s；失败/超时/限速明示
- * 「高程接口暂不可用」，不编造数值。Open-Elevation 已实测不可用，不使用。
+ * 经纬度定位采样）。高程多源降级链（均免 key）：主源 OpenTopoData
+ * https://api.opentopodata.org/v1/srtm30m（SRTM 30m 级地表模型值），
+ * 失败自动切备源 Open-Elevation
+ * https://api.open-elevation.com/api/v1/lookup ；界面写明本次实际数据源。
+ * 以标记点为中心 9×9=81 点网格批量采样（半径 1/3/5km 可选，间距=半径/4）：
+ * 主源单次 ≤100 点一次取完，备源保守分片（≤30 点/片）串行取；全程串行
+ * 队列、请求间隔 ≥1s、每源 15s 超时、失败最多重试 1 次（间隔 ≥1s，
+ * 429 限速不重试同源、直接切备源）。同一网格只用一个源的数据，不混源。
+ * 两源都失败明示「高程接口暂不可用」+ 可操作提示（换网络/稍后重试/
+ * 把坐标发给 Muse 云端复算），清空旧分析，不编造数值。
+ * 9 子项每项注入三段：通俗解释、判断标准、本次采样实测解读
+ * （explainTexts 纯函数生成，只给地形依据，不下吉凶保证）。
  *
  * 形势分析口径（纯函数 analyzeGrid，可被 Node 测试导入）：
  * - 最高/最低点：网格极值点的方位（八方）+ 方位角 + 距标记点距离；
@@ -35,9 +42,31 @@ var TERRAIN_CONST = {
   DEFAULT_RADIUS_M: 3000,
   METERS_PER_DEG_LAT: 111320,
   ELEVATION_URL: 'https://api.opentopodata.org/v1/srtm30m',
+  OPEN_ELEVATION_URL: 'https://api.open-elevation.com/api/v1/lookup',
   MAX_POINTS_PER_REQUEST: 100,
   MIN_REQUEST_INTERVAL_MS: 1000,
+  REQUEST_TIMEOUT_MS: 15000,
+  MAX_RETRIES: 1,
+  RETRY_DELAY_MS: 1000,
 };
+
+/* 高程数据源降级链（顺序即优先级）。maxPointsPerRequest：主源官网单次
+ * ≤100 点；备源未公布明确批量上限，保守按 ≤30 点分片（同时控制 URL
+ * 长度），片间串行且间隔 ≥1s。label 为界面上写明的数据源名称。 */
+var ELEVATION_SOURCES = [
+  {
+    id: 'opentopodata', name: 'OpenTopoData',
+    label: 'OpenTopoData SRTM 30m 地表模型值',
+    url: TERRAIN_CONST.ELEVATION_URL, maxPointsPerRequest: 100,
+  },
+  {
+    id: 'open-elevation', name: 'Open-Elevation',
+    label: 'Open-Elevation 地表模型值',
+    url: TERRAIN_CONST.OPEN_ELEVATION_URL, maxPointsPerRequest: 30,
+  },
+];
+
+var BASIS_IDS = ['ridge', 'lailong', 'mouth', 'shashui', 'mingtang', 'anshan', 'sha', 'caiyun', 'jiexue'];
 
 var SECTORS8 = [
   { code: 'N', name: '北', azimuth: 0 },
@@ -378,12 +407,272 @@ function basisTexts(stats, meta) {
   };
 }
 
+/* ================= 高程多源降级链（纯逻辑，fetch/时钟/睡眠可注入供 Node 测试） ================= */
+
+function chunkPoints(points, size) {
+  var chunks = [];
+  for (var i = 0; i < points.length; i += size) chunks.push(points.slice(i, i + size));
+  return chunks;
+}
+
+function buildElevationUrl(source, points) {
+  var locations = points.map(function (p) {
+    return Number(p.lat).toFixed(6) + ',' + Number(p.lon).toFixed(6);
+  }).join('|');
+  return source.url + '?locations=' + encodeURIComponent(locations);
+}
+
+/* 解析单源响应为高程数组（与入参同序）。两源响应同为 {results:[{elevation}]}
+ * 形状，主源多带 status 字段。任一点缺失/非有限数一律抛错，不填数。 */
+function parseElevationResults(source, data, expectedCount) {
+  if (!data || typeof data !== 'object' ||
+      (data.status && data.status !== 'OK') ||
+      !Array.isArray(data.results) || data.results.length !== expectedCount) {
+    throw new Error(source.name + ' 返回异常（结果数与请求点数不匹配）');
+  }
+  var elevations = data.results.map(function (r) { return r ? r.elevation : null; });
+  var ok = elevations.every(function (v) { return typeof v === 'number' && isFinite(v); });
+  if (!ok) throw new Error(source.name + ' 某点无高程数据，不编造高程');
+  return elevations;
+}
+
+/* 创建高程取数器：按 ELEVATION_SOURCES 顺序逐源尝试，整批点只用一个源
+ * （某源中途失败则整批改用下一源重取，不混源）。每片请求：间隔 ≥
+ * minIntervalMs（按请求开始时刻计）、timeoutMs 超时、失败最多重试
+ * maxRetries 次且重试间隔 ≥ retryDelayMs；HTTP 429 不重试同源（尊重
+ * 限速），直接切下一源。全部源失败抛错，error.attempts 记录各源失败
+ * 原因。deps 可注入 fetchFn/sleep/now/sources 等供测试。 */
+function createElevationFetcher(deps) {
+  deps = deps || {};
+  var fetchFn = deps.fetchFn || function (url, opts) { return fetch(url, opts); };
+  var sleep = deps.sleep || function (ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  };
+  var now = deps.now || function () { return Date.now(); };
+  var sources = deps.sources || ELEVATION_SOURCES;
+  var timeoutMs = deps.timeoutMs == null ? TERRAIN_CONST.REQUEST_TIMEOUT_MS : deps.timeoutMs;
+  var minIntervalMs = deps.minIntervalMs == null ? TERRAIN_CONST.MIN_REQUEST_INTERVAL_MS : deps.minIntervalMs;
+  var retryDelayMs = deps.retryDelayMs == null ? TERRAIN_CONST.RETRY_DELAY_MS : deps.retryDelayMs;
+  var maxRetries = deps.maxRetries == null ? TERRAIN_CONST.MAX_RETRIES : deps.maxRetries;
+  var lastRequestStart = 0;
+
+  function pace() {
+    var wait = Math.max(0, minIntervalMs - (now() - lastRequestStart));
+    return wait > 0 ? sleep(wait) : Promise.resolve();
+  }
+
+  function fetchChunkOnce(source, points) {
+    return pace().then(function () {
+      lastRequestStart = now();
+      var url = buildElevationUrl(source, points);
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = null;
+      var timeoutPromise = new Promise(function (resolve, reject) {
+        timer = setTimeout(function () {
+          if (controller) { try { controller.abort(); } catch (e) { /* 忽略 */ } }
+          var err = new Error(source.name + ' 请求超时（' + timeoutMs + 'ms）');
+          err.code = 'timeout';
+          reject(err);
+        }, timeoutMs);
+      });
+      var fetchPromise = Promise.resolve()
+        .then(function () { return fetchFn(url, controller ? { signal: controller.signal } : {}); })
+        .then(function (resp) {
+          if (!resp || !resp.ok) {
+            var err = new Error(source.name + ' HTTP ' + (resp ? resp.status : '无响应'));
+            err.status = resp ? resp.status : null;
+            throw err;
+          }
+          return resp.json();
+        })
+        .then(function (data) { return parseElevationResults(source, data, points.length); });
+      return Promise.race([fetchPromise, timeoutPromise]).then(function (elevations) {
+        clearTimeout(timer);
+        return elevations;
+      }, function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
+    });
+  }
+
+  function fetchChunk(source, points, retriesLeft) {
+    return fetchChunkOnce(source, points).catch(function (err) {
+      if (retriesLeft <= 0 || (err && err.status === 429)) throw err;
+      return sleep(retryDelayMs).then(function () {
+        return fetchChunk(source, points, retriesLeft - 1);
+      });
+    });
+  }
+
+  function fetchFromSource(source, points) {
+    var chunks = chunkPoints(points, source.maxPointsPerRequest);
+    var all = [];
+    var chain = Promise.resolve();
+    chunks.forEach(function (chunk) {
+      chain = chain.then(function () {
+        return fetchChunk(source, chunk, maxRetries).then(function (elevations) {
+          all = all.concat(elevations);
+        });
+      });
+    });
+    return chain.then(function () { return all; });
+  }
+
+  return function fetchElevations(points) {
+    var attempts = [];
+    var chain = Promise.reject(new Error('尚未尝试任何数据源'));
+    sources.forEach(function (source) {
+      chain = chain.catch(function () {
+        return fetchFromSource(source, points).then(function (elevations) {
+          return { elevations: elevations, source: source };
+        }, function (err) {
+          attempts.push({ source: source.id, name: source.name, message: String(err && err.message || err) });
+          throw err;
+        });
+      });
+    });
+    return chain.catch(function () {
+      var err = new Error('高程接口暂不可用：' + attempts.map(function (a) {
+        return a.name + ' 失败（' + a.message + '）';
+      }).join('；'));
+      err.attempts = attempts;
+      throw err;
+    });
+  };
+}
+
+/* ================= 9 子项通俗解读（纯函数） ================= */
+
+/* 每项：plain 通俗解释（这是什么、看什么），standard 判断标准（什么样
+ * 算好、什么样算差）。大白话，不堆术语；财运只讲地形依据，煞气只报
+ * 地形/方位依据，龙脉只标疑似。 */
+var TERRAIN_EXPLAIN = {
+  ridge: {
+    plain: '龙脉就是山势一路延伸的方向，像一条大山脊从远处走过来。这一项看标记点周边的高地主要朝哪个方向排。',
+    standard: '判断标准：高地排成一条清楚的走向、来路明确，算形势清楚；高地散乱、看不出走向，就要打个问号。',
+  },
+  lailong: {
+    plain: '看高地从哪边来、低地往哪边去，像看一条河的上游和下游，判断山势的来路和去向。',
+    standard: '判断标准：来方有高地靠着、去方慢慢低下去，算来去分明；四面一样高或一样低，来去就不清楚。',
+  },
+  mouth: {
+    plain: '水口是水流出去的口子，一般在周边最低的地方。看它在哪个方位、收得紧不紧，关系到聚不聚气。',
+    standard: '判断标准：最低处方位明确、像有个出口收着，算水口清楚；四面都低没个出口，或最低处太开阔敞着，就不理想。',
+  },
+  shashui: {
+    plain: '砂是周边的山丘高地，水是低处的水流。这一项看标记点四周的高低分布，左右两边有没有高地护着。',
+    standard: '判断标准：左右两边有高地环抱、前面低而开阔，算环抱有情；一边高一边塌，或四面被高地堵死，都不理想。',
+  },
+  mingtang: {
+    plain: '明堂是房子或坟前面的空地，看开不开阔、能不能聚气。',
+    standard: '判断标准：前面低而开阔、不被高地挡住，算明堂好；前面高地逼近、堵得严严实实，算逼仄。',
+  },
+  anshan: {
+    plain: '案山朝山是前面正对着的山，像桌子或靠背，离得远一些的叫朝山。看正前方有没有这样一座山对着。',
+    standard: '判断标准：正前方有高起、对得正、不太远也不压人，算有案山；正前方一片低平没着落，或高地太近压过来，都不理想。',
+  },
+  sha: {
+    plain: '煞气指周边不好的形煞，比如尖角、陡坡正对着。这一项只报地形和方位依据，高程采样判定不了煞气。',
+    standard: '判断标准：周边高差平缓、没有陡坡尖角正对，算平稳；高差悬殊、坡面正冲标记点，就要实地仔细看。',
+  },
+  caiyun: {
+    plain: '这一项只讲地形依据：看标记点在周边地形里处在什么位置，不保证财运。',
+    standard: '判断标准：地形上背靠高地、前面开阔，只说明地形条件齐整；财运不能只看高程，更不能保证。',
+  },
+  jiexue: {
+    plain: '结穴是龙脉停下来、能落穴的位置，像山势走到这里收住停稳。看标记点相对周边的高低和坡度平不平。',
+    standard: '判断标准：标记点坡度平缓、相对周边位置收得住，算有停稳的样子；坡太陡，或在最低的洼地里，就不像能落穴。',
+  },
+};
+
+var EXPLAIN_PLACEHOLDER = '采样后自动解读（在地图上标记地点后，这里会结合本次实测高程生成一句解读）。';
+var EXPLAIN_UNAVAILABLE = '高程接口暂不可用，本次没有实测数据，无法解读；接口恢复后重新标记采样。';
+
+function diffPhrase(diff) {
+  if (diff > 0.5) return '比标记点高 ' + fmt1(diff) + ' 米';
+  if (diff < -0.5) return '比标记点低 ' + fmt1(Math.abs(diff)) + ' 米';
+  return '和标记点差不多高（差 ' + fmt1(Math.abs(diff)) + ' 米）';
+}
+
+/* 采样后每项一句实测解读（纯函数）：全部数字来自本次采样 stats，
+ * 只给地形依据，不下吉凶保证；龙脉只标疑似须人工复核。 */
+function explainTexts(stats, meta) {
+  var fs = stats.fourSymbols;
+  var radiusKm = meta && meta.radiusM ? fmt0(meta.radiusM / 1000) : '?';
+  var maxWhere = whereText(stats.maxPoint.dir, stats.maxPoint.distM);
+  var minWhere = whereText(stats.minPoint.dir, stats.minPoint.distM);
+  var facingSector = null;
+  stats.sectors.forEach(function (s) { if (s.code === fs.zhuque.sectorCode) facingSector = s; });
+  var facingMax = facingSector && facingSector.maxPoint ? facingSector.maxPoint : null;
+
+  var ridge = stats.ridge
+    ? '本次采样：周边高地主要沿方位角约 ' + fmt0(stats.ridge.axisAzimuth) + '°（' +
+      stats.ridge.axisDir + '轴线）排布，最高处在' + maxWhere + '、高程 ' + fmt1(stats.max) +
+      ' 米；这只是疑似走向，须人工复核。'
+    : '本次采样：周边高地没有排成一条清楚的走向（最高 ' + fmt1(stats.max) + ' 米，在' + maxWhere +
+      '），龙脉走向看不出来，疑似，须人工复核。';
+
+  var mingtangDiff = fs.zhuque.diffVsCenter;
+  var mingtang = mingtangDiff < -0.5
+    ? '本次采样：前面（' + fs.facingDir + '方）平均比标记点低 ' + fmt1(Math.abs(mingtangDiff)) +
+      ' 米，前面低而开阔，明堂有展开的余地；是否真开阔还要看实地遮挡。'
+    : mingtangDiff > 0.5
+      ? '本次采样：前面（' + fs.facingDir + '方）平均比标记点高 ' + fmt1(mingtangDiff) +
+        ' 米，前面被高地挡着，明堂偏逼仄；是否真逼仄还要看实地遮挡。'
+      : '本次采样：前面（' + fs.facingDir + '方）平均和标记点差不多高（差 ' +
+        fmt1(Math.abs(mingtangDiff)) + ' 米），明堂开阔程度一般；是否开阔还要看实地遮挡。';
+
+  var anshan = facingMax && facingMax.elevation > stats.center + 0.5
+    ? '本次采样：正前方（' + fs.facingDir + '方）' + radiusKm + ' 公里内最高处高程 ' +
+      fmt1(facingMax.elevation) + ' 米（' + whereText(facingMax.dir, facingMax.distM) + '，' +
+      diffPhrase(facingMax.elevation - stats.center) + '），有高起对着，可作案山候选；对得正不正须人工复核。'
+    : '本次采样：正前方（' + fs.facingDir + '方）' + radiusKm + ' 公里内最高处' +
+      (facingMax ? '高程 ' + fmt1(facingMax.elevation) + ' 米，' + diffPhrase(facingMax.elevation - stats.center) : '无采样点') +
+      '，没看出明显的案山高起；须人工复核。';
+
+  var slopeWord = stats.slopeDeg < 3 ? '很平缓' : stats.slopeDeg < 10 ? '比较平缓' : '偏陡';
+  var aspectText = stats.aspectAzimuth === null
+    ? '坡向近水平' : '下坡朝' + stats.aspectDir + '方（约 ' + fmt0(stats.aspectAzimuth) + '°）';
+  var leftRight = Math.abs(fs.qinglong.diffVsCenter - fs.baihu.diffVsCenter) <= 0.5
+    ? '左右两边高低差不多'
+    : fs.qinglong.diffVsCenter > fs.baihu.diffVsCenter ? '左边比右边高' : '右边比左边高';
+
+  return {
+    ridge: ridge,
+    lailong: '本次采样：最高处在' + maxWhere + '（高程 ' + fmt1(stats.max) + ' 米，' +
+      diffPhrase(stats.max - stats.center) + '），可作来方候选；最低处在' + minWhere +
+      '（高程 ' + fmt1(stats.min) + ' 米），可作去方候选；来去是否成立须人工复核。',
+    mouth: '本次采样：周边最低处在' + minWhere + '，高程 ' + fmt1(stats.min) + ' 米，' +
+      diffPhrase(stats.min - stats.center) + '，可作水口方向候选；有没有水、水往哪流，高程采样看不出，须人工复核。',
+    shashui: '本次采样：左青龙（' + fs.qinglong.sectorName + '方）平均' +
+      diffPhrase(fs.qinglong.diffVsCenter) + '，右白虎（' + fs.baihu.sectorName + '方）平均' +
+      diffPhrase(fs.baihu.diffVsCenter) + '，' + leftRight + '；环抱是否成立须人工复核。',
+    mingtang: mingtang,
+    anshan: anshan,
+    sha: '本次采样：周边高差 ' + fmt1(stats.range) + ' 米，标记点坡度约 ' + fmt1(stats.slopeDeg) +
+      '°、' + aspectText + '；这只是地形依据，高程采样判定不了煞气，须实地复核。',
+    caiyun: '本次采样（只讲地形依据）：标记点高程 ' + fmt1(stats.center) + ' 米，' + stats.relative +
+      ' ' + fmt1(Math.abs(stats.centerMinusMean)) + ' 米，背后（' + fs.sittingDir + '方）平均' +
+      diffPhrase(fs.xuanwu.diffVsCenter) + '、前面（' + fs.facingDir + '方）平均' +
+      diffPhrase(fs.zhuque.diffVsCenter) + '；这不保证财运，须人工复核。',
+    jiexue: '本次采样：标记点' + stats.relative + ' ' + fmt1(Math.abs(stats.centerMinusMean)) +
+      ' 米（周边平均 ' + fmt1(stats.mean) + ' 米），坡度约 ' + fmt1(stats.slopeDeg) + '°、' +
+      slopeWord + '；30 米级采样看不了小区级结穴，能不能落穴须人工复核。',
+  };
+}
+
 var TerrainPure = {
   CONST: TERRAIN_CONST, SECTORS8: SECTORS8,
   validCoords: validCoords, parseCoordValue: parseCoordValue,
   parseHashCoords: parseHashCoords, buildHash: buildHash,
   azimuthDeg: azimuthDeg, sectorOfAzimuth: sectorOfAzimuth, dirName: dirName,
   buildGridPoints: buildGridPoints, analyzeGrid: analyzeGrid, basisTexts: basisTexts,
+  ELEVATION_SOURCES: ELEVATION_SOURCES, BASIS_IDS: BASIS_IDS,
+  chunkPoints: chunkPoints, buildElevationUrl: buildElevationUrl,
+  parseElevationResults: parseElevationResults, createElevationFetcher: createElevationFetcher,
+  TERRAIN_EXPLAIN: TERRAIN_EXPLAIN, EXPLAIN_PLACEHOLDER: EXPLAIN_PLACEHOLDER,
+  EXPLAIN_UNAVAILABLE: EXPLAIN_UNAVAILABLE, explainTexts: explainTexts,
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = TerrainPure;
 
@@ -406,10 +695,12 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
   var hasPoint = false; /* 是否已明确标记（点击/输入/链接），默认中心不算 */
   var radiusM = TERRAIN_CONST.DEFAULT_RADIUS_M;
   var sittingAzimuth = 0;
-  var lastSample = null; /* {lat, lon, grid, radiusM} 供坐向切换免重采样重算 */
+  var lastSample = null; /* {lat, lon, grid, radiusM, source} 供坐向切换免重采样重算 */
+  var lastExplain = null; /* 最近一次实测解读文本，子项 DOM 后建时补填 */
   var seq = 0;
-  var lastRequestStart = 0;
   var requestChain = Promise.resolve();
+  /* 多源降级链取数器（单例：请求间隔状态跨采样保持，防打爆公共接口） */
+  var elevationFetcher = createElevationFetcher({});
 
   function byId(id) { return document.getElementById(id); }
   function setText(id, text) {
@@ -429,55 +720,11 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     }
   }
 
-  /* ---- 高程请求：串行 + 间隔 ≥1s + 单次 ≤100 点 ---- */
-  function fetchChunk(points) {
-    var wait = Math.max(0, TERRAIN_CONST.MIN_REQUEST_INTERVAL_MS - (Date.now() - lastRequestStart));
-    return new Promise(function (resolve) { setTimeout(resolve, wait); }).then(function () {
-      lastRequestStart = Date.now();
-      var locations = points.map(function (p) { return fmtCoord(p.lat) + ',' + fmtCoord(p.lon); }).join('|');
-      var url = TERRAIN_CONST.ELEVATION_URL + '?locations=' + encodeURIComponent(locations);
-      var controller = typeof AbortController === 'function' ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
-      var opts = controller ? { signal: controller.signal } : {};
-      return fetch(url, opts).then(function (resp) {
-        if (!resp.ok) throw new Error('elevation http ' + resp.status);
-        return resp.json();
-      }).then(function (data) {
-        if (!data || (data.status && data.status !== 'OK') ||
-            !Array.isArray(data.results) || data.results.length !== points.length) {
-          throw new Error('elevation bad payload');
-        }
-        var elevations = data.results.map(function (r) { return r ? r.elevation : null; });
-        var ok = elevations.every(function (v) { return typeof v === 'number' && isFinite(v); });
-        if (!ok) throw new Error('elevation missing value');
-        return elevations;
-      }).then(function (elevations) {
-        if (timer) clearTimeout(timer);
-        return elevations;
-      }, function (err) {
-        if (timer) clearTimeout(timer);
-        throw err;
-      });
-    });
-  }
-
+  /* ---- 高程请求：串行队列 + 多源降级链（主源失败自动切备源） ---- */
   function fetchElevations(points) {
-    var run = requestChain.then(function () {
-      var chunks = [];
-      for (var i = 0; i < points.length; i += TERRAIN_CONST.MAX_POINTS_PER_REQUEST) {
-        chunks.push(points.slice(i, i + TERRAIN_CONST.MAX_POINTS_PER_REQUEST));
-      }
-      var all = [];
-      var chain = Promise.resolve();
-      chunks.forEach(function (chunk) {
-        chain = chain.then(function () {
-          return fetchChunk(chunk).then(function (elevations) { all = all.concat(elevations); });
-        });
-      });
-      return chain.then(function () { return all; });
-    });
+    var run = requestChain.then(function () { return elevationFetcher(points); });
     requestChain = run.then(function () {}, function () {});
-    return run;
+    return run; /* {elevations, source}；两源都失败则 reject（error.attempts） */
   }
 
   /* ---- 渲染 ---- */
@@ -629,19 +876,72 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     });
   }
 
+  /* 9 子项三段解读注入：子项 DOM 由 app.js 数据层渲染（本文件先加载），
+   * 故幂等注入 + MutationObserver 兜底后建。每项在「依据」段前插入
+   * 通俗解释 / 判断标准 / 本次解读三段，动态文本一律 textContent。 */
+  function ensureExplanations() {
+    BASIS_IDS.forEach(function (id) {
+      if (byId('terrain-explain-' + id)) return;
+      var basisSpan = byId('terrain-basis-' + id);
+      if (!basisSpan || !basisSpan.parentNode || !basisSpan.parentNode.parentNode) return;
+      var basisP = basisSpan.parentNode;
+      var section = basisP.parentNode;
+      var info = TERRAIN_EXPLAIN[id];
+      if (!info || typeof section.insertBefore !== 'function') return;
+      var plainP = document.createElement('p');
+      plainP.className = 'small terrain-explain-plain';
+      plainP.textContent = '通俗解释：' + info.plain;
+      var standardP = document.createElement('p');
+      standardP.className = 'small terrain-explain-standard';
+      standardP.textContent = info.standard;
+      var explainP = document.createElement('p');
+      explainP.className = 'terrain-explain';
+      explainP.textContent = '本次解读：';
+      var explainSpan = document.createElement('span');
+      explainSpan.id = 'terrain-explain-' + id;
+      explainSpan.textContent = lastExplain && lastExplain[id] ? lastExplain[id] : EXPLAIN_PLACEHOLDER;
+      explainP.appendChild(explainSpan);
+      section.insertBefore(plainP, basisP);
+      section.insertBefore(standardP, basisP);
+      section.insertBefore(explainP, basisP);
+    });
+  }
+
+  function applyExplain(stats) {
+    lastExplain = explainTexts(stats, { radiusM: radiusM });
+    ensureExplanations();
+    BASIS_IDS.forEach(function (id) {
+      var span = byId('terrain-explain-' + id);
+      if (span) span.textContent = lastExplain[id];
+    });
+  }
+
+  function clearExplain(text) {
+    lastExplain = null;
+    ensureExplanations();
+    BASIS_IDS.forEach(function (id) {
+      var span = byId('terrain-explain-' + id);
+      if (span) span.textContent = text;
+    });
+  }
+
   function dispatch(name, detail) {
     if (typeof CustomEvent === 'function') {
       window.dispatchEvent(new CustomEvent(name, { detail: detail }));
     }
   }
 
-  function applySample(lat, lon, grid) {
+  function applySample(lat, lon, grid, source) {
     var spacingM = radiusM / ((TERRAIN_CONST.GRID_N - 1) / 2);
     var stats = analyzeGrid(grid, spacingM, { sittingAzimuth: sittingAzimuth });
-    lastSample = { lat: lat, lon: lon, grid: grid, radiusM: radiusM };
-    setText('terrain-elevation', fmt1(stats.center) + ' 米（OpenTopoData SRTM 30m 地表模型值）');
+    lastSample = { lat: lat, lon: lon, grid: grid, radiusM: radiusM, source: source };
+    var sourceNote = source && source.id !== ELEVATION_SOURCES[0].id
+      ? '，主源 ' + ELEVATION_SOURCES[0].name + ' 不可用已自动切换' : '';
+    setText('terrain-elevation', fmt1(stats.center) + ' 米（数据源：' +
+      (source ? source.label : ELEVATION_SOURCES[0].label) + sourceNote + '）');
     setText('terrain-stats',
-      '半径 ' + fmt0(radiusM / 1000) + 'km 网格：周边最高 ' + fmt1(stats.max) + ' 米（' +
+      '数据源 ' + (source ? source.name : ELEVATION_SOURCES[0].name) + sourceNote +
+      '；半径 ' + fmt0(radiusM / 1000) + 'km 网格：周边最高 ' + fmt1(stats.max) + ' 米（' +
       whereText(stats.maxPoint.dir, stats.maxPoint.distM) + '），最低 ' + fmt1(stats.min) + ' 米（' +
       whereText(stats.minPoint.dir, stats.minPoint.distM) + '），高差 ' + fmt1(stats.range) +
       ' 米，平均 ' + fmt1(stats.mean) + ' 米，标记点' + stats.relative + ' ' +
@@ -649,18 +949,31 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     drawHeatmap(grid, stats);
     drawProfile(grid, stats);
     /* 先发事件让 app.js 按旧口径填一遍，再以完整实测依据覆写（同步派发，顺序确定） */
-    dispatch('terrain-sample', { lat: lat, lon: lon, elevation: stats.center, grid: grid, stats: stats });
+    dispatch('terrain-sample', {
+      lat: lat, lon: lon, elevation: stats.center, grid: grid, stats: stats,
+      source: source ? source.id : null, sourceName: source ? source.name : null,
+    });
     renderAnalysis(stats);
     applyBasis(stats);
+    applyExplain(stats);
     return stats;
   }
 
   function setElevationUnavailable(lat, lon) {
     lastSample = null;
     setText('terrain-elevation', '高程接口暂不可用');
-    setText('terrain-stats', '高程接口暂不可用，未显示高程数值；地图标记仍可用，接口恢复后重新标记或点「定位查看地形」采样。');
+    setText('terrain-stats',
+      '高程接口暂不可用（OpenTopoData 与 Open-Elevation 两源均失败），未显示高程数值，' +
+      '旧分析已清空、不编造数值。可以：换个网络后重试；稍后重新标记或点「定位查看地形」再采样；' +
+      '或把坐标（纬度 ' + fmtCoord(lat) + '，经度 ' + fmtCoord(lon) + '）发给 Muse 云端复算。地图标记仍可用。');
     clearCanvases();
     clearAnalysis();
+    /* 9 子项依据与解读同步清屏，不残留旧分析值（app.js 事件监听再覆写同口径文案） */
+    BASIS_IDS.forEach(function (id) {
+      var span = byId('terrain-basis-' + id);
+      if (span) span.textContent = '高程接口暂不可用，暂无实测依据；接口恢复后重新落点采样。';
+    });
+    clearExplain(EXPLAIN_UNAVAILABLE);
     dispatch('terrain-sample-error', { lat: lat, lon: lon });
   }
 
@@ -705,14 +1018,15 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     seq += 1;
     var mySeq = seq;
     setText('terrain-elevation', '采样中…');
-    setText('terrain-stats', '正在采样半径 ' + fmt0(radiusM / 1000) + 'km 网格高程（81 点，一次批量请求）…');
-    return fetchElevations(points).then(function (elevations) {
+    setText('terrain-stats', '正在采样半径 ' + fmt0(radiusM / 1000) +
+      'km 网格高程（81 点，主源 OpenTopoData，失败自动切备源 Open-Elevation）…');
+    return fetchElevations(points).then(function (result) {
       if (mySeq !== seq) return false;
       var grid = [];
       for (var r = 0; r < TERRAIN_CONST.GRID_N; r++) {
-        grid.push(elevations.slice(r * TERRAIN_CONST.GRID_N, (r + 1) * TERRAIN_CONST.GRID_N));
+        grid.push(result.elevations.slice(r * TERRAIN_CONST.GRID_N, (r + 1) * TERRAIN_CONST.GRID_N));
       }
-      applySample(lat, lon, grid);
+      applySample(lat, lon, grid, result.source);
       return true;
     }).catch(function () {
       if (mySeq !== seq) return false;
@@ -926,6 +1240,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
           var stats = analyzeGrid(lastSample.grid, spacingM, { sittingAzimuth: sittingAzimuth });
           renderAnalysis(stats);
           applyBasis(stats);
+          applyExplain(stats);
         }
       });
     }
@@ -943,6 +1258,18 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
       }
     });
     window.addEventListener('resize', function () { if (map && map.invalidateSize) map.invalidateSize(); });
+    /* 9 子项由 app.js 在本文件之后渲染：先试注入，再观察容器后建补注入 */
+    ensureExplanations();
+    if (typeof MutationObserver === 'function') {
+      var itemsBox = byId('terrain-items');
+      if (itemsBox) {
+        new MutationObserver(function () { ensureExplanations(); })
+          .observe(itemsBox, { childList: true, subtree: false });
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', ensureExplanations);
+    }
     if (isTerrainActive()) {
       ensureMap();
       var parsed = parseHashCoords(location.hash);
@@ -959,6 +1286,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     locateFromInputs: locateFromInputs,
     copyCoords: copyCoords,
     ensureMap: ensureMap,
+    ensureExplanations: ensureExplanations,
     pure: TerrainPure,
     getState: function () {
       return {

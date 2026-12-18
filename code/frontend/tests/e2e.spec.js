@@ -373,6 +373,7 @@ window.__terrainStubTileError = function () {
     await expect(page.locator('#terrain-coords')).toContainText('40.040000');
     await expect(page.locator('#terrain-coords')).toContainText('116.210000');
     await expect(page.locator('#terrain-elevation')).toContainText('140.0 米');
+    await expect(page.locator('#terrain-elevation')).toContainText('数据源：OpenTopoData');
     await expect(page.locator('#terrain-stats')).toContainText('最高 180.0');
     await expect(page.locator('#terrain-stats')).toContainText('最低 100.0');
     await expect(page.locator('#terrain-stats')).toContainText('高差 80.0');
@@ -391,18 +392,73 @@ window.__terrainStubTileError = function () {
     expect(markerPos).toEqual([40.05, 116.22]);
   });
 
-  test('高程接口失败：明示暂不可用且无编造数值，落点仍可用', async ({ page }) => {
+  test('高程两源都失败：明示暂不可用+可操作提示，无编造数值，落点仍可用', async ({ page }) => {
     await stubLeaflet(page);
     await page.route('**/api.opentopodata.org/**', (route) => route.fulfill({ status: 500, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'error' }));
+    await page.route('**/api.open-elevation.com/**', (route) => route.fulfill({ status: 500, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'error' }));
     await gotoPage(page, '#/terrain');
     await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
     await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
-    await expect(page.locator('#terrain-elevation')).toContainText('高程接口暂不可用');
+    await expect(page.locator('#terrain-elevation')).toContainText('高程接口暂不可用', { timeout: 15000 });
+    await expect(page.locator('#terrain-stats')).toContainText('换个网络');
+    await expect(page.locator('#terrain-stats')).toContainText('Muse 云端复算');
     await expect(page.locator('#terrain-coords')).toContainText('40.040000');
     await expect(page.locator('#terrain-heatmap')).toHaveAttribute('data-rendered', 'false');
     await expect(page.locator('#terrain-basis-ridge')).toContainText('高程接口暂不可用');
+    await expect(page.locator('#terrain-explain-ridge')).toContainText('无法解读');
     const elevText = await page.locator('#terrain-elevation').textContent();
     expect(elevText).not.toMatch(/\d+(\.\d+)?\s*米/);
+  });
+
+  test('主源失败自动切备源 Open-Elevation：界面标注实际数据源', async ({ page }) => {
+    await stubLeaflet(page);
+    await page.route('**/api.opentopodata.org/**', (route) => route.fulfill({ status: 500, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'error' }));
+    let offset = 0;
+    const chunkSizes = [];
+    await page.route('**/api.open-elevation.com/**', async (route) => {
+      const url = new URL(route.request().url());
+      const locs = (url.searchParams.get('locations') || '').split('|').filter(Boolean);
+      chunkSizes.push(locs.length);
+      const results = locs.map((s2, i) => {
+        const parts = s2.split(',').map(Number);
+        return { latitude: parts[0], longitude: parts[1], elevation: 100 + offset + i };
+      });
+      offset += locs.length;
+      await route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ results }) });
+    });
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
+    await expect(page.locator('#terrain-elevation')).toContainText('140.0 米', { timeout: 15000 });
+    await expect(page.locator('#terrain-elevation')).toContainText('数据源：Open-Elevation');
+    await expect(page.locator('#terrain-elevation')).toContainText('自动切换');
+    await expect(page.locator('#terrain-stats')).toContainText('最高 180.0');
+    expect(chunkSizes).toEqual([30, 30, 21]);
+  });
+
+  test('9 子项通俗解释/判断标准可见，未采样解读为占位、采样后生成实测解读', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    await gotoPage(page, '#/terrain');
+    const items = page.locator('#terrain-items .terrain-item');
+    await expect(items).toHaveCount(9);
+    for (let i = 0; i < 9; i++) {
+      await expect(items.nth(i)).toContainText('通俗解释：');
+      await expect(items.nth(i)).toContainText('判断标准：');
+      await expect(items.nth(i)).toContainText('采样后自动解读');
+    }
+    await expect(page.locator('#terrain-items')).toContainText('明堂是房子或坟前面的空地');
+    await expect(page.locator('#terrain-items')).toContainText('水口是水流出去的口子');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
+    await expect(page.locator('#terrain-elevation')).toContainText('140.0 米', { timeout: 15000 });
+    for (const id of ['ridge', 'lailong', 'mouth', 'shashui', 'mingtang', 'anshan', 'sha', 'caiyun', 'jiexue']) {
+      await expect(page.locator('#terrain-explain-' + id)).toContainText('本次采样');
+    }
+    await expect(page.locator('#terrain-explain-ridge')).toContainText('疑似');
+    await expect(page.locator('#terrain-explain-caiyun')).toContainText('不保证财运');
+    const itemsText = await page.locator('#terrain-items').textContent();
+    expect(itemsText).not.toMatch(/必发财|大吉|大凶/);
   });
 
   test('瓦片加载失败：降级提示出现', async ({ page }) => {

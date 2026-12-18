@@ -154,6 +154,351 @@ check('龙脉只标疑似须人工复核', basis.ridge.indexOf('疑似') >= 0 &&
 check('依据含实测数值', /\d+\.\d 米/.test(basis.ridge) && /\d+\.\d 米/.test(basis.mingtang));
 check('不下吉凶断语', expectIds.every((id) => !/大吉|大凶|吉位|凶位|必发|必败/.test(basis[id])));
 
-console.log('');
-console.log('map-node-test: ' + pass + ' passed, ' + fail + ' failed');
-process.exit(fail ? 1 : 0);
+/* ================= 高程多源降级链 + 通俗解读（异步部分） ================= */
+
+function fakeClock() {
+  const clock = { t: 1000000, sleeps: [] };
+  clock.now = () => clock.t;
+  clock.sleep = (ms) => { clock.sleeps.push(ms); clock.t += ms; return Promise.resolve(); };
+  return clock;
+}
+function locCount(url) {
+  return decodeURIComponent(url.split('locations=')[1]).split('|').length;
+}
+function okJson(payload) {
+  return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(payload) });
+}
+function httpError(status) {
+  return Promise.resolve({ ok: false, status, json: () => Promise.resolve({}) });
+}
+function topoPayload(url, base) {
+  const n = locCount(url);
+  return { status: 'OK', results: Array.from({ length: n }, (_, i) => ({ elevation: base + i })) };
+}
+function openElevPayload(url, base) {
+  const n = locCount(url);
+  return { results: Array.from({ length: n }, (_, i) => ({ latitude: 0, longitude: 0, elevation: base + i })) };
+}
+
+async function elevationChainTests() {
+  const pts81 = T.buildGridPoints(40.174388, 114.107010, 3000);
+
+  console.log('== 高程降级链：主源成功 ==');
+  {
+    const clock = fakeClock();
+    const calls = [];
+    const fetcher = T.createElevationFetcher({
+      fetchFn: (url) => { calls.push(url); return okJson(topoPayload(url, 100)); },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await fetcher(pts81);
+    check('主源成功只请求 OpenTopoData 一次（81 点 ≤100）',
+      calls.length === 1 && calls[0].indexOf('api.opentopodata.org/v1/srtm30m') >= 0 && locCount(calls[0]) === 81);
+    check('主源成功来源标注 opentopodata、高程同序',
+      r.source.id === 'opentopodata' && r.elevations.length === 81 && r.elevations[40] === 140);
+  }
+
+  console.log('== 高程降级链：主源失败切备源 ==');
+  {
+    const clock = fakeClock();
+    const calls = [];
+    let backupOffset = 0;
+    const fetcher = T.createElevationFetcher({
+      fetchFn: (url) => {
+        calls.push(url);
+        if (url.indexOf('opentopodata') >= 0) return httpError(500);
+        const payload = openElevPayload(url, 100 + backupOffset);
+        backupOffset += locCount(url);
+        return okJson(payload);
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await fetcher(pts81);
+    const primary = calls.filter((u) => u.indexOf('opentopodata') >= 0);
+    const backup = calls.filter((u) => u.indexOf('open-elevation') >= 0);
+    check('主源失败重试 1 次后切备源', primary.length === 2 && backup.length === 3,
+      'primary=' + primary.length + ' backup=' + backup.length);
+    check('备源 81 点分片 30/30/21 串行', backup.map(locCount).join(',') === '30,30,21',
+      backup.map(locCount).join(','));
+    check('备源成功来源标注 open-elevation、整批不混源同序',
+      r.source.id === 'open-elevation' && r.elevations[0] === 100 && r.elevations[40] === 140 && r.elevations[80] === 180);
+    check('重试与片间隔均 ≥1000ms', clock.sleeps.length >= 3 && clock.sleeps.every((ms) => ms >= 1000),
+      JSON.stringify(clock.sleeps));
+  }
+
+  console.log('== 高程降级链：429 不重试同源 / 超时重试 / 两源全失败 ==');
+  {
+    const clock = fakeClock();
+    const calls = [];
+    const fetcher = T.createElevationFetcher({
+      fetchFn: (url) => {
+        calls.push(url);
+        if (url.indexOf('opentopodata') >= 0) return httpError(429);
+        return okJson(openElevPayload(url, 100));
+      },
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await fetcher(pts81.slice(0, 1));
+    check('429 不重试同源、直接切备源',
+      calls.filter((u) => u.indexOf('opentopodata') >= 0).length === 1 && r.source.id === 'open-elevation');
+  }
+  {
+    const clock = fakeClock();
+    let primaryCalls = 0;
+    const fetcher = T.createElevationFetcher({
+      fetchFn: (url) => {
+        if (url.indexOf('opentopodata') >= 0) { primaryCalls++; return new Promise(() => {}); }
+        return okJson(openElevPayload(url, 100));
+      },
+      sleep: clock.sleep, now: clock.now, timeoutMs: 20,
+    });
+    const r = await fetcher(pts81.slice(0, 1));
+    check('主源超时重试 1 次后切备源成功', primaryCalls === 2 && r.source.id === 'open-elevation');
+  }
+  {
+    const clock = fakeClock();
+    const calls = [];
+    const fetcher = T.createElevationFetcher({
+      fetchFn: (url) => { calls.push(url); return httpError(503); },
+      sleep: clock.sleep, now: clock.now,
+    });
+    let err = null;
+    try { await fetcher(pts81); } catch (e) { err = e; }
+    check('两源全失败抛错且 attempts 记录两源',
+      !!err && err.attempts.length === 2 && /OpenTopoData/.test(err.message) && /Open-Elevation/.test(err.message),
+      err && err.message);
+    check('两源全失败请求数：主源 2（重试1）+ 备源首片 2（重试1）后停',
+      calls.filter((u) => u.indexOf('opentopodata') >= 0).length === 2 &&
+      calls.filter((u) => u.indexOf('open-elevation') >= 0).length === 2,
+      'calls=' + calls.length);
+  }
+  {
+    /* 主源返回缺值（null 高程）也算失败切备源，不填数 */
+    const clock = fakeClock();
+    const fetcher = T.createElevationFetcher({
+      fetchFn: (url) => url.indexOf('opentopodata') >= 0
+        ? okJson({ status: 'OK', results: [{ elevation: null }] })
+        : okJson(openElevPayload(url, 100)),
+      sleep: clock.sleep, now: clock.now,
+    });
+    const r = await fetcher(pts81.slice(0, 1));
+    check('主源缺值切备源（不编数）', r.source.id === 'open-elevation' && r.elevations[0] === 100);
+  }
+}
+
+function explainTests() {
+  console.log('== 9 子项通俗解读（纯函数） ==');
+  const ids = T.BASIS_IDS;
+  check('9 项通俗解释+判断标准齐全', ids.length === 9 && ids.every((id) =>
+    T.TERRAIN_EXPLAIN[id] && T.TERRAIN_EXPLAIN[id].plain.length > 10 &&
+    T.TERRAIN_EXPLAIN[id].standard.indexOf('判断标准') === 0));
+  check('明堂解释大白话（前面空地）', /前面.*空地/.test(T.TERRAIN_EXPLAIN.mingtang.plain));
+  check('水口解释大白话（水流出去的口子）', /水流出去的口子/.test(T.TERRAIN_EXPLAIN.mouth.plain));
+  check('案山解释大白话（像桌子/靠背）', /桌子|靠背/.test(T.TERRAIN_EXPLAIN.anshan.plain));
+  check('结穴解释大白话（停下来能落穴）', /停下来/.test(T.TERRAIN_EXPLAIN.jiexue.plain));
+  check('财运只讲地形依据', /只讲地形依据/.test(T.TERRAIN_EXPLAIN.caiyun.plain));
+
+  /* 北高南低：明堂（南）低 → 开阔；北面高 → 来龙/靠山有据 */
+  const exNorth = T.explainTexts(T.analyzeGrid(grid9((r, c, dx, dy) => 100 + dy * 10), 750), { radiusM: 3000 });
+  check('9 项实测解读齐全', ids.every((id) => typeof exNorth[id] === 'string' && exNorth[id].indexOf('本次采样') === 0));
+  check('南低 → 明堂开阔且带实测数字', /明堂有展开的余地/.test(exNorth.mingtang) && /低 \d+\.\d 米/.test(exNorth.mingtang),
+    exNorth.mingtang);
+  check('水口最低处方位带数字', /最低处在西南方/.test(exNorth.mouth) && /\d+\.\d 米/.test(exNorth.mouth), exNorth.mouth);
+  check('龙脉解读只标疑似须人工复核', /疑似/.test(exNorth.ridge) && /须人工复核/.test(exNorth.ridge));
+  check('财运解读不保证财运', /不保证财运/.test(exNorth.caiyun));
+  check('煞气解读只报地形依据', /判定不了煞气/.test(exNorth.sha));
+
+  /* 南高北低：明堂（南）高 → 逼仄，解读随数据变化 */
+  const exSouth = T.explainTexts(T.analyzeGrid(grid9((r, c, dx, dy) => 100 - dy * 10), 750), { radiusM: 3000 });
+  check('南高 → 明堂逼仄（解读随数据变化）', /明堂偏逼仄/.test(exSouth.mingtang) && exSouth.mingtang !== exNorth.mingtang,
+    exSouth.mingtang);
+  check('南高 → 正前方有高起可作案山候选', /案山候选/.test(exSouth.anshan), exSouth.anshan);
+  check('南低 → 正前方无明显案山高起', /没看出明显的案山高起/.test(exNorth.anshan), exNorth.anshan);
+
+  /* 左右对比随数据变化 */
+  const exEast = T.explainTexts(T.analyzeGrid(grid9((r, c, dx) => 100 + dx * 10), 750), { radiusM: 3000 });
+  const exWest = T.explainTexts(T.analyzeGrid(grid9((r, c, dx) => 100 - dx * 10), 750), { radiusM: 3000 });
+  check('砂水左右高低随数据变化', /左边比右边高/.test(exEast.shashui) && /右边比左边高/.test(exWest.shashui),
+    exEast.shashui + ' || ' + exWest.shashui);
+
+  const allText = ids.map((id) => T.TERRAIN_EXPLAIN[id].plain + T.TERRAIN_EXPLAIN[id].standard +
+    exNorth[id] + exSouth[id]).join('');
+  check('解读无吉凶保证词', !/必发财|大吉|大凶|必发|必败|旺财|保证发财/.test(allText));
+}
+
+/* ---- DOM 界面场景：vm 加载 map.js 浏览器层 + 假 DOM + mock fetch ---- */
+function makeFakeDom() {
+  const byIdMap = new Map();
+  function makeEl(tag) {
+    const el = {
+      tagName: String(tag || 'div').toUpperCase(), children: [], parentNode: null,
+      dataset: {}, style: {}, className: '', value: '', width: 270, height: 270,
+      _text: '', _id: '',
+      get id() { return this._id; },
+      set id(v) { this._id = v; if (v) byIdMap.set(v, this); },
+      get firstChild() { return this.children[0] || null; },
+      get textContent() {
+        return this._text + this.children.map((c) => c.textContent).join('');
+      },
+      set textContent(v) { this._text = String(v); this.children = []; },
+      appendChild(child) {
+        child.parentNode = this; this.children.push(child); return child;
+      },
+      insertBefore(child, ref) {
+        child.parentNode = this;
+        const i = this.children.indexOf(ref);
+        if (i < 0) this.children.push(child); else this.children.splice(i, 0, child);
+        return child;
+      },
+      removeChild(child) {
+        const i = this.children.indexOf(child);
+        if (i >= 0) this.children.splice(i, 1);
+        child.parentNode = null; return child;
+      },
+      setAttribute() {}, getAttribute() { return null; },
+      addEventListener() {}, focus() {},
+      querySelector() { return null; },
+      getContext() {
+        return { fillRect() {}, clearRect() {}, strokeRect() {}, beginPath() {},
+          moveTo() {}, lineTo() {}, stroke() {}, arc() {}, fill() {} };
+      },
+    };
+    return el;
+  }
+  function ensure(id, tag) {
+    if (!byIdMap.has(id)) { const el = makeEl(tag); el.id = id; }
+    return byIdMap.get(id);
+  }
+  /* 预建页面元素 + 9 子项（模拟 app.js 渲染：section > 依据段 > basis span） */
+  ['terrain-lat', 'terrain-lng', 'terrain-coords', 'terrain-copy-status',
+   'terrain-elevation', 'terrain-stats', 'terrain-map', 'terrain-map-status',
+   'terrain-analysis', 'terrain-sectors', 'terrain-items',
+   'btn-terrain-copy', 'terrain-radius', 'terrain-sitting'].forEach((id) => ensure(id));
+  ensure('terrain-heatmap', 'canvas'); ensure('terrain-profile', 'canvas');
+  const itemsBox = ensure('terrain-items');
+  T.BASIS_IDS.forEach((id) => {
+    const section = makeEl('section'); section.className = 'terrain-item';
+    const basisP = makeEl('p'); basisP.textContent = '依据：';
+    const span = makeEl('span'); span.id = 'terrain-basis-' + id;
+    span.textContent = '尚未落点采样，待落点后自动填入实测值。';
+    basisP.appendChild(span); section.appendChild(basisP); itemsBox.appendChild(section);
+  });
+  const documentStub = {
+    readyState: 'complete', head: makeEl('head'), body: makeEl('body'),
+    getElementById: (id) => byIdMap.get(id) || null,
+    createElement: (tag) => makeEl(tag),
+    addEventListener() {},
+  };
+  return { documentStub, byIdMap, ensure };
+}
+
+async function domTests() {
+  console.log('== 界面场景：来源标注 / 降级切换 / 两源失败清屏（假 DOM + mock fetch） ==');
+  const vm = require('vm');
+  const fs = require('fs');
+  const code = fs.readFileSync(path.join(__dirname, '..', 'js', 'map.js'), 'utf8');
+  const { documentStub, byIdMap } = makeFakeDom();
+  const events = [];
+  const timerDelays = [];
+  const timers = new Map();
+  let timerSeq = 0;
+  const sandbox = {
+    console, Promise, Date, Math, JSON, Number, String, Array, Object, Error, isFinite,
+    AbortController, encodeURIComponent, decodeURIComponent,
+    document: documentStub,
+    location: { hash: '' },
+    history: { replaceState() {} },
+    navigator: {},
+    CustomEvent: class { constructor(type, opts) { this.type = type; this.detail = opts && opts.detail; } },
+    fetch: () => Promise.reject(new Error('fetch 未设置')),
+    setTimeout: (fn, ms) => {
+      timerDelays.push(ms);
+      const id = ++timerSeq;
+      timers.set(id, setTimeout(() => { timers.delete(id); fn(); }, 0));
+      return id;
+    },
+    clearTimeout: (id) => { if (timers.has(id)) { clearTimeout(timers.get(id)); timers.delete(id); } },
+  };
+  sandbox.window = sandbox;
+  sandbox.addEventListener = () => {};
+  sandbox.dispatchEvent = (e) => { events.push(e); return true; };
+  vm.createContext(sandbox);
+  vm.runInContext(code, sandbox);
+  const TM = sandbox.window.TerrainMap;
+  check('浏览器层加载且 TerrainMap 可用', !!TM && typeof TM.setPoint === 'function');
+  TM.ensureExplanations();
+  check('9 子项通俗解释/判断标准已注入、解读为占位',
+    T.BASIS_IDS.every((id) => {
+      const span = byIdMap.get('terrain-explain-' + id);
+      return span && span.textContent.indexOf('采样后自动解读') >= 0;
+    }));
+  const itemsText = byIdMap.get('terrain-items').textContent;
+  check('注入文本含通俗解释与判断标准', itemsText.indexOf('通俗解释：') >= 0 && itemsText.indexOf('判断标准：') >= 0);
+
+  /* 场景 1：主源成功，界面标注 OpenTopoData */
+  sandbox.fetch = (url) => okJson(topoPayload(url, 100));
+  let ok = await TM.setPoint(40.174388, 114.107010);
+  check('主源成功采样完成', ok === true);
+  check('界面标注数据源 OpenTopoData',
+    byIdMap.get('terrain-elevation').textContent.indexOf('140.0 米') >= 0 &&
+    byIdMap.get('terrain-elevation').textContent.indexOf('数据源：OpenTopoData') >= 0,
+    byIdMap.get('terrain-elevation').textContent);
+  check('采样后 9 项解读已生成实测句',
+    T.BASIS_IDS.every((id) => byIdMap.get('terrain-explain-' + id).textContent.indexOf('本次采样') === 0));
+
+  /* 场景 2：主源失败、备源成功，界面标注 Open-Elevation + 自动切换 */
+  let backupOffset = 0;
+  const calls2 = [];
+  sandbox.fetch = (url) => {
+    calls2.push(url);
+    if (url.indexOf('opentopodata') >= 0) return httpError(500);
+    const payload = openElevPayload(url, 100 + backupOffset);
+    backupOffset += locCount(url);
+    return okJson(payload);
+  };
+  ok = await TM.setPoint(40.05, 116.22);
+  check('备源成功采样完成', ok === true);
+  check('界面标注数据源 Open-Elevation 且写明自动切换',
+    byIdMap.get('terrain-elevation').textContent.indexOf('数据源：Open-Elevation') >= 0 &&
+    byIdMap.get('terrain-elevation').textContent.indexOf('自动切换') >= 0,
+    byIdMap.get('terrain-elevation').textContent);
+  check('备源分片 30/30/21', calls2.filter((u) => u.indexOf('open-elevation') >= 0).map(locCount).join(',') === '30,30,21');
+
+  /* 场景 3：两源失败清屏 + 可操作提示，不残留旧值 */
+  sandbox.fetch = () => httpError(503);
+  ok = await TM.setPoint(40.06, 116.23);
+  const elevText = byIdMap.get('terrain-elevation').textContent;
+  const statsText = byIdMap.get('terrain-stats').textContent;
+  check('两源失败返回 false 且明示暂不可用', ok === false && elevText.indexOf('高程接口暂不可用') >= 0);
+  check('失败提示含换网络/稍后重试/坐标发 Muse 云端复算',
+    statsText.indexOf('换个网络') >= 0 && statsText.indexOf('稍后') >= 0 &&
+    statsText.indexOf('Muse 云端复算') >= 0 && statsText.indexOf('40.060000') >= 0,
+    statsText);
+  check('失败不清残留：无旧高程数值', !/\d+(\.\d+)?\s*米/.test(elevText) && statsText.indexOf('140.0') < 0);
+  check('失败清屏：分析/扇区/热力图已清',
+    byIdMap.get('terrain-analysis').children.length === 0 &&
+    byIdMap.get('terrain-sectors').children.length === 0 &&
+    byIdMap.get('terrain-heatmap').dataset.rendered === 'false');
+  check('失败清屏：9 项依据与解读无旧实测值',
+    T.BASIS_IDS.every((id) =>
+      byIdMap.get('terrain-basis-' + id).textContent.indexOf('高程接口暂不可用') >= 0 &&
+      byIdMap.get('terrain-explain-' + id).textContent.indexOf('无法解读') >= 0));
+  check('失败事件 terrain-sample-error 已派发',
+    events.some((e) => e.type === 'terrain-sample-error'));
+  check('请求间隔/重试延迟逻辑触发（记录到 ≥1000ms 延迟）',
+    timerDelays.some((ms) => ms >= 1000), JSON.stringify(timerDelays.slice(0, 20)));
+}
+
+(async () => {
+  try {
+    await elevationChainTests();
+    explainTests();
+    await domTests();
+  } catch (e) {
+    fail++;
+    console.log('  FAIL 异步测试异常 :: ' + (e && e.stack || e));
+  }
+  console.log('');
+  console.log('map-node-test: ' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();
