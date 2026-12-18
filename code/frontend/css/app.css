@@ -89,6 +89,20 @@ th{background:var(--tint-gold)}
 .terrain-sectors-table{table-layout:fixed;margin:8px 0}
 .terrain-sectors-table th,.terrain-sectors-table td{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #terrain-copy-status{align-self:center}
+.terrain-layers,.terrain-quick{flex-wrap:wrap}
+.terrain-layers button[aria-pressed="true"],#btn-terrain-hillshade[aria-pressed="true"]{border:2px solid var(--cinnabar);font-weight:700}
+.terrain-legend{margin:6px 0;padding-left:20px;font-size:var(--font-size-small)}
+.terrain-legend li{margin:4px 0}
+#terrain-map .terrain-anno-label{background:transparent;border:none}
+#terrain-map .terrain-anno-text{display:inline-block;transform:translate(-50%,-140%);white-space:nowrap;font-size:12px;line-height:1.4;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.88);color:#222;border:1px solid rgba(0,0,0,.35)}
+#terrain-map .anno-peak{border-color:#7d3c98;font-weight:700}
+#terrain-map .anno-mouth{border-color:#1a5276;font-weight:700}
+#terrain-map .anno-ridge{border-color:#7d3c98}
+#terrain-map .anno-mingtang{border-color:#1e7a46}
+#terrain-map .anno-symbol{font-weight:700}
+#terrain-map .anno-sector{font-size:11px;background:rgba(255,255,255,.72)}
+#terrain-map .anno-quick-ancestral{border-color:#b03a2e;font-weight:700}
+#terrain-map .anno-quick-candidate{border-color:#b7950b}
 @media(max-width:639px){.terrain-controls{grid-template-columns:1fr}}
 .check-row{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .check-row label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0}

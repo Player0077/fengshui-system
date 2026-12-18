@@ -301,37 +301,61 @@ test.describe('形势峦头', () => {
 
   /* 地图采样：Leaflet CDN 在测试环境可能被拦，用 route 拦截 CDN 返回本地 stub
    * （只实现 js/map.js 用到的 L.map / tileLayer / circleMarker 最小面），
-   * 瓦片请求直接 abort；OpenTopoData 用 route 返回固定高程（100 + 序号；9×9=81 点，中心序号 40 → 140，最高 180，最低 100，高差 80）。 */
+   * 瓦片请求直接 abort；OpenTopoData 用 route 返回固定高程（100 + 序号；13×13=169 点分片连续序号，中心序号 84 → 184，最高 268，最低 100，高差 168）。 */
   const LEAFLET_STUB = `
+window.__terrainStubLayers = [];
+function __mkLayer(kind, arg, opts) {
+  var layer = {
+    kind: kind, arg: arg, opts: opts || {}, _tileerror: null, _layers: [],
+    addTo: function () { window.__terrainStubLayers.push(layer); return layer; },
+    on: function (ev, fn) { if (ev === 'tileerror') layer._tileerror = fn; return layer; },
+    addLayer: function (l) { layer._layers.push(l); return layer; },
+    clearLayers: function () { layer._layers = []; return layer; },
+    setLatLng: function (ll) { layer.arg = ll; window.__terrainStubMarker = ll; return layer; },
+    setRadius: function () { return layer; },
+  };
+  return layer;
+}
 window.L = {
   map: function (id) {
     var el = document.getElementById(id);
     var m = {
-      _click: null,
+      _click: null, _onMap: [],
       setView: function () { return m; },
       on: function (ev, fn) { if (ev === 'click') m._click = fn; return m; },
       invalidateSize: function () { return m; },
+      hasLayer: function (l) { return m._onMap.indexOf(l) >= 0; },
+      removeLayer: function (l) {
+        var i = m._onMap.indexOf(l);
+        if (i >= 0) m._onMap.splice(i, 1);
+        return m;
+      },
     };
-    if (el) el.classList.add('leaflet-container');
     window.__terrainStubMap = m;
+    if (el) el.classList.add('leaflet-container');
     return m;
   },
-  tileLayer: function () {
-    var layer = {
-      _tileerror: null,
-      addTo: function () { return layer; },
-      on: function (ev, fn) { if (ev === 'tileerror') layer._tileerror = fn; return layer; },
+  tileLayer: function (url, opts) {
+    var layer = __mkLayer('tile', url, opts);
+    var origAdd = layer.addTo;
+    layer.addTo = function () {
+      if (window.__terrainStubMap) window.__terrainStubMap._onMap.push(layer);
+      return origAdd();
     };
+    (window.__terrainStubTileLayers = window.__terrainStubTileLayers || []).push(layer);
     window.__terrainStubTileLayer = layer;
     return layer;
   },
-  circleMarker: function (latlng) {
-    var mk = {
-      latlng: latlng,
-      addTo: function () { window.__terrainStubMarker = latlng; return mk; },
-      setLatLng: function (ll) { mk.latlng = ll; window.__terrainStubMarker = ll; return mk; },
-    };
-    return mk;
+  circleMarker: function (latlng, opts) { return __mkLayer('circleMarker', latlng, opts); },
+  circle: function (latlng, opts) { return __mkLayer('circle', latlng, opts); },
+  polygon: function (pts, opts) { return __mkLayer('polygon', pts, opts); },
+  polyline: function (pts, opts) { return __mkLayer('polyline', pts, opts); },
+  marker: function (latlng, opts) { return __mkLayer('marker', latlng, opts); },
+  divIcon: function (opts) { return { kind: 'divIcon', opts: opts }; },
+  layerGroup: function () {
+    var g = __mkLayer('layerGroup', null, {});
+    (window.__terrainStubGroups = window.__terrainStubGroups || []).push(g);
+    return g;
   },
 };
 window.__terrainStubClick = function (lat, lon) {
@@ -340,9 +364,18 @@ window.__terrainStubClick = function (lat, lon) {
   }
 };
 window.__terrainStubTileError = function () {
-  if (window.__terrainStubTileLayer && window.__terrainStubTileLayer._tileerror) {
-    window.__terrainStubTileLayer._tileerror({});
-  }
+  (window.__terrainStubTileLayers || []).forEach(function (l) { if (l._tileerror) l._tileerror({}); });
+};
+window.__terrainStubAnnoTexts = function () {
+  var texts = [];
+  (window.__terrainStubGroups || []).forEach(function (g) {
+    g._layers.forEach(function (l) {
+      if (l.kind === 'marker' && l.opts.icon && l.opts.icon.opts.html) {
+        texts.push(l.opts.icon.opts.html.textContent);
+      }
+    });
+  });
+  return texts;
 };
 `;
 
@@ -350,16 +383,20 @@ window.__terrainStubTileError = function () {
     await page.route('**/leaflet.css', (route) => route.fulfill({ contentType: 'text/css', body: '' }));
     await page.route('**/leaflet.js', (route) => route.fulfill({ contentType: 'text/javascript', body: LEAFLET_STUB }));
     await page.route('**/tile.openstreetmap.org/**', (route) => route.abort());
+    await page.route('**/server.arcgisonline.com/**', (route) => route.abort());
+    await page.route('**/tile.opentopomap.org/**', (route) => route.abort());
   }
 
   async function stubElevationSuccess(page) {
+    let offset = 0;
     await page.route('**/api.opentopodata.org/**', async (route) => {
       const url = new URL(route.request().url());
       const locs = (url.searchParams.get('locations') || '').split('|').filter(Boolean);
       const results = locs.map((s, i) => {
         const parts = s.split(',').map(Number);
-        return { dataset: 'srtm30m', elevation: 100 + i, location: { lat: parts[0], lng: parts[1] } };
+        return { dataset: 'srtm30m', elevation: 100 + offset + i, location: { lat: parts[0], lng: parts[1] } };
       });
+      offset += locs.length;
       await route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ status: 'OK', results }) });
     });
   }
@@ -372,17 +409,17 @@ window.__terrainStubTileError = function () {
     await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
     await expect(page.locator('#terrain-coords')).toContainText('40.040000');
     await expect(page.locator('#terrain-coords')).toContainText('116.210000');
-    await expect(page.locator('#terrain-elevation')).toContainText('140.0 米');
+    await expect(page.locator('#terrain-elevation')).toContainText('184.0 米');
     await expect(page.locator('#terrain-elevation')).toContainText('数据源：OpenTopoData');
-    await expect(page.locator('#terrain-stats')).toContainText('最高 180.0');
+    await expect(page.locator('#terrain-stats')).toContainText('最高 268.0');
     await expect(page.locator('#terrain-stats')).toContainText('最低 100.0');
-    await expect(page.locator('#terrain-stats')).toContainText('高差 80.0');
-    await expect(page.locator('#terrain-stats')).toContainText('平均 140.0');
+    await expect(page.locator('#terrain-stats')).toContainText('高差 168.0');
+    await expect(page.locator('#terrain-stats')).toContainText('平均 184.0');
     await expect(page.locator('#terrain-heatmap')).toBeVisible();
     await expect(page.locator('#terrain-heatmap')).toHaveAttribute('data-rendered', 'true');
     await expect(page.locator('#terrain-profile')).toHaveAttribute('data-rendered', 'true');
-    await expect(page.locator('#terrain-basis-ridge')).toContainText('周边最高 180.0 米');
-    await expect(page.locator('#terrain-basis-ridge')).toContainText('高差 80.0 米');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('周边最高 268.0 米');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('高差 168.0 米');
     await expect(page.locator('#terrain-conclusion-ridge')).toContainText('疑似，须人工复核');
     await expect(page.locator('#terrain-basis-jiexue')).toContainText('结穴须人工复核');
     await page.evaluate(() => window.__terrainStubClick(40.05, 116.22));
@@ -408,6 +445,8 @@ window.__terrainStubTileError = function () {
     await expect(page.locator('#terrain-explain-ridge')).toContainText('无法解读');
     const elevText = await page.locator('#terrain-elevation').textContent();
     expect(elevText).not.toMatch(/\d+(\.\d+)?\s*米/);
+    const failState = await page.evaluate(() => window.TerrainMap.getState());
+    expect(failState.annotationCount).toBe(0);
   });
 
   test('主源失败自动切备源 Open-Elevation：界面标注实际数据源', async ({ page }) => {
@@ -429,11 +468,11 @@ window.__terrainStubTileError = function () {
     await gotoPage(page, '#/terrain');
     await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
     await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
-    await expect(page.locator('#terrain-elevation')).toContainText('140.0 米', { timeout: 15000 });
+    await expect(page.locator('#terrain-elevation')).toContainText('184.0 米', { timeout: 15000 });
     await expect(page.locator('#terrain-elevation')).toContainText('数据源：Open-Elevation');
     await expect(page.locator('#terrain-elevation')).toContainText('自动切换');
-    await expect(page.locator('#terrain-stats')).toContainText('最高 180.0');
-    expect(chunkSizes).toEqual([30, 30, 21]);
+    await expect(page.locator('#terrain-stats')).toContainText('最高 268.0');
+    expect(chunkSizes).toEqual([30, 30, 30, 30, 30, 19]);
   });
 
   test('9 子项通俗解释/判断标准可见，未采样解读为占位、采样后生成实测解读', async ({ page }) => {
@@ -451,7 +490,7 @@ window.__terrainStubTileError = function () {
     await expect(page.locator('#terrain-items')).toContainText('水口是水流出去的口子');
     await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
     await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
-    await expect(page.locator('#terrain-elevation')).toContainText('140.0 米', { timeout: 15000 });
+    await expect(page.locator('#terrain-elevation')).toContainText('184.0 米', { timeout: 15000 });
     for (const id of ['ridge', 'lailong', 'mouth', 'shashui', 'mingtang', 'anshan', 'sha', 'caiyun', 'jiexue']) {
       await expect(page.locator('#terrain-explain-' + id)).toContainText('本次采样');
     }
@@ -459,6 +498,76 @@ window.__terrainStubTileError = function () {
     await expect(page.locator('#terrain-explain-caiyun')).toContainText('不保证财运');
     const itemsText = await page.locator('#terrain-items').textContent();
     expect(itemsText).not.toMatch(/必发财|大吉|大凶/);
+  });
+
+  test('底图三层切换 + 山体阴影开关 + 图例与离线说明可见', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    const sat = page.locator('[data-base-layer="satellite"]');
+    const ter = page.locator('[data-base-layer="terrain"]');
+    const street = page.locator('[data-base-layer="street"]');
+    await expect(sat).toBeVisible();
+    await expect(sat).toContainText('卫星影像');
+    await expect(ter).toContainText('地形等高线');
+    await expect(street).toContainText('街道地图');
+    await expect(sat).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#terrain-layer-status')).toContainText('无法内置全国离线图');
+    await expect(page.locator('#terrain-legend')).toContainText('靠山最高峰');
+    await expect(page.locator('#terrain-legend')).toContainText('疑似山脊走向');
+    await expect(page.locator('#terrain-legend')).toContainText('候选穴位须现场复核、不保证吉凶');
+    await ter.click();
+    await expect(ter).toHaveAttribute('aria-pressed', 'true');
+    await expect(sat).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#terrain-layer-status')).toContainText('地形等高线');
+    await street.click();
+    await expect(page.locator('#terrain-layer-status')).toContainText('街道地图');
+    await sat.click();
+    const hs = page.locator('#btn-terrain-hillshade');
+    await expect(hs).toContainText('山体阴影');
+    await hs.click();
+    await expect(hs).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#terrain-layer-status')).toContainText('山体阴影');
+    const tileUrls = await page.evaluate(() => (window.__terrainStubTileLayers || []).map((l) => l.arg));
+    expect(tileUrls).toContain('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}');
+    expect(tileUrls).toContain('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png');
+    expect(tileUrls).toContain('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+    expect(tileUrls).toContain('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}');
+    const attributions = await page.evaluate(() => (window.__terrainStubTileLayers || []).map((l) => l.opts.attribution).join(' '));
+    expect(attributions).toContain('Esri');
+    expect(attributions).toContain('OpenTopoMap');
+    expect(attributions).toContain('OpenStreetMap');
+  });
+
+  test('快捷定位：祖坟/候选按钮可见，点击定位采样并标出四点与分析标注', async ({ page }) => {
+    await stubLeaflet(page);
+    await stubElevationSuccess(page);
+    await gotoPage(page, '#/terrain');
+    await expect(page.locator('#terrain-map')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('[data-quick-point="ancestral"]')).toContainText('祖坟标记点 40.174388,114.107010');
+    await expect(page.locator('[data-quick-point="candidate-1"]')).toContainText('候选穴位 1');
+    await expect(page.locator('[data-quick-point="candidate-2"]')).toContainText('候选穴位 2');
+    await expect(page.locator('[data-quick-point="candidate-3"]')).toContainText('候选穴位 3');
+    await expect(page.locator('#terrain-quick-status')).toContainText('候选穴位须现场复核、不保证吉凶');
+    const quickTexts = await page.evaluate(() => window.__terrainStubAnnoTexts());
+    expect(quickTexts.join(' ')).toContain('祖坟标记点');
+    expect(quickTexts.join(' ')).toContain('候选穴位 1（须现场复核）');
+    await page.locator('[data-quick-point="ancestral"]').click();
+    await expect(page.locator('#terrain-coords')).toContainText('40.174388');
+    await expect(page.locator('#terrain-coords')).toContainText('114.107010');
+    await expect(page.locator('#terrain-elevation')).toContainText('184.0 米', { timeout: 15000 });
+    const state = await page.evaluate(() => window.TerrainMap.getState());
+    expect(state.baseLayerId).toBe('satellite');
+    expect(state.annotationCount).toBeGreaterThan(10);
+    const annoTexts = await page.evaluate(() => window.__terrainStubAnnoTexts().join(' '));
+    expect(annoTexts).toContain('靠山最高峰');
+    expect(annoTexts).toContain('水口最低处');
+    expect(annoTexts).toContain('明堂');
+    expect(annoTexts).toContain('青龙');
+    expect(annoTexts).toContain('白虎');
+    expect(annoTexts).toContain('玄武');
+    expect(annoTexts).toContain('北方');
   });
 
   test('瓦片加载失败：降级提示出现', async ({ page }) => {
@@ -479,9 +588,9 @@ window.__terrainStubTileError = function () {
     await page.locator('#terrain-lat').fill('40.040000');
     await page.locator('#terrain-lng').fill('116.210000');
     await page.getByRole('button', { name: '定位查看地形' }).click();
-    await expect(page.locator('#terrain-elevation')).toContainText('140.0 米');
-    await expect(page.locator('#terrain-basis-ridge')).toContainText('周边最高 180.0 米');
-    await expect(page.locator('#terrain-basis-ridge')).toContainText('高差 80.0 米');
+    await expect(page.locator('#terrain-elevation')).toContainText('184.0 米');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('周边最高 268.0 米');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('高差 168.0 米');
   });
 });
 

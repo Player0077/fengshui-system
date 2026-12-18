@@ -1,17 +1,23 @@
 /* ============================================================================
  * 风水排盘 · 形势峦头地图标记与地形分析（js/map.js）— 个人使用
  * ----------------------------------------------------------------------------
- * 底图：Leaflet + OpenStreetMap 瓦片（免 key，CDN 动态注入，失败降级为
- * 经纬度定位采样）。高程多源降级链（均免 key）：主源 OpenTopoData
+ * 底图三层可切换（奥维式）：卫星影像 Esri World Imagery（默认，可叠加
+ * Esri World_Hillshade 半透明山体阴影）/ 地形 OpenTopoMap（等高线山影）/
+ * 街道 OpenStreetMap；瓦片在线免费加载，无法内置全国离线图（界面已注明）。
+ * Leaflet CDN 动态注入，失败降级为经纬度定位采样。高程多源降级链（均免 key）：主源 OpenTopoData
  * https://api.opentopodata.org/v1/srtm30m（SRTM 30m 级地表模型值），
  * 失败自动切备源 Open-Elevation
  * https://api.open-elevation.com/api/v1/lookup ；界面写明本次实际数据源。
- * 以标记点为中心 9×9=81 点网格批量采样（半径 1/3/5km 可选，间距=半径/4）：
- * 主源单次 ≤100 点一次取完，备源保守分片（≤30 点/片）串行取；全程串行
+ * 以标记点为中心 13×13=169 点网格批量采样（半径 1/3/5km 可选，间距=半径/6）：
+ * 主源单次 ≤100 点分片 100+69，备源保守分片（≤30 点/片）串行取；全程串行
  * 队列、请求间隔 ≥1s、每源 15s 超时、失败最多重试 1 次（间隔 ≥1s，
  * 429 限速不重试同源、直接切备源）。同一网格只用一个源的数据，不混源。
  * 两源都失败明示「高程接口暂不可用」+ 可操作提示（换网络/稍后重试/
  * 把坐标发给 Muse 云端复算），清空旧分析，不编造数值。
+ * 采样后地图直接标注：标记点/靠山最高峰/水口最低处/疑似山脊虚线（带
+ * 方位角）/明堂扇形/青龙白虎玄武方位标/八方高程差标签/半径圈，中文
+ * 图例常驻；标注几何为纯函数 annotationGeometry 等，失败清空全部标注。
+ * 快捷定位：祖坟标记点与 3 个候选穴位（须现场复核、不保证吉凶）。
  * 9 子项每项注入三段：通俗解释、判断标准、本次采样实测解读
  * （explainTexts 纯函数生成，只给地形依据，不下吉凶保证）。
  *
@@ -37,7 +43,7 @@
 var TERRAIN_CONST = {
   DEFAULT_LAT: 40.04,
   DEFAULT_LON: 116.21,
-  GRID_N: 9,
+  GRID_N: 13,
   RADII_M: [1000, 3000, 5000],
   DEFAULT_RADIUS_M: 3000,
   METERS_PER_DEG_LAT: 111320,
@@ -163,8 +169,8 @@ function dirName(dx, dy) {
   return sectorOfAzimuth(azimuthDeg(dx, dy)).name;
 }
 
-/* 9×9 网格点（行优先，北→南），与 code/terrain 网格采样同一经纬换算口径；
- * 间距 = 半径/4，网格外延 ±半径。 */
+/* 13×13 网格点（行优先，北→南），与 code/terrain 网格采样同一经纬换算口径；
+ * 间距 = 半径/6，网格外延 ±半径。 */
 function buildGridPoints(lat, lon, radiusM, gridN) {
   var n = gridN || TERRAIN_CONST.GRID_N;
   var half = (n - 1) / 2;
@@ -662,6 +668,164 @@ function explainTexts(stats, meta) {
   };
 }
 
+
+/* ================= 底图图层 / 快捷点 / 标注几何（纯函数） ================= */
+
+/* 底图三层（瓦片在线免费加载，无法内置全国离线图）。attribution 为各源
+ * 署名，Leaflet 图层控件与界面均保留；maxZoom 按各源公开上限保守取值。 */
+var BASE_LAYERS = [
+  {
+    id: 'satellite', name: '卫星影像',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+    maxZoom: 19,
+  },
+  {
+    id: 'terrain', name: '地形等高线',
+    url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+    attribution: 'Map data: © OpenStreetMap contributors, SRTM | Map style: © OpenTopoMap (CC-BY-SA)',
+    maxZoom: 17, subdomains: 'abc',
+  },
+  {
+    id: 'street', name: '街道地图',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '© OpenStreetMap contributors',
+    maxZoom: 19,
+  },
+];
+var DEFAULT_BASE_LAYER_ID = 'satellite';
+
+/* 卫星层可叠加的半透明山体阴影（奥维式地形起伏感）。 */
+var HILLSHADE_LAYER = {
+  id: 'hillshade', name: '山体阴影',
+  url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',
+  attribution: 'Hillshade © Esri — Source: Esri, USGS, NOAA',
+  maxZoom: 16, opacity: 0.45,
+};
+
+function baseLayerById(id) {
+  for (var i = 0; i < BASE_LAYERS.length; i++) if (BASE_LAYERS[i].id === id) return BASE_LAYERS[i];
+  return null;
+}
+
+/* 快捷定位点：祖坟标记点 + 候选穴位。候选穴位须现场复核、不保证吉凶，
+ * 界面与图例均已注明；坐标为用户给定值，严格校验口径与手动输入一致。 */
+var QUICK_POINTS = [
+  { id: 'ancestral', name: '祖坟标记点', kind: 'ancestral', lat: 40.174388, lon: 114.107010 },
+  { id: 'candidate-1', name: '候选穴位 1', kind: 'candidate', lat: 40.182488, lon: 114.103480 },
+  { id: 'candidate-2', name: '候选穴位 2', kind: 'candidate', lat: 40.185188, lon: 114.103480 },
+  { id: 'candidate-3', name: '候选穴位 3', kind: 'candidate', lat: 40.182488, lon: 114.110540 },
+];
+
+function quickPointById(id) {
+  for (var i = 0; i < QUICK_POINTS.length; i++) if (QUICK_POINTS[i].id === id) return QUICK_POINTS[i];
+  return null;
+}
+
+/* 中文图例：每个地图标记的含义（界面常驻展示，采样失败也不残留旧值）。 */
+var LEGEND_ITEMS = [
+  { key: 'center', text: '红点：标记点（采样中心）' },
+  { key: 'peak', text: '▲ 靠山最高峰：采样范围内最高点（靠山/玄武候选方位）' },
+  { key: 'mouth', text: '▼ 水口最低处：采样范围内最低点（低地/水口方向候选，须人工复核）' },
+  { key: 'ridge', text: '虚线：疑似山脊走向（带方位角，只标疑似，须人工复核）' },
+  { key: 'mingtang', text: '扇形：明堂（坐向正前方，向方）' },
+  { key: 'symbols', text: '青龙 / 白虎 / 玄武：按当前坐向的方位标（左青龙、右白虎、后玄武）' },
+  { key: 'sectors', text: '八方标签：各方位平均高程与标记点的高差（+ 高于标记点，− 低于标记点）' },
+  { key: 'circle', text: '红圈：分析半径范围（1 / 3 / 5 km）' },
+  { key: 'quick', text: '祖坟标记点与候选穴位 1–3：快捷定位点，候选穴位须现场复核、不保证吉凶' },
+];
+
+/* 米制偏移 → 经纬度（与 buildGridPoints 同一换算口径）。 */
+function offsetLatLon(lat, lon, eastM, northM) {
+  var cosLat = Math.cos(lat * Math.PI / 180);
+  return {
+    lat: lat + northM / TERRAIN_CONST.METERS_PER_DEG_LAT,
+    lon: lon + eastM / (TERRAIN_CONST.METERS_PER_DEG_LAT * cosLat),
+  };
+}
+
+/* 自标记点沿方位角（正北 0° 顺时针）走 distM 米的点。 */
+function pointAtAzimuth(lat, lon, azimuth, distM) {
+  var rad = azimuth * Math.PI / 180;
+  return offsetLatLon(lat, lon, Math.sin(rad) * distM, Math.cos(rad) * distM);
+}
+
+/* 明堂扇形点列：[标记点, 弧线点…]，朝向 facingAzimuth ± halfAngleDeg，
+ * 半径 radiusM。steps 为弧线分段数（点数 = steps + 2）。 */
+function sectorFanPoints(lat, lon, facingAzimuth, radiusM, halfAngleDeg, steps) {
+  var half = halfAngleDeg == null ? 45 : halfAngleDeg;
+  var n = steps == null ? 12 : steps;
+  var pts = [{ lat: lat, lon: lon }];
+  for (var i = 0; i <= n; i++) {
+    pts.push(pointAtAzimuth(lat, lon, facingAzimuth - half + (2 * half * i) / n, radiusM));
+  }
+  return pts;
+}
+
+/* 疑似脊线端点：过高地质量心、沿轴线方位角 ±halfLengthM。无脊线主轴
+ * （stats.ridge 为 null）返回 null，不画任意方向的线。 */
+function ridgeLineEndpoints(lat, lon, ridge, halfLengthM) {
+  if (!ridge) return null;
+  var rad = ridge.axisAzimuth * Math.PI / 180;
+  var dx = Math.sin(rad) * halfLengthM;
+  var dy = Math.cos(rad) * halfLengthM;
+  return [
+    offsetLatLon(lat, lon, ridge.centroidEastM - dx, ridge.centroidNorthM - dy),
+    offsetLatLon(lat, lon, ridge.centroidEastM + dx, ridge.centroidNorthM + dy),
+  ];
+}
+
+/* 采样后地图标注几何（纯函数）：输入标记点 + 半径 + analyzeGrid 结果，
+ * 输出各标注的经纬度与中文标签文本。浏览器层只负责把它们画到 Leaflet，
+ * 动态文本经 textContent 插入。龙脉只标疑似，财运不在图上标注。 */
+function annotationGeometry(lat, lon, radiusM, stats) {
+  var fs = stats.fourSymbols;
+  function atPoint(p, label) {
+    var ll = offsetLatLon(lat, lon, p.eastM, p.northM);
+    return { lat: ll.lat, lon: ll.lon, elevation: p.elevation, label: label };
+  }
+  var ridgePts = ridgeLineEndpoints(lat, lon, stats.ridge, radiusM * 0.85);
+  var symbolDefs = [
+    { key: 'qinglong', text: '青龙', info: fs.qinglong },
+    { key: 'baihu', text: '白虎', info: fs.baihu },
+    { key: 'xuanwu', text: '玄武（靠山）', info: fs.xuanwu },
+  ];
+  return {
+    center: { lat: lat, lon: lon, label: '标记点 ' + fmt1(stats.center) + ' 米' },
+    peak: atPoint(stats.maxPoint, '▲ 靠山最高峰 ' + fmt1(stats.max) + ' 米'),
+    mouth: atPoint(stats.minPoint, '▼ 水口最低处 ' + fmt1(stats.min) + ' 米（候选）'),
+    ridge: ridgePts ? {
+      points: ridgePts, axisAzimuth: stats.ridge.axisAzimuth,
+      label: '疑似山脊 ' + fmt0(stats.ridge.axisAzimuth) + '°（' + stats.ridge.axisDir +
+        '轴线，须人工复核）',
+      labelPoint: offsetLatLon(lat, lon, stats.ridge.centroidEastM, stats.ridge.centroidNorthM),
+    } : null,
+    mingtangFan: {
+      points: sectorFanPoints(lat, lon, fs.facingAzimuth, radiusM * 0.65, 45, 12),
+      facingAzimuth: fs.facingAzimuth,
+      label: '明堂（向' + fs.facingDir + '方）',
+      labelPoint: pointAtAzimuth(lat, lon, fs.facingAzimuth, radiusM * 0.45),
+    },
+    symbols: symbolDefs.map(function (d) {
+      var ll = pointAtAzimuth(lat, lon, d.info.azimuth, radiusM * 0.62);
+      return {
+        key: d.key, lat: ll.lat, lon: ll.lon, azimuth: d.info.azimuth,
+        label: d.text + '（' + d.info.sectorName + '方）',
+      };
+    }),
+    sectorLabels: stats.sectors.map(function (sec) {
+      var ll = pointAtAzimuth(lat, lon, sec.azimuth, radiusM * 0.95);
+      return {
+        code: sec.code, name: sec.name, lat: ll.lat, lon: ll.lon,
+        diffVsCenter: sec.diffVsCenter,
+        label: sec.name + '方 ' + (sec.diffVsCenter >= 0 ? '+' : '−') +
+          fmt1(Math.abs(sec.diffVsCenter)) + ' 米',
+      };
+    }),
+    radiusM: radiusM,
+  };
+}
+
 var TerrainPure = {
   CONST: TERRAIN_CONST, SECTORS8: SECTORS8,
   validCoords: validCoords, parseCoordValue: parseCoordValue,
@@ -671,6 +835,12 @@ var TerrainPure = {
   ELEVATION_SOURCES: ELEVATION_SOURCES, BASIS_IDS: BASIS_IDS,
   chunkPoints: chunkPoints, buildElevationUrl: buildElevationUrl,
   parseElevationResults: parseElevationResults, createElevationFetcher: createElevationFetcher,
+  BASE_LAYERS: BASE_LAYERS, DEFAULT_BASE_LAYER_ID: DEFAULT_BASE_LAYER_ID,
+  HILLSHADE_LAYER: HILLSHADE_LAYER, baseLayerById: baseLayerById,
+  QUICK_POINTS: QUICK_POINTS, quickPointById: quickPointById, LEGEND_ITEMS: LEGEND_ITEMS,
+  offsetLatLon: offsetLatLon, pointAtAzimuth: pointAtAzimuth,
+  sectorFanPoints: sectorFanPoints, ridgeLineEndpoints: ridgeLineEndpoints,
+  annotationGeometry: annotationGeometry,
   TERRAIN_EXPLAIN: TERRAIN_EXPLAIN, EXPLAIN_PLACEHOLDER: EXPLAIN_PLACEHOLDER,
   EXPLAIN_UNAVAILABLE: EXPLAIN_UNAVAILABLE, explainTexts: explainTexts,
 };
@@ -682,12 +852,18 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
   var DEFAULT_ZOOM = 12;
   var LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
   var LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-  var TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   var TIMEOUT_MS = 15000;
 
   var map = null;
   var marker = null;
   var extentCircle = null;
+  var baseTileLayers = {}; /* id -> Leaflet tileLayer（三层底图） */
+  var hillshadeTileLayer = null;
+  var currentBaseLayerId = DEFAULT_BASE_LAYER_ID;
+  var hillshadeOn = false;
+  var annotationGroup = null; /* 采样标注层（失败整组清空） */
+  var quickGroup = null; /* 祖坟/候选穴位参考点层（常驻） */
+  var annotationCount = 0;
   var leafletState = 'idle'; /* idle | loading | ready | failed */
   var leafletTimer = null;
   var leafletCssFailed = false;
@@ -696,6 +872,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
   var radiusM = TERRAIN_CONST.DEFAULT_RADIUS_M;
   var sittingAzimuth = 0;
   var lastSample = null; /* {lat, lon, grid, radiusM, source} 供坐向切换免重采样重算 */
+  var lastStats = null; /* 最近一次 analyzeGrid 结果，供坐向切换重画标注 */
   var lastExplain = null; /* 最近一次实测解读文本，子项 DOM 后建时补填 */
   var seq = 0;
   var requestChain = Promise.resolve();
@@ -935,6 +1112,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     var spacingM = radiusM / ((TERRAIN_CONST.GRID_N - 1) / 2);
     var stats = analyzeGrid(grid, spacingM, { sittingAzimuth: sittingAzimuth });
     lastSample = { lat: lat, lon: lon, grid: grid, radiusM: radiusM, source: source };
+    lastStats = stats;
     var sourceNote = source && source.id !== ELEVATION_SOURCES[0].id
       ? '，主源 ' + ELEVATION_SOURCES[0].name + ' 不可用已自动切换' : '';
     setText('terrain-elevation', fmt1(stats.center) + ' 米（数据源：' +
@@ -956,11 +1134,14 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     renderAnalysis(stats);
     applyBasis(stats);
     applyExplain(stats);
+    renderAnnotations(lat, lon, stats);
     return stats;
   }
 
   function setElevationUnavailable(lat, lon) {
     lastSample = null;
+    lastStats = null;
+    clearAnnotations(); /* 采样失败清空全部标注，不残留旧值 */
     setText('terrain-elevation', '高程接口暂不可用');
     setText('terrain-stats',
       '高程接口暂不可用（OpenTopoData 与 Open-Elevation 两源均失败），未显示高程数值，' +
@@ -975,6 +1156,164 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     });
     clearExplain(EXPLAIN_UNAVAILABLE);
     dispatch('terrain-sample-error', { lat: lat, lon: lon });
+  }
+
+
+  /* ---- 地图标注（奥维式）：几何来自纯函数 annotationGeometry，
+   * 标签元素以 textContent 建文本后作为 HTMLElement 交给 L.divIcon，
+   * 不拼 innerHTML。采样失败整组清空，不残留旧值。 ---- */
+  function labelMarker(lat, lon, text, cls) {
+    var span = document.createElement('span');
+    span.className = 'terrain-anno-text ' + (cls || '');
+    span.textContent = text;
+    return L.marker([lat, lon], {
+      icon: L.divIcon({ className: 'terrain-anno-label', html: span, iconSize: null }),
+      interactive: false, keyboard: false,
+    });
+  }
+
+  function clearAnnotations() {
+    annotationCount = 0;
+    if (annotationGroup && typeof annotationGroup.clearLayers === 'function') {
+      try { annotationGroup.clearLayers(); } catch (e) { /* 忽略 */ }
+    }
+  }
+
+  function renderAnnotations(lat, lon, stats) {
+    clearAnnotations();
+    if (!map || typeof L === 'undefined' || typeof L.layerGroup !== 'function') return;
+    try {
+      if (!annotationGroup) {
+        annotationGroup = L.layerGroup();
+        annotationGroup.addTo(map);
+      }
+      var g = annotationGeometry(lat, lon, radiusM, stats);
+      var layers = [];
+      function add(layer) { if (layer) layers.push(layer); }
+      /* 明堂扇形（坐向正前方） */
+      if (typeof L.polygon === 'function') {
+        add(L.polygon(g.mingtangFan.points.map(function (pt) { return [pt.lat, pt.lon]; }), {
+          color: '#1e7a46', weight: 1, fillColor: '#1e7a46', fillOpacity: 0.14,
+        }));
+      }
+      add(labelMarker(g.mingtangFan.labelPoint.lat, g.mingtangFan.labelPoint.lon,
+        g.mingtangFan.label, 'anno-mingtang'));
+      /* 疑似山脊虚线 + 方位角标签（只标疑似，须人工复核） */
+      if (g.ridge && typeof L.polyline === 'function') {
+        add(L.polyline(g.ridge.points.map(function (pt) { return [pt.lat, pt.lon]; }), {
+          color: '#7d3c98', weight: 3, dashArray: '8 6', opacity: 0.9,
+        }));
+        add(labelMarker(g.ridge.labelPoint.lat, g.ridge.labelPoint.lon, g.ridge.label, 'anno-ridge'));
+      }
+      /* 靠山最高峰 / 水口最低处 */
+      if (typeof L.circleMarker === 'function') {
+        add(L.circleMarker([g.peak.lat, g.peak.lon], {
+          radius: 7, color: '#7d3c98', weight: 2, fillColor: '#af7ac5', fillOpacity: 0.85,
+        }));
+        add(L.circleMarker([g.mouth.lat, g.mouth.lon], {
+          radius: 7, color: '#1a5276', weight: 2, fillColor: '#5dade2', fillOpacity: 0.85,
+        }));
+      }
+      add(labelMarker(g.peak.lat, g.peak.lon, g.peak.label, 'anno-peak'));
+      add(labelMarker(g.mouth.lat, g.mouth.lon, g.mouth.label, 'anno-mouth'));
+      /* 青龙 / 白虎 / 玄武方位标 */
+      g.symbols.forEach(function (sym) {
+        add(labelMarker(sym.lat, sym.lon, sym.label, 'anno-symbol anno-' + sym.key));
+      });
+      /* 八方高程差标签 */
+      g.sectorLabels.forEach(function (sec) {
+        add(labelMarker(sec.lat, sec.lon, sec.label, 'anno-sector'));
+      });
+      layers.forEach(function (layer) { annotationGroup.addLayer(layer); });
+      annotationCount = layers.length;
+    } catch (e) {
+      clearAnnotations();
+    }
+  }
+
+  /* 祖坟标记点 + 候选穴位参考点（常驻图上，候选须现场复核） */
+  function renderQuickPoints() {
+    if (!map || typeof L === 'undefined' || typeof L.layerGroup !== 'function' || quickGroup) return;
+    try {
+      quickGroup = L.layerGroup();
+      quickGroup.addTo(map);
+      QUICK_POINTS.forEach(function (q) {
+        if (typeof L.circleMarker === 'function') {
+          quickGroup.addLayer(L.circleMarker([q.lat, q.lon], {
+            radius: q.kind === 'ancestral' ? 7 : 6,
+            color: q.kind === 'ancestral' ? '#b03a2e' : '#b7950b', weight: 2,
+            fillColor: q.kind === 'ancestral' ? '#e74c3c' : '#f9e79f', fillOpacity: 0.9,
+          }));
+        }
+        quickGroup.addLayer(labelMarker(q.lat, q.lon,
+          q.name + (q.kind === 'candidate' ? '（须现场复核）' : ''), 'anno-quick anno-quick-' + q.kind));
+      });
+    } catch (e) { quickGroup = null; }
+  }
+
+  /* ---- 底图三层切换 + 山体阴影叠加（卫星层） ---- */
+  function syncLayerButtons() {
+    if (typeof document.querySelectorAll !== 'function') return;
+    document.querySelectorAll('[data-base-layer]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-base-layer') === currentBaseLayerId));
+    });
+    var hs = byId('btn-terrain-hillshade');
+    if (hs) hs.setAttribute('aria-pressed', String(hillshadeOn));
+  }
+
+  function applyHillshade() {
+    if (!map || !hillshadeTileLayer) return;
+    var show = hillshadeOn && currentBaseLayerId === 'satellite';
+    var onMap = typeof map.hasLayer === 'function' ? map.hasLayer(hillshadeTileLayer) : false;
+    try {
+      if (show && !onMap) hillshadeTileLayer.addTo(map);
+      if (!show && onMap && typeof map.removeLayer === 'function') map.removeLayer(hillshadeTileLayer);
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function setBaseLayer(id) {
+    var def = baseLayerById(id);
+    if (!def) return false;
+    currentBaseLayerId = id;
+    if (map) {
+      BASE_LAYERS.forEach(function (layerDef) {
+        var layer = baseTileLayers[layerDef.id];
+        if (!layer) return;
+        var onMap = typeof map.hasLayer === 'function' ? map.hasLayer(layer) : layerDef.id === id;
+        try {
+          if (layerDef.id === id && !onMap) layer.addTo(map);
+          if (layerDef.id !== id && onMap && typeof map.removeLayer === 'function') map.removeLayer(layer);
+        } catch (e) { /* 忽略 */ }
+      });
+      applyHillshade();
+    }
+    syncLayerButtons();
+    setText('terrain-layer-status', '当前底图：' + def.name +
+      (id === 'satellite' && hillshadeOn ? ' + 山体阴影叠加' : '') +
+      '。瓦片在线免费加载，无法内置全国离线图。');
+    return true;
+  }
+
+  function toggleHillshade() {
+    hillshadeOn = !hillshadeOn;
+    applyHillshade();
+    syncLayerButtons();
+    setText('terrain-layer-status', hillshadeOn
+      ? (currentBaseLayerId === 'satellite'
+        ? '已叠加半透明山体阴影（Esri World_Hillshade）。瓦片在线免费加载，无法内置全国离线图。'
+        : '山体阴影已开启，切到卫星影像时叠加显示。')
+      : '已关闭山体阴影叠加。');
+    return hillshadeOn;
+  }
+
+  function goQuickPoint(id) {
+    var q = quickPointById(id);
+    if (!q) return Promise.resolve(false);
+    ensureMap();
+    setText('terrain-quick-status', '已定位：' + q.name + '（纬度 ' + fmtCoord(q.lat) +
+      '，经度 ' + fmtCoord(q.lon) + '），正在采样…' +
+      (q.kind === 'candidate' ? '候选穴位须现场复核、不保证吉凶。' : ''));
+    return setPoint(q.lat, q.lon, { pan: true, zoom: 13 });
   }
 
   function drawExtent(lat, lon) {
@@ -1013,13 +1352,16 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     setText('terrain-copy-status', '');
     if (marker && marker.setLatLng) marker.setLatLng([lat, lon]);
     drawExtent(lat, lon);
-    if (opts && opts.pan && map && map.setView) map.setView([lat, lon]);
+    if (opts && opts.pan && map && map.setView) {
+      if (opts.zoom) map.setView([lat, lon], opts.zoom); else map.setView([lat, lon]);
+    }
+    clearAnnotations(); /* 新采样先清旧标注，避免采样中途残留旧值 */
     syncHash();
     seq += 1;
     var mySeq = seq;
     setText('terrain-elevation', '采样中…');
     setText('terrain-stats', '正在采样半径 ' + fmt0(radiusM / 1000) +
-      'km 网格高程（81 点，主源 OpenTopoData，失败自动切备源 Open-Elevation）…');
+      'km 网格高程（13×13=169 点分片串行，主源 OpenTopoData，失败自动切备源 Open-Elevation）…');
     return fetchElevations(points).then(function (result) {
       if (mySeq !== seq) return false;
       var grid = [];
@@ -1118,12 +1460,24 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     try {
       map = L.map('terrain-map', { scrollWheelZoom: true });
       map.setView([current.lat, current.lon], DEFAULT_ZOOM);
-      var tiles = L.tileLayer(TILE_URL, {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap contributors',
+      BASE_LAYERS.forEach(function (def) {
+        var opts = { maxZoom: def.maxZoom, attribution: def.attribution };
+        if (def.subdomains) opts.subdomains = def.subdomains;
+        var layer = L.tileLayer(def.url, opts);
+        if (layer && typeof layer.on === 'function') layer.on('tileerror', onTileError);
+        baseTileLayers[def.id] = layer;
       });
-      tiles.addTo(map);
-      if (tiles && typeof tiles.on === 'function') tiles.on('tileerror', onTileError);
+      hillshadeTileLayer = L.tileLayer(HILLSHADE_LAYER.url, {
+        maxZoom: HILLSHADE_LAYER.maxZoom, attribution: HILLSHADE_LAYER.attribution,
+        opacity: HILLSHADE_LAYER.opacity,
+      });
+      if (hillshadeTileLayer && typeof hillshadeTileLayer.on === 'function') {
+        hillshadeTileLayer.on('tileerror', onTileError);
+      }
+      if (baseTileLayers[currentBaseLayerId]) baseTileLayers[currentBaseLayerId].addTo(map);
+      applyHillshade();
+      renderQuickPoints();
+      if (lastStats && hasPoint) renderAnnotations(current.lat, current.lon, lastStats);
       marker = L.circleMarker([current.lat, current.lon], {
         radius: 8, color: '#b03a2e', weight: 2, fillColor: '#b03a2e', fillOpacity: 0.6,
       });
@@ -1140,7 +1494,8 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     }
     clearLeafletFallback(box);
     box.dataset.ready = 'true';
-    setText('terrain-map-status', '地图已加载：点击地图标记地点，或填写经纬度定位采样。');
+    setText('terrain-map-status', '地图已加载（默认卫星影像）：点击地图标记地点，或填写经纬度定位采样。');
+    syncLayerButtons();
     setTimeout(function () { if (map && map.invalidateSize) map.invalidateSize(); }, 50);
   }
 
@@ -1213,6 +1568,25 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
         if (e.key === 'Enter') { e.preventDefault(); locateFromInputs(); }
       });
     });
+    if (typeof document.querySelectorAll === 'function') {
+      document.querySelectorAll('[data-base-layer]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ensureMap();
+          setBaseLayer(btn.getAttribute('data-base-layer'));
+        });
+      });
+      document.querySelectorAll('[data-quick-point]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goQuickPoint(btn.getAttribute('data-quick-point'));
+        });
+      });
+    }
+    var hillshadeBtn = byId('btn-terrain-hillshade');
+    if (hillshadeBtn) hillshadeBtn.addEventListener('click', function () {
+      ensureMap();
+      toggleHillshade();
+    });
+    syncLayerButtons();
     var copyBtn = byId('btn-terrain-copy');
     if (copyBtn) copyBtn.addEventListener('click', copyCoords);
     var radiusSel = byId('terrain-radius');
@@ -1238,9 +1612,11 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
           /* 坐向只影响四象/依据口径，用已采样网格重算，不再请求接口 */
           var spacingM = lastSample.radiusM / ((TERRAIN_CONST.GRID_N - 1) / 2);
           var stats = analyzeGrid(lastSample.grid, spacingM, { sittingAzimuth: sittingAzimuth });
+          lastStats = stats;
           renderAnalysis(stats);
           applyBasis(stats);
           applyExplain(stats);
+          renderAnnotations(lastSample.lat, lastSample.lon, stats);
         }
       });
     }
@@ -1287,12 +1663,17 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') (function 
     copyCoords: copyCoords,
     ensureMap: ensureMap,
     ensureExplanations: ensureExplanations,
+    setBaseLayer: setBaseLayer,
+    toggleHillshade: toggleHillshade,
+    goQuickPoint: goQuickPoint,
     pure: TerrainPure,
     getState: function () {
       return {
         lat: current.lat, lon: current.lon, hasPoint: hasPoint,
         radiusM: radiusM, sittingAzimuth: sittingAzimuth,
         leafletState: leafletState, mapReady: !!map,
+        baseLayerId: currentBaseLayerId, hillshadeOn: hillshadeOn,
+        annotationCount: annotationCount,
       };
     },
     DEFAULT_CENTER: { lat: TERRAIN_CONST.DEFAULT_LAT, lon: TERRAIN_CONST.DEFAULT_LON },

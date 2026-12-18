@@ -62,10 +62,13 @@ check('buildHash 可往返解析', (() => {
 
 console.log('== 网格构建 ==');
 const pts = T.buildGridPoints(40.04, 116.21, 3000);
-check('9×9=81 点（单次请求 ≤100）', pts.length === 81 && pts.length <= T.CONST.MAX_POINTS_PER_REQUEST);
-check('中心点即标记点', near(pts[40].lat, 40.04) && near(pts[40].lon, 116.21));
-check('北缘外延约 3km', near((pts[4].lat - 40.04) * 111320, 3000, 1), String(pts[4].lat));
-check('行优先北→南', pts[0].lat > pts[80].lat && pts[0].lon < pts[8].lon);
+check('13×13=169 点', pts.length === 169 && T.CONST.GRID_N === 13);
+check('中心点即标记点（序号 84）', near(pts[84].lat, 40.04) && near(pts[84].lon, 116.21));
+check('北缘外延约 3km', near((pts[6].lat - 40.04) * 111320, 3000, 1), String(pts[6].lat));
+check('行优先北→南', pts[0].lat > pts[168].lat && pts[0].lon < pts[12].lon);
+check('169 分片：主源 100/69、备源 30×5+19',
+  T.chunkPoints(pts, 100).map((c) => c.length).join(',') === '100,69' &&
+  T.chunkPoints(pts, 30).map((c) => c.length).join(',') === '30,30,30,30,30,19');
 
 console.log('== 最高/最低点方位与距离 ==');
 /* 基底 100，东北角 200（最高），西南角 50（最低），间距 750m（半径 3km） */
@@ -181,21 +184,30 @@ function openElevPayload(url, base) {
 }
 
 async function elevationChainTests() {
-  const pts81 = T.buildGridPoints(40.174388, 114.107010, 3000);
+  const pts81 = T.buildGridPoints(40.174388, 114.107010, 3000); /* 13×13=169 点 */
 
   console.log('== 高程降级链：主源成功 ==');
   {
     const clock = fakeClock();
     const calls = [];
+    let offset = 0;
     const fetcher = T.createElevationFetcher({
-      fetchFn: (url) => { calls.push(url); return okJson(topoPayload(url, 100)); },
+      fetchFn: (url) => {
+        calls.push(url);
+        const payload = topoPayload(url, 100 + offset);
+        offset += locCount(url);
+        return okJson(payload);
+      },
       sleep: clock.sleep, now: clock.now,
     });
     const r = await fetcher(pts81);
-    check('主源成功只请求 OpenTopoData 一次（81 点 ≤100）',
-      calls.length === 1 && calls[0].indexOf('api.opentopodata.org/v1/srtm30m') >= 0 && locCount(calls[0]) === 81);
-    check('主源成功来源标注 opentopodata、高程同序',
-      r.source.id === 'opentopodata' && r.elevations.length === 81 && r.elevations[40] === 140);
+    check('主源成功分片 100/69 串行请求 OpenTopoData（单片 ≤100）',
+      calls.length === 2 && calls.every((u) => u.indexOf('api.opentopodata.org/v1/srtm30m') >= 0) &&
+      calls.map(locCount).join(',') === '100,69', calls.map(locCount).join(','));
+    check('主源成功来源标注 opentopodata、高程同序（中心序号 84→184）',
+      r.source.id === 'opentopodata' && r.elevations.length === 169 && r.elevations[84] === 184);
+    check('主源片间隔 ≥1000ms', clock.sleeps.length >= 1 && clock.sleeps.every((ms) => ms >= 1000),
+      JSON.stringify(clock.sleeps));
   }
 
   console.log('== 高程降级链：主源失败切备源 ==');
@@ -216,12 +228,12 @@ async function elevationChainTests() {
     const r = await fetcher(pts81);
     const primary = calls.filter((u) => u.indexOf('opentopodata') >= 0);
     const backup = calls.filter((u) => u.indexOf('open-elevation') >= 0);
-    check('主源失败重试 1 次后切备源', primary.length === 2 && backup.length === 3,
+    check('主源失败重试 1 次后切备源', primary.length === 2 && backup.length === 6,
       'primary=' + primary.length + ' backup=' + backup.length);
-    check('备源 81 点分片 30/30/21 串行', backup.map(locCount).join(',') === '30,30,21',
+    check('备源 169 点分片 30/30/30/30/30/19 串行', backup.map(locCount).join(',') === '30,30,30,30,30,19',
       backup.map(locCount).join(','));
     check('备源成功来源标注 open-elevation、整批不混源同序',
-      r.source.id === 'open-elevation' && r.elevations[0] === 100 && r.elevations[40] === 140 && r.elevations[80] === 180);
+      r.source.id === 'open-elevation' && r.elevations[0] === 100 && r.elevations[84] === 184 && r.elevations[168] === 268);
     check('重试与片间隔均 ≥1000ms', clock.sleeps.length >= 3 && clock.sleeps.every((ms) => ms >= 1000),
       JSON.stringify(clock.sleeps));
   }
@@ -435,12 +447,17 @@ async function domTests() {
   const itemsText = byIdMap.get('terrain-items').textContent;
   check('注入文本含通俗解释与判断标准', itemsText.indexOf('通俗解释：') >= 0 && itemsText.indexOf('判断标准：') >= 0);
 
-  /* 场景 1：主源成功，界面标注 OpenTopoData */
-  sandbox.fetch = (url) => okJson(topoPayload(url, 100));
+  /* 场景 1：主源成功，界面标注 OpenTopoData（分片序号连续：中心 84→184） */
+  let topoOffset = 0;
+  sandbox.fetch = (url) => {
+    const payload = topoPayload(url, 100 + topoOffset);
+    topoOffset += locCount(url);
+    return okJson(payload);
+  };
   let ok = await TM.setPoint(40.174388, 114.107010);
   check('主源成功采样完成', ok === true);
   check('界面标注数据源 OpenTopoData',
-    byIdMap.get('terrain-elevation').textContent.indexOf('140.0 米') >= 0 &&
+    byIdMap.get('terrain-elevation').textContent.indexOf('184.0 米') >= 0 &&
     byIdMap.get('terrain-elevation').textContent.indexOf('数据源：OpenTopoData') >= 0,
     byIdMap.get('terrain-elevation').textContent);
   check('采样后 9 项解读已生成实测句',
@@ -462,7 +479,7 @@ async function domTests() {
     byIdMap.get('terrain-elevation').textContent.indexOf('数据源：Open-Elevation') >= 0 &&
     byIdMap.get('terrain-elevation').textContent.indexOf('自动切换') >= 0,
     byIdMap.get('terrain-elevation').textContent);
-  check('备源分片 30/30/21', calls2.filter((u) => u.indexOf('open-elevation') >= 0).map(locCount).join(',') === '30,30,21');
+  check('备源分片 30/30/30/30/30/19', calls2.filter((u) => u.indexOf('open-elevation') >= 0).map(locCount).join(',') === '30,30,30,30,30,19');
 
   /* 场景 3：两源失败清屏 + 可操作提示，不残留旧值 */
   sandbox.fetch = () => httpError(503);
@@ -474,7 +491,7 @@ async function domTests() {
     statsText.indexOf('换个网络') >= 0 && statsText.indexOf('稍后') >= 0 &&
     statsText.indexOf('Muse 云端复算') >= 0 && statsText.indexOf('40.060000') >= 0,
     statsText);
-  check('失败不清残留：无旧高程数值', !/\d+(\.\d+)?\s*米/.test(elevText) && statsText.indexOf('140.0') < 0);
+  check('失败不清残留：无旧高程数值', !/\d+(\.\d+)?\s*米/.test(elevText) && statsText.indexOf('184.0') < 0);
   check('失败清屏：分析/扇区/热力图已清',
     byIdMap.get('terrain-analysis').children.length === 0 &&
     byIdMap.get('terrain-sectors').children.length === 0 &&
@@ -489,8 +506,99 @@ async function domTests() {
     timerDelays.some((ms) => ms >= 1000), JSON.stringify(timerDelays.slice(0, 20)));
 }
 
+
+function layerGeometryTests() {
+  console.log('== 底图图层定义 / 快捷点 / 图例 ==');
+  check('三层底图齐全且默认卫星影像',
+    T.BASE_LAYERS.map((l) => l.id).join(',') === 'satellite,terrain,street' &&
+    T.DEFAULT_BASE_LAYER_ID === 'satellite');
+  check('卫星层 Esri World Imagery URL（{z}/{y}/{x}）+ 署名',
+    T.baseLayerById('satellite').url ===
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' &&
+    /Esri/.test(T.baseLayerById('satellite').attribution));
+  check('地形层 OpenTopoMap URL + 子域 + 署名',
+    T.baseLayerById('terrain').url === 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' &&
+    T.baseLayerById('terrain').subdomains === 'abc' &&
+    /OpenTopoMap/.test(T.baseLayerById('terrain').attribution));
+  check('街道层 OSM URL + 署名',
+    T.baseLayerById('street').url === 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' &&
+    /OpenStreetMap/.test(T.baseLayerById('street').attribution));
+  check('山体阴影 Esri World_Hillshade 半透明',
+    T.HILLSHADE_LAYER.url ===
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}' &&
+    T.HILLSHADE_LAYER.opacity > 0 && T.HILLSHADE_LAYER.opacity < 1 &&
+    /Esri/.test(T.HILLSHADE_LAYER.attribution));
+  check('图层中文名', T.BASE_LAYERS.map((l) => l.name).join('/') === '卫星影像/地形等高线/街道地图' &&
+    T.HILLSHADE_LAYER.name === '山体阴影');
+  check('未知图层 id 返回 null', T.baseLayerById('nope') === null);
+
+  check('快捷点 4 个：祖坟 + 候选 1–3 坐标精确',
+    T.QUICK_POINTS.length === 4 &&
+    T.quickPointById('ancestral').lat === 40.174388 && T.quickPointById('ancestral').lon === 114.107010 &&
+    T.quickPointById('candidate-1').lat === 40.182488 && T.quickPointById('candidate-1').lon === 114.103480 &&
+    T.quickPointById('candidate-2').lat === 40.185188 && T.quickPointById('candidate-2').lon === 114.103480 &&
+    T.quickPointById('candidate-3').lat === 40.182488 && T.quickPointById('candidate-3').lon === 114.110540);
+  check('快捷点坐标均合法且候选标记 kind',
+    T.QUICK_POINTS.every((q) => T.validCoords(q.lat, q.lon)) &&
+    T.QUICK_POINTS.filter((q) => q.kind === 'candidate').length === 3);
+  const legendText = T.LEGEND_ITEMS.map((i) => i.text).join(' ');
+  check('图例覆盖全部标记且候选注明复核不保证吉凶',
+    /靠山最高峰/.test(legendText) && /水口最低处/.test(legendText) && /疑似山脊/.test(legendText) &&
+    /明堂/.test(legendText) && /青龙/.test(legendText) && /八方标签/.test(legendText) &&
+    /候选穴位须现场复核、不保证吉凶/.test(legendText));
+
+  console.log('== 标注几何（扇形/脊线/方位标签） ==');
+  /* 北高南低 13×13：最高在北缘、最低在南缘 */
+  const g13 = [];
+  for (let r = 0; r < 13; r++) { const row = []; for (let c = 0; c < 13; c++) row.push(100 + (6 - r) * 10); g13.push(row); }
+  const st13 = T.analyzeGrid(g13, 500);
+  check('13×13 分析：169 点、中心 100、最高 160 最低 40',
+    st13.pointCount === 169 && st13.center === 100 && st13.max === 160 && st13.min === 40);
+  const geo = T.annotationGeometry(40.174388, 114.107010, 3000, st13);
+  check('最高峰标注在标记点以北、标签带高程',
+    geo.peak.lat > 40.174388 && /靠山最高峰 160\.0 米/.test(geo.peak.label), geo.peak.label);
+  check('水口标注在标记点以南、标签带候选',
+    geo.mouth.lat < 40.174388 && /水口最低处 40\.0 米（候选）/.test(geo.mouth.label), geo.mouth.label);
+  check('明堂扇形：14 点、首点为标记点、弧线在南（向方）',
+    geo.mingtangFan.points.length === 14 &&
+    near(geo.mingtangFan.points[0].lat, 40.174388) &&
+    geo.mingtangFan.points[7].lat < 40.174388 && geo.mingtangFan.facingAzimuth === 180 &&
+    /明堂（向南方）/.test(geo.mingtangFan.label));
+  const fanEast = T.sectorFanPoints(40, 114, 90, 1000, 45, 12);
+  check('扇形朝东：弧线中点在东、端点方位 ±45°',
+    fanEast[7].lon > 114 && near(fanEast[7].lat, 40, 0.001) &&
+    fanEast[1].lat > 40 && fanEast[13].lat < 40);
+  check('四象方位标：青龙东/白虎西/玄武北（坐北向南）',
+    geo.symbols.length === 3 &&
+    geo.symbols[0].lon > 114.107010 && /青龙（东方）/.test(geo.symbols[0].label) &&
+    geo.symbols[1].lon < 114.107010 && /白虎（西方）/.test(geo.symbols[1].label) &&
+    geo.symbols[2].lat > 40.174388 && /玄武（靠山）（北方）/.test(geo.symbols[2].label));
+  check('八方标签 8 个：北 +、南 −、带米数',
+    geo.sectorLabels.length === 8 &&
+    /^北方 \+/.test(geo.sectorLabels[0].label) && /^南方 −/.test(geo.sectorLabels[4].label) &&
+    geo.sectorLabels.every((x) => /米$/.test(x.label)),
+    geo.sectorLabels.map((x) => x.label).join(' '));
+  /* 东西向脊 13×13：脊线端点东西走向、标签带方位角与须人工复核 */
+  const gRidge13 = g13.map((row, r) => row.map(() => (r === 6 ? 200 : 100)));
+  const geoRidge = T.annotationGeometry(40, 114, 3000, T.analyzeGrid(gRidge13, 500));
+  check('脊线端点东西走向且标签疑似+方位角+须人工复核',
+    !!geoRidge.ridge && geoRidge.ridge.points[0].lon !== geoRidge.ridge.points[1].lon &&
+    near(geoRidge.ridge.points[0].lat, geoRidge.ridge.points[1].lat, 0.001) &&
+    /疑似山脊 90°/.test(geoRidge.ridge.label) && /须人工复核/.test(geoRidge.ridge.label),
+    geoRidge.ridge && geoRidge.ridge.label);
+  check('平地无脊线标注（不画任意方向）',
+    T.annotationGeometry(40, 114, 3000, T.analyzeGrid(g13.map((row) => row.map(() => 100)), 500)).ridge === null &&
+    T.ridgeLineEndpoints(40, 114, null, 1000) === null);
+  const north1km = T.pointAtAzimuth(40, 114, 0, 1000);
+  const east1km = T.pointAtAzimuth(40, 114, 90, 1000);
+  check('方位点：北 1km 纬度 +、东 1km 经度 +',
+    near((north1km.lat - 40) * 111320, 1000, 1) && near(north1km.lon, 114) &&
+    east1km.lon > 114 && near(east1km.lat, 40, 0.0001));
+}
+
 (async () => {
   try {
+    layerGeometryTests();
     await elevationChainTests();
     explainTests();
     await domTests();
