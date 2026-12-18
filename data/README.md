@@ -1,8 +1,8 @@
 # 断语库说明（data/）
 
-- 版本：库 `v0.3.0-verification`（SCHEMA v0.2.0 字段定义不变，2026-11-25 出处核对轮）
+- 版本：库 `v0.3.1-verification-20261218`（SCHEMA v0.2.0 字段定义不变；2026-11-25 出处核对轮 + 2026-12-18 续核轮）
 - 状态：**全量 206 条已建**（见 `library/`：飞星 81 + 格局 10 + 八宅 64 + 九星/流年/择日 51），
-  出处核对轮后 130 条 verified、76 条待核对（见 `library/VERIFICATION-REPORT.md`）；`samples/flying-stars-10.json` 仍为 10 条样本，status 未改。
+  2026-12-18 续核轮后 189 条 verified、17 条待核对（G11 现 189/206，未全绿；见 `library/VERIFICATION-REPORT.md` 2026-12-18 章节）；`samples/flying-stars-10.json` 仍为 10 条样本，status 未改。
 - 格式：JSON，字段定义见 `samples/SCHEMA.md`。每条断语必须有全部 8 个字段：
   `id`、`type`、`combination`、`text`、`source`、`school`、`status`、`verified_against`。
 
@@ -21,9 +21,9 @@
 
 - 每条断语标注古籍出处（`source`）与流派（`school`）。
 - 抽查 20 条可追溯到原文。
-- 当前状态：🟡 部分（G11 未全绿）。130 条已标注出处并改 verified，76 条保持待核对；抽查 20 条可追溯清单见 `library/VERIFICATION-REPORT.md`；全量出处未满。
+- 当前状态：🟡 部分（G11 未全绿，现 189/206）。189 条已标注出处/历法依据并改 verified，17 条保持待核对（全在 nine-stars-annual：9 条项目状态/Calc 对照无法复现，8 条节气历法已核但含 Calc 对照值无法复现）；locator 清单与逐条卡点见 `library/VERIFICATION-REPORT.md` 2026-12-18 章节；全量出处未满。
 - 样本条目的 `source` 凡未核对到具体篇章者一律写“待核对”，**不许编页码、不许编篇章**；
-  `status` 只能是 `sample`、`待核对` 或 `verified`（`verified` 仅 G11 出处核对通过后可用，本轮 130 条）。
+  `status` 只能是 `sample`、`待核对` 或 `verified`（`verified` 仅 G11 出处/历法核对通过后可用，现 189 条；其中历法事实类 6 条为 HKO+lunar_python 核实，与古籍 verified 分开表述）。
 
 ## 已知未决事项（P0，样本库不掩盖）
 
@@ -44,7 +44,7 @@
 
 按 REPORT §4 估算，MVP 约 160–200 条；实际建成 206 条：飞星山向组合 81 条、
 九星本义 9 条、八宅游年 64 条、格局 10 条、流年 19 条、择日 23 条。
-2026-11-25 出处核对轮已逐条核对：130 条补齐出处改 verified，76 条保持待核对（缺口见 `library/VERIFICATION-REPORT.md`）；
+2026-11-25 出处核对轮 130 条 verified、76 条待核对；2026-12-18 续核轮新增 verified 59 条（飞星 32 + 格局 4 + 九星古籍 17 + 历法事实 6），现 189 条 verified、17 条待核对（卡点见 `library/VERIFICATION-REPORT.md` 2026-12-18 章节）；
 在 G11 全绿、G9 外部对照完成之前，不得对外宣称“已验证准确”。
 2026-11-25 集成测试 F-1 修正记录见 `library/DATA-REPORT-B.md` §8；
 206 条自验命令与结果见 `library/DATA-REPORT.md` §8 与 `DATA-REPORT-B.md` §9。

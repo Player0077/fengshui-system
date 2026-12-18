@@ -700,7 +700,7 @@ function updateTerrainBasis(detail) {
     shashui: '四方采样均值：北 ' + f(st.northMean) + ' 米、东 ' + f(st.eastMean) + ' 米、南 ' + f(st.southMean) + ' 米、西 ' + f(st.westMean) + ' 米；砂水环绕须人工复核。',
     mingtang: '落点高程 ' + f(st.center) + ' 米，' + diffText + '；周边高差 ' + f(st.range) + ' 米。明堂开阔程度须人工复核。',
     anshan: '周边最高点在' + maxWhere + '（' + f(st.max) + ' 米）；朝向未定，案山朝山须人工复核。',
-    sha: '周边高差 ' + f(st.range) + ' 米，落点在 25 个采样点中排第 ' + st.rank + ' 高；煞气布局须人工复核。',
+    sha: '周边高差 ' + f(st.range) + ' 米，落点在 81 个采样点中排第 ' + st.rank + ' 高；煞气布局须人工复核。',
     caiyun: '落点高程 ' + f(st.center) + ' 米，' + diffText + '；财运穴位须人工复核。',
     jiexue: '落点高程 ' + f(st.center) + ' 米，周边高差 ' + f(st.range) + ' 米；结穴须人工复核。',
   };
@@ -752,7 +752,7 @@ function buildTerrain() {
   const srcBody = $('#terrain-sources');
   const extraSources = [
     { name: 'OpenStreetMap', quota: '免 key 底图瓦片，额度与使用政策以 OpenStreetMap 公开说明为准', use: '峦头页地图底图（WGS-84）' },
-    { name: 'OpenTopoData SRTM 30m', quota: '免 key 公共接口，额度与限速以官网说明为准', use: '落点与周边 5×5 高程采样' },
+    { name: 'OpenTopoData SRTM 30m', quota: '免 key 公共接口，额度与限速以官网说明为准', use: '落点与周边 9×9 高程采样' },
   ];
   for (const row of [...TERRAIN.sources, ...extraSources]) {
     const tr = el('tr');

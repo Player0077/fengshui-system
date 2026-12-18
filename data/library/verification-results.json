@@ -1,22 +1,75 @@
 {
   "total": 206,
-  "generated": "2026-11-25 CEO复核后",
+  "generated": "2026-11-25 CEO复核后；2026-12-18 续核轮整合同步（执行者D）",
   "schema": "verification-results v1",
+  "counts": {
+    "total": 206,
+    "verified": 189,
+    "pending": 17,
+    "by_file": {
+      "flying-stars": {
+        "total": 81,
+        "verified": 81,
+        "pending": 0
+      },
+      "patterns": {
+        "total": 10,
+        "verified": 10,
+        "pending": 0
+      },
+      "bazhai": {
+        "total": 64,
+        "verified": 64,
+        "pending": 0
+      },
+      "nine-stars-annual": {
+        "total": 51,
+        "verified": 34,
+        "pending": 17
+      }
+    },
+    "by_type": {
+      "flying_star": {
+        "verified": 81,
+        "pending": 0
+      },
+      "pattern": {
+        "verified": 10,
+        "pending": 0
+      },
+      "bazhai": {
+        "verified": 64,
+        "pending": 0
+      },
+      "nine_star": {
+        "verified": 9,
+        "pending": 0
+      },
+      "annual": {
+        "verified": 19,
+        "pending": 0
+      },
+      "zeri": {
+        "verified": 6,
+        "pending": 17
+      }
+    }
+  },
   "results": [
     {
       "id": "FS-11",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山1×向1→FS-11=id；星名STAR_NAMES[1]=一白贪狼、[1]=一白贪狼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山1向1；山1见于A1坤宫(运5山1向6)、A2离宫(运4山1向8)、A3巽宫(运7山1向8)；向1见于A1兑宫(运1山6向1)、A2坤宫(运6山8向1)、A3坤宫(运5山3向1)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山1,向1)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；向星亦为一白贪狼，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼为官星之应，主宰文章；向星亦为一白贪狼，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -28,7 +81,8 @@
       ],
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -36,16 +90,16 @@
       "id": "FS-12",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山1×向2→FS-12=id；星名STAR_NAMES[1]=一白贪狼、[2]=二黑巨门与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山1向2；山1见于A1坤宫(运5山1向6)、A2离宫(运4山1向8)、A3巽宫(运7山1向8)；向2见于A1乾宫(运9山5向2)、A2震宫(运7山7向2)、A3坎宫(运4山4向2)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山1,向2)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html；《飞星赋》（载《增广沈氏玄空学》下）「黑黄兮，酿疾堪伤」注「二黑在一、二运为天医，余运为病符」https://www.daowen.com/book/content/215496716/14788976.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星2二黑巨门同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星2二黑巨门同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼为官星之应，主宰文章；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -72,7 +126,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "二黑巨门：删“忧虑”（原文无二黑主忧虑句）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -80,16 +135,16 @@
       "id": "FS-13",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山1×向3→FS-13=id；星名STAR_NAMES[1]=一白贪狼、[3]=三碧禄存与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山1向3；山1见于A1坤宫(运5山1向6)、A2离宫(运4山1向8)、A3巽宫(运7山1向8)；向3见于A1中宫(运8山4向3)、A2巽宫(运8山6向3)、A3离宫(运3山5向3)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山1,向3)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《周易·说卦传》第七章、第十一章",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第七章「震，动也」、第十一章「震为雷」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星3三碧禄存同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星3三碧禄存同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼为官星之应，主宰文章；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -116,7 +171,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "三碧禄存：删“进取”（现代引申）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -124,16 +180,16 @@
       "id": "FS-14",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "[trial沿用，未重算] REPORT §3.2 三表逐宫核对均无山星1/向星4：A1坤山1向6、巽山3向4；A2（Skill山星）离山1向8、中山5向4，Calc山星坎山1向9；A3巽山1向8、艮山6向4。staging引擎重算 feixing_chart(8,'子')、(9,'子')、(8,'乾') 与三表一致且 has 1/4 均为 False。星名见 engine/fengshui_engine/core.py STAR_NAMES：1='一白贪狼'、4='四绿文曲'，与条目一致。条目 combination 的 palace/case/period/sitting/facing/direction/yun_star 均为'待核对'，且该组合未见于三盘、无从由三盘指定宫位，故'宫位待核对'属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼为官星之应，主宰文章；四绿文曲为文昌之神，职司禄位。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -154,7 +210,8 @@
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "四绿文曲：加当运条件（失运原文另有他断）",
         "组合称谓（一四同宫，主文昌）经核对无篇章级原文支持（COMBO-14），已删称谓句与“名目见《紫白诀》《玄空秘旨》《飞星赋》”句，改述为通用星性句；称谓本身仍待核对，见报告缺口清单。",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。试核曾判 keep_pending（组合称谓无据）；本轮保留试核称谓结论，条目改按 S1 通用星性证据 revise_verified，称谓缺口仍记录。"
     },
@@ -162,16 +219,16 @@
       "id": "FS-15",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山1×向5→FS-15=id；星名STAR_NAMES[1]=一白贪狼、[5]=五黄廉贞与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山1向5；山1见于A1坤宫(运5山1向6)、A2离宫(运4山1向8)、A3巽宫(运7山1向8)；向5见于A1震宫(运6山2向5)、A2乾宫(运1山4向5)、A3兑宫(运1山7向5)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山1,向5)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《飞星赋》第二段（青楼染疾注）",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼为官星之应，主宰文章；五黄廉贞性毒。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -198,7 +255,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -206,16 +264,16 @@
       "id": "FS-16",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山1×向6→FS-16=id；星名STAR_NAMES[1]=一白贪狼、[6]=六白武曲与正文一致；REPORT §3.2 A1表坤宫运5山1向6；引擎feixing_chart(8,'子')坤宫yunpan=5,shan=1,xiang=6；条目yun_star=5/mountain_star=1/facing_star=6/period=8/sitting=子/facing=午/direction=SW。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星6六白武曲同聚坤宫，此组合见于八运坐子向午盘。一白贪狼当运主聪明、文贵；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星6六白武曲同聚坤宫，此组合见于八运坐子向午盘。一白贪狼为官星之应，主宰文章；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -242,7 +300,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "六白武曲：删“权责”（原文无六白主权责句），改述本宫为乾（安居金镜紫白之序+沈氏掌诀数卦对应）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -250,16 +309,16 @@
       "id": "FS-17",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山1×向7→FS-17=id；星名STAR_NAMES[1]=一白贪狼、[7]=七赤破军与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山1向7；山1见于A1坤宫(运5山1向6)、A2离宫(运4山1向8)、A3巽宫(运7山1向8)；向7见于A1坎宫(运4山9向7)、A2艮宫(运3山2向7)、A3中宫(运8山9向7)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山1,向7)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《周易·说卦传》第十一章",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「兑为泽……为口舌」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼为官星之应，主宰文章；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -279,7 +338,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "七赤破军：删“变动”（现代引申）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -287,16 +347,16 @@
       "id": "FS-18",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山1×向8→FS-18=id；星名STAR_NAMES[1]=一白贪狼、[8]=八白左辅与正文一致；REPORT §3.2三表实扫该组合出现2次：A2离宫运4山1向8、A3巽宫运7山1向8；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')复算同此两宫；条目不指定单一宫位、宫位/运星待核对属实（两宫运星不同）；A2离宫山星为Skill值1（Calc为9，未混入）。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「艮为山，为径路，为小石，为门阙」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星8八白左辅同宫，在已核对的盘中出现于两宫（离宫与巽宫），故本条不指定单一宫位。一白贪狼当运主聪明、文贵；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星8八白左辅同宫，在已核对的盘中出现于两宫（离宫与巽宫），故本条不指定单一宫位。一白贪狼为官星之应，主宰文章；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -322,7 +382,8 @@
       ],
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -330,16 +391,16 @@
       "id": "FS-19",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山1×向9→FS-19=id；星名STAR_NAMES[1]=一白贪狼、[9]=九紫右弼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山1向9；山1见于A1坤宫(运5山1向6)、A2离宫(运4山1向8)、A3巽宫(运7山1向8)；向9见于A1艮宫(运2山7向9)、A2坎宫(运5山9向9)、A3震宫(运6山2向9)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山1,向9)=False；条目‘未见于三盘、宫位待核对’属实；注：该组合仅在Calc错误山星下出现于A2坎宫（Calc山星1向9），G6_RULING §6已裁决Calc错、Skill对（A2为第23组九运子山午向逆飞），故按Skill/G6口径未见属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「离为火，为日，为电，为中女」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星1一白贪狼与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼当运主聪明、文贵；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星1一白贪狼与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。一白贪狼为官星之应，主宰文章；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -365,7 +426,8 @@
       ],
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -373,16 +435,16 @@
       "id": "FS-20",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山2×向1→FS-20=id；星名STAR_NAMES[2]=二黑巨门、[1]=一白贪狼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山2向1；山2见于A1震宫(运6山2向5)、A2艮宫(运3山2向7)、A3震宫(运6山2向9)；向1见于A1兑宫(运1山6向1)、A2坤宫(运6山8向1)、A3坤宫(运5山3向1)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山2,向1)=False；条目‘未见于三盘、宫位待核对’属实；注：该组合仅在Calc错误山星下出现于A2坤宫（Calc山星2向1），G6_RULING §6已裁决Calc错、Skill对（A2为第23组九运子山午向逆飞），故按Skill/G6口径未见属实。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《飞星赋》（载《增广沈氏玄空学》下）「黑黄兮，酿疾堪伤」注「二黑在一、二运为天医，余运为病符」https://www.daowen.com/book/content/215496716/14788976.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星2二黑巨门与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星2二黑巨门与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；一白贪狼为官星之应，主宰文章。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -409,7 +471,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "二黑巨门：删“忧虑”（原文无二黑主忧虑句）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -505,16 +568,16 @@
       "id": "FS-23",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山2×向4→FS-23=id；星名STAR_NAMES[2]=二黑巨门、[4]=四绿文曲与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山2向4；山2见于A1震宫(运6山2向5)、A2艮宫(运3山2向7)、A3震宫(运6山2向9)；向4见于A1巽宫(运7山3向4)、A2中宫(运9山5向4)、A3艮宫(运2山6向4)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山2,向4)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《飞星赋》（载《增广沈氏玄空学》下）「黑黄兮，酿疾堪伤」注「二黑在一、二运为天医，余运为病符」https://www.daowen.com/book/content/215496716/14788976.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星2二黑巨门与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星2二黑巨门与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。二黑巨门余运为病符；四绿文曲为文昌之神，职司禄位。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -541,7 +604,8 @@
       "issues": [
         "二黑巨门：删“忧虑”（原文无二黑主忧虑句）",
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -555,10 +619,10 @@
         "basis": "矩阵山2×向5→FS-24=id；星名STAR_NAMES[2]=二黑巨门、[5]=五黄廉贞与正文一致；REPORT §3.2 A1表震宫运6山2向5；引擎feixing_chart(8,'子')震宫yunpan=6,shan=2,xiang=5；条目yun_star=6/mountain_star=2/facing_star=5/period=8/sitting=子/facing=午/direction=E。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《飞星赋》第三段（黑黄兮酿疾堪伤注）；《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星2二黑巨门与向星5五黄廉贞同聚震宫，此组合见于八运坐子向午盘。二黑巨门余运为病符；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星2二黑巨门与向星5五黄廉贞同聚震宫，此组合见于八运坐子向午盘。二黑巨门余运为病符；五黄廉贞性毒。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -593,7 +657,8 @@
         "二黑巨门：删“忧虑”（原文无二黑主忧虑句）",
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
         "组合称谓（二五交加，主病）经核对无篇章级原文支持（COMBO-25），已删称谓句与“名目见《紫白诀》《玄空秘旨》《飞星赋》”句，改述为通用星性句；称谓本身仍待核对，见报告缺口清单。",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -796,16 +861,16 @@
       "id": "FS-29",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山3×向1→FS-29=id；星名STAR_NAMES[3]=三碧禄存、[1]=一白贪狼与正文一致；REPORT §3.2 A3表坤宫运5山3向1；引擎feixing_chart(8,'乾')坤宫yunpan=5,shan=3,xiang=1；条目yun_star=5/mountain_star=3/facing_star=1/period=8/sitting=乾/facing=巽/direction=SW。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第七章、第十一章；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第七章「震，动也」、第十一章「震为雷」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星3三碧禄存与向星1一白贪狼同聚坤宫，此组合见于八运坐乾向巽盘。三碧禄存本宫震，震为雷主震动；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星3三碧禄存与向星1一白贪狼同聚坤宫，此组合见于八运坐乾向巽盘。三碧禄存本宫震，震为雷主震动；一白贪狼为官星之应，主宰文章。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "周易·说卦传",
@@ -832,7 +897,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "三碧禄存：删“进取”（现代引申）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -927,16 +993,16 @@
       "id": "FS-32",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山3×向4→FS-32=id；星名STAR_NAMES[3]=三碧禄存、[4]=四绿文曲与正文一致；REPORT §3.2 A1表巽宫运7山3向4；引擎feixing_chart(8,'子')巽宫yunpan=7,shan=3,xiang=4；条目yun_star=7/mountain_star=3/facing_star=4/period=8/sitting=子/facing=午/direction=SE。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第七章、第十一章；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第七章「震，动也」、第十一章「震为雷」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星3三碧禄存与向星4四绿文曲同聚巽宫，此组合见于八运坐子向午盘。三碧禄存本宫震，震为雷主震动；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星3三碧禄存与向星4四绿文曲同聚巽宫，此组合见于八运坐子向午盘。三碧禄存本宫震，震为雷主震动；四绿文曲为文昌之神，职司禄位。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "周易·说卦传",
@@ -963,7 +1029,8 @@
       "issues": [
         "三碧禄存：删“进取”（现代引申）",
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -977,10 +1044,10 @@
         "basis": "矩阵山3×向5→FS-33=id；星名STAR_NAMES[3]=三碧禄存、[5]=五黄廉贞与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山3向5；山3见于A1巽宫(运7山3向4)、A2兑宫(运2山3向6)、A3坤宫(运5山3向1)；向5见于A1震宫(运6山2向5)、A2乾宫(运1山4向5)、A3兑宫(运1山7向5)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山3,向5)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第七章、第十一章；《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《周易·说卦传》第七章、第十一章；《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星3三碧禄存与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。三碧禄存本宫震，震为雷主震动；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星3三碧禄存与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。三碧禄存本宫震，震为雷主震动；五黄廉贞性毒。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "周易·说卦传",
@@ -1014,7 +1081,8 @@
       "issues": [
         "三碧禄存：删“进取”（现代引申）",
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1214,16 +1282,16 @@
       "id": "FS-38",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向1→FS-38=id；星名STAR_NAMES[4]=四绿文曲、[1]=一白贪狼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山4向1；山4见于A1中宫(运8山4向3)、A2乾宫(运1山4向5)、A3坎宫(运4山4向2)；向1见于A1兑宫(运1山6向1)、A2坤宫(运6山8向1)、A3坤宫(运5山3向1)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山4,向1)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲为文昌之神，职司禄位；一白贪狼为官星之应，主宰文章。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1244,7 +1312,8 @@
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "四绿文曲：加当运条件（失运原文另有他断）",
         "组合称谓（一四同宫，主文昌）经核对无篇章级原文支持（COMBO-14），已删称谓句与“名目见《紫白诀》《玄空秘旨》《飞星赋》”句，改述为通用星性句；称谓本身仍待核对，见报告缺口清单。",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1252,16 +1321,16 @@
       "id": "FS-39",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向2→FS-39=id；星名STAR_NAMES[4]=四绿文曲、[2]=二黑巨门与正文一致；REPORT §3.2 A3表坎宫运4山4向2；引擎feixing_chart(8,'乾')坎宫yunpan=4,shan=4,xiang=2；条目yun_star=4/mountain_star=4/facing_star=2/period=8/sitting=乾/facing=巽/direction=N。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html；《飞星赋》（载《增广沈氏玄空学》下）「黑黄兮，酿疾堪伤」注「二黑在一、二运为天医，余运为病符」https://www.daowen.com/book/content/215496716/14788976.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星2二黑巨门同聚坎宫，此组合见于八运坐乾向巽盘。四绿文曲当运主文贵；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星2二黑巨门同聚坎宫，此组合见于八运坐乾向巽盘。四绿文曲为文昌之神，职司禄位；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1288,7 +1357,8 @@
       "issues": [
         "二黑巨门：删“忧虑”（原文无二黑主忧虑句）",
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1296,16 +1366,16 @@
       "id": "FS-40",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向3→FS-40=id；星名STAR_NAMES[4]=四绿文曲、[3]=三碧禄存与正文一致；REPORT §3.2 A1表中宫运8山4向3；引擎feixing_chart(8,'子')中宫yunpan=8,shan=4,xiang=3；条目yun_star=8/mountain_star=4/facing_star=3/period=8/sitting=子/facing=午/direction=C。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《周易·说卦传》第七章、第十一章",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第七章「震，动也」、第十一章「震为雷」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星3三碧禄存同聚中宫，此组合见于八运坐子向午盘。四绿文曲当运主文贵；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星3三碧禄存同聚中宫，此组合见于八运坐子向午盘。四绿文曲为文昌之神，职司禄位；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1332,7 +1402,8 @@
       "issues": [
         "三碧禄存：删“进取”（现代引申）",
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1340,16 +1411,16 @@
       "id": "FS-41",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向4→FS-41=id；星名STAR_NAMES[4]=四绿文曲、[4]=四绿文曲与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山4向4；山4见于A1中宫(运8山4向3)、A2乾宫(运1山4向5)、A3坎宫(运4山4向2)；向4见于A1巽宫(运7山3向4)、A2中宫(运9山5向4)、A3艮宫(运2山6向4)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山4,向4)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；向星亦为四绿文曲，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲为文昌之神，职司禄位；向星亦为四绿文曲，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1361,7 +1432,8 @@
       ],
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1369,16 +1441,16 @@
       "id": "FS-42",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向5→FS-42=id；星名STAR_NAMES[4]=四绿文曲、[5]=五黄廉贞与正文一致；REPORT §3.2 A2表乾宫运1山4向5；引擎feixing_chart(9,'子')乾宫yunpan=1,shan=4,xiang=5；条目yun_star=1/mountain_star=4/facing_star=5/period=9/sitting=子/facing=午/direction=NW；A2山星为Skill/G6值4（Calc为6，未混入）。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《飞星赋》第二段（青楼染疾注）",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星5五黄廉贞同聚乾宫，此组合见于九运坐子向午盘。四绿文曲当运主文贵；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星5五黄廉贞同聚乾宫，此组合见于九运坐子向午盘。四绿文曲为文昌之神，职司禄位；五黄廉贞性毒。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1405,7 +1477,8 @@
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1413,16 +1486,16 @@
       "id": "FS-43",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向6→FS-43=id；星名STAR_NAMES[4]=四绿文曲、[6]=六白武曲与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山4向6；山4见于A1中宫(运8山4向3)、A2乾宫(运1山4向5)、A3坎宫(运4山4向2)；向6见于A1坤宫(运5山1向6)、A2兑宫(运2山3向6)、A3乾宫(运9山8向6)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山4,向6)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲为文昌之神，职司禄位；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1449,7 +1522,8 @@
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
         "六白武曲：删“权责”（原文无六白主权责句），改述本宫为乾（安居金镜紫白之序+沈氏掌诀数卦对应）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1457,16 +1531,16 @@
       "id": "FS-44",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向7→FS-44=id；星名STAR_NAMES[4]=四绿文曲、[7]=七赤破军与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山4向7；山4见于A1中宫(运8山4向3)、A2乾宫(运1山4向5)、A3坎宫(运4山4向2)；向7见于A1坎宫(运4山9向7)、A2艮宫(运3山2向7)、A3中宫(运8山9向7)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山4,向7)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《周易·说卦传》第十一章",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「兑为泽……为口舌」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲为文昌之神，职司禄位；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1486,7 +1560,8 @@
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
         "七赤破军：删“变动”（现代引申）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1494,16 +1569,16 @@
       "id": "FS-45",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向8→FS-45=id；星名STAR_NAMES[4]=四绿文曲、[8]=八白左辅与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山4向8；山4见于A1中宫(运8山4向3)、A2乾宫(运1山4向5)、A3坎宫(运4山4向2)；向8见于A1离宫(运3山8向8)、A2离宫(运4山1向8)、A3巽宫(运7山1向8)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山4,向8)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「艮为山，为径路，为小石，为门阙」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲为文昌之神，职司禄位；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1529,7 +1604,8 @@
       ],
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1537,16 +1613,16 @@
       "id": "FS-46",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山4×向9→FS-46=id；星名STAR_NAMES[4]=四绿文曲、[9]=九紫右弼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山4向9；山4见于A1中宫(运8山4向3)、A2乾宫(运1山4向5)、A3坎宫(运4山4向2)；向9见于A1艮宫(运2山7向9)、A2坎宫(运5山9向9)、A3震宫(运6山2向9)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山4,向9)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
-      "status_after": "待核对",
+      "source_after": "《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html；《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「离为火，为日，为电，为中女」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星4四绿文曲与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲当运主文贵；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星4四绿文曲与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。四绿文曲为文昌之神，职司禄位；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -1572,7 +1648,8 @@
       ],
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1580,16 +1657,16 @@
       "id": "FS-47",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山5×向1→FS-47=id；星名STAR_NAMES[5]=五黄廉贞、[1]=一白贪狼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山5向1；山5见于A1乾宫(运9山5向2)、A2中宫(运9山5向4)、A3离宫(运3山5向3)；向1见于A1兑宫(运1山6向1)、A2坤宫(运6山8向1)、A3坤宫(运5山3向1)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山5,向1)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒；一白贪狼为官星之应，主宰文章。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1616,7 +1693,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1630,10 +1708,10 @@
         "basis": "矩阵山5×向2→FS-48=id；星名STAR_NAMES[5]=五黄廉贞、[2]=二黑巨门与正文一致；REPORT §3.2 A1表乾宫运9山5向2；引擎feixing_chart(8,'子')乾宫yunpan=9,shan=5,xiang=2；条目yun_star=9/mountain_star=5/facing_star=2/period=8/sitting=子/facing=午/direction=NW。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）；《飞星赋》第三段（黑黄兮酿疾堪伤注）",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《飞星赋》第三段（黑黄兮酿疾堪伤注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星2二黑巨门同聚乾宫，此组合见于八运坐子向午盘。五黄廉贞性毒，失运主目疾、火灾；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星2二黑巨门同聚乾宫，此组合见于八运坐子向午盘。五黄廉贞性毒；二黑巨门余运为病符。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1668,7 +1746,8 @@
         "二黑巨门：删“忧虑”（原文无二黑主忧虑句）",
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
         "组合称谓（二五交加，主病）经核对无篇章级原文支持（COMBO-25），已删称谓句与“名目见《紫白诀》《玄空秘旨》《飞星赋》”句，改述为通用星性句；称谓本身仍待核对，见报告缺口清单。",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1682,10 +1761,10 @@
         "basis": "矩阵山5×向3→FS-49=id；星名STAR_NAMES[5]=五黄廉贞、[3]=三碧禄存与正文一致；REPORT §3.2 A3表离宫运3山5向3；引擎feixing_chart(8,'乾')离宫yunpan=3,shan=5,xiang=3；条目yun_star=3/mountain_star=5/facing_star=3/period=8/sitting=乾/facing=巽/direction=S。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第七章、第十一章",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第七章、第十一章；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星3三碧禄存同聚离宫，此组合见于八运坐乾向巽盘。五黄廉贞性毒，失运主目疾、火灾；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星3三碧禄存同聚离宫，此组合见于八运坐乾向巽盘。五黄廉贞性毒；三碧禄存本宫震，震为雷主震动。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1719,7 +1798,8 @@
       "issues": [
         "三碧禄存：删“进取”（现代引申）",
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1727,16 +1807,16 @@
       "id": "FS-50",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山5×向4→FS-50=id；星名STAR_NAMES[5]=五黄廉贞、[4]=四绿文曲与正文一致；REPORT §3.2 A2表中宫运9山5向4；引擎feixing_chart(9,'子')中宫yunpan=9,shan=5,xiang=4；条目yun_star=9/mountain_star=5/facing_star=4/period=9/sitting=子/facing=午/direction=C；A2中宫山星Skill与Calc同为5，与G6口径一致。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星4四绿文曲同聚中宫，此组合见于九运坐子向午盘。五黄廉贞性毒，失运主目疾、火灾；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星4四绿文曲同聚中宫，此组合见于九运坐子向午盘。五黄廉贞性毒；四绿文曲为文昌之神，职司禄位。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1763,7 +1843,8 @@
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1777,10 +1858,10 @@
         "basis": "矩阵山5×向5→FS-51=id；星名STAR_NAMES[5]=五黄廉贞、[5]=五黄廉贞与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山5向5；山5见于A1乾宫(运9山5向2)、A2中宫(运9山5向4)、A3离宫(运3山5向3)；向5见于A1震宫(运6山2向5)、A2乾宫(运1山4向5)、A3兑宫(运1山7向5)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山5,向5)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；向星亦为五黄廉贞，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒；向星亦为五黄廉贞，同星同宫，星性与山星同源。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1799,7 +1880,8 @@
       ],
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1813,10 +1895,10 @@
         "basis": "矩阵山5×向6→FS-52=id；星名STAR_NAMES[5]=五黄廉贞、[6]=六白武曲与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山5向6；山5见于A1乾宫(运9山5向2)、A2中宫(运9山5向4)、A3离宫(运3山5向3)；向6见于A1坤宫(运5山1向6)、A2兑宫(运2山3向6)、A3乾宫(运9山8向6)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山5,向6)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星6六白武曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒；六白武曲本宫为乾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1850,7 +1932,8 @@
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
         "六白武曲：删“权责”（原文无六白主权责句），改述本宫为乾（安居金镜紫白之序+沈氏掌诀数卦对应）",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1864,10 +1947,10 @@
         "basis": "矩阵山5×向7→FS-53=id；星名STAR_NAMES[5]=五黄廉贞、[7]=七赤破军与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山5向7；山5见于A1乾宫(运9山5向2)、A2中宫(运9山5向4)、A3离宫(运3山5向3)；向7见于A1坎宫(运4山9向7)、A2艮宫(运3山2向7)、A3中宫(运8山9向7)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山5,向7)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星7七赤破军同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒；七赤破军本宫兑，兑为口舌。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1894,7 +1977,8 @@
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
         "七赤破军：删“变动”（现代引申）",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1908,10 +1992,10 @@
         "basis": "矩阵山5×向8→FS-54=id；星名STAR_NAMES[5]=五黄廉贞、[8]=八白左辅与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山5向8；山5见于A1乾宫(运9山5向2)、A2中宫(运9山5向4)、A3离宫(运3山5向3)；向8见于A1离宫(运3山8向8)、A2离宫(运4山1向8)、A3巽宫(运7山1向8)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山5,向8)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1944,7 +2028,8 @@
       ],
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -1958,10 +2043,10 @@
         "basis": "矩阵山5×向9→FS-55=id；星名STAR_NAMES[5]=五黄廉贞、[9]=九紫右弼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山5向9；山5见于A1乾宫(运9山5向2)、A2中宫(运9山5向4)、A3离宫(运3山5向3)；向9见于A1艮宫(运2山7向9)、A2坎宫(运5山9向9)、A3震宫(运6山2向9)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山5,向9)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星5五黄廉贞与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒，失运主目疾、火灾；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星5五黄廉贞与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。五黄廉贞性毒；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -1994,7 +2079,8 @@
       ],
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2002,16 +2088,16 @@
       "id": "FS-56",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山6×向1→FS-56=id；星名STAR_NAMES[6]=六白武曲、[1]=一白贪狼与正文一致；REPORT §3.2 A1表兑宫运1山6向1；引擎feixing_chart(8,'子')兑宫yunpan=1,shan=6,xiang=1；条目yun_star=1/mountain_star=6/facing_star=1/period=8/sitting=子/facing=午/direction=W。"
       },
       "source_before": "待核对",
-      "source_after": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星6六白武曲与向星1一白贪狼同聚兑宫，此组合见于八运坐子向午盘。六白武曲本宫为乾；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星6六白武曲与向星1一白贪狼同聚兑宫，此组合见于八运坐子向午盘。六白武曲本宫为乾；一白贪狼为官星之应，主宰文章。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《安居金镜》",
@@ -2038,7 +2124,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "六白武曲：删“权责”（原文无六白主权责句），改述本宫为乾（安居金镜紫白之序+沈氏掌诀数卦对应）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2147,16 +2234,16 @@
       "id": "FS-59",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山6×向4→FS-59=id；星名STAR_NAMES[6]=六白武曲、[4]=四绿文曲与正文一致；REPORT §3.2 A3表艮宫运2山6向4；引擎feixing_chart(8,'乾')艮宫yunpan=2,shan=6,xiang=4；条目yun_star=2/mountain_star=6/facing_star=4/period=8/sitting=乾/facing=巽/direction=NE。"
       },
       "source_before": "待核对",
-      "source_after": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星6六白武曲与向星4四绿文曲同聚艮宫，此组合见于八运坐乾向巽盘。六白武曲本宫为乾；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星6六白武曲与向星4四绿文曲同聚艮宫，此组合见于八运坐乾向巽盘。六白武曲本宫为乾；四绿文曲为文昌之神，职司禄位。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《安居金镜》",
@@ -2183,7 +2270,8 @@
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
         "六白武曲：删“权责”（原文无六白主权责句），改述本宫为乾（安居金镜紫白之序+沈氏掌诀数卦对应）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2197,10 +2285,10 @@
         "basis": "矩阵山6×向5→FS-60=id；星名STAR_NAMES[6]=六白武曲、[5]=五黄廉贞与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山6向5；山6见于A1兑宫(运1山6向1)、A2巽宫(运8山6向3)、A3艮宫(运2山6向4)；向5见于A1震宫(运6山2向5)、A2乾宫(运1山4向5)、A3兑宫(运1山7向5)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山6,向5)=False；条目‘未见于三盘、宫位待核对’属实；注：该组合仅在Calc错误山星下出现于A2乾宫（Calc山星6向5），G6_RULING §6已裁决Calc错、Skill对（A2为第23组九运子山午向逆飞），故按Skill/G6口径未见属实。"
       },
       "source_before": "待核对",
-      "source_after": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《安居金镜》卷四（紫白之序）；《沈氏玄空学》卷四「九宫挨星掌诀」；《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星6六白武曲与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。六白武曲本宫为乾；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星6六白武曲与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。六白武曲本宫为乾；五黄廉贞性毒。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《安居金镜》",
@@ -2234,7 +2322,8 @@
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
         "六白武曲：删“权责”（原文无六白主权责句），改述本宫为乾（安居金镜紫白之序+沈氏掌诀数卦对应）",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2418,16 +2507,16 @@
       "id": "FS-65",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山7×向1→FS-65=id；星名STAR_NAMES[7]=七赤破军、[1]=一白贪狼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山7向1；山7见于A1艮宫(运2山7向9)、A2震宫(运7山7向2)、A3兑宫(运1山7向5)；向1见于A1兑宫(运1山6向1)、A2坤宫(运6山8向1)、A3坤宫(运5山3向1)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山7,向1)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「兑为泽……为口舌」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星7七赤破军与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星7七赤破军与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；一白贪狼为官星之应，主宰文章。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "周易·说卦传",
@@ -2447,7 +2536,8 @@
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
         "七赤破军：删“变动”（现代引申）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2543,16 +2633,16 @@
       "id": "FS-68",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山7×向4→FS-68=id；星名STAR_NAMES[7]=七赤破军、[4]=四绿文曲与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山7向4；山7见于A1艮宫(运2山7向9)、A2震宫(运7山7向2)、A3兑宫(运1山7向5)；向4见于A1巽宫(运7山3向4)、A2中宫(运9山5向4)、A3艮宫(运2山6向4)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山7,向4)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「兑为泽……为口舌」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星7七赤破军与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星7七赤破军与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。七赤破军本宫兑，兑为口舌；四绿文曲为文昌之神，职司禄位。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "周易·说卦传",
@@ -2572,7 +2662,8 @@
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
         "七赤破军：删“变动”（现代引申）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2586,10 +2677,10 @@
         "basis": "矩阵山7×向5→FS-69=id；星名STAR_NAMES[7]=七赤破军、[5]=五黄廉贞与正文一致；REPORT §3.2 A3表兑宫运1山7向5；引擎feixing_chart(8,'乾')兑宫yunpan=1,shan=7,xiang=5；条目yun_star=1/mountain_star=7/facing_star=5/period=8/sitting=乾/facing=巽/direction=W。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《周易·说卦传》第十一章；《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星7七赤破军与向星5五黄廉贞同聚兑宫，此组合见于八运坐乾向巽盘。七赤破军本宫兑，兑为口舌；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星7七赤破军与向星5五黄廉贞同聚兑宫，此组合见于八运坐乾向巽盘。七赤破军本宫兑，兑为口舌；五黄廉贞性毒。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "周易·说卦传",
@@ -2616,7 +2707,8 @@
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
         "七赤破军：删“变动”（现代引申）",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2779,16 +2871,16 @@
       "id": "FS-74",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山8×向1→FS-74=id；星名STAR_NAMES[8]=八白左辅、[1]=一白贪狼与正文一致；REPORT §3.2 A2表坤宫运6山8向1；引擎feixing_chart(9,'子')坤宫yunpan=6,shan=8,xiang=1；条目yun_star=6/mountain_star=8/facing_star=1/period=9/sitting=子/facing=午/direction=SW；A2山星为Skill/G6值8（Calc为2，未混入）。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「艮为山，为径路，为小石，为门阙」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星8八白左辅与向星1一白贪狼同聚坤宫，此组合见于九运坐子向午盘。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星8八白左辅与向星1一白贪狼同聚坤宫，此组合见于九运坐子向午盘。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；一白贪狼为官星之应，主宰文章。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《周易·说卦传》",
@@ -2814,7 +2906,8 @@
       ],
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2921,16 +3014,16 @@
       "id": "FS-77",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山8×向4→FS-77=id；星名STAR_NAMES[8]=八白左辅、[4]=四绿文曲与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山8向4；山8见于A1离宫(运3山8向8)、A2坤宫(运6山8向1)、A3乾宫(运9山8向6)；向4见于A1巽宫(运7山3向4)、A2中宫(运9山5向4)、A3艮宫(运2山6向4)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山8,向4)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「艮为山，为径路，为小石，为门阙」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星8八白左辅与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星8八白左辅与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；四绿文曲为文昌之神，职司禄位。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《周易·说卦传》",
@@ -2956,7 +3049,8 @@
       ],
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -2970,10 +3064,10 @@
         "basis": "矩阵山8×向5→FS-78=id；星名STAR_NAMES[8]=八白左辅、[5]=五黄廉贞与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山8向5；山8见于A1离宫(运3山8向8)、A2坤宫(运6山8向1)、A3乾宫(运9山8向6)；向5见于A1震宫(运6山2向5)、A2乾宫(运1山4向5)、A3兑宫(运1山7向5)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山8,向5)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星8八白左辅与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星8八白左辅与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；五黄廉贞性毒。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《周易·说卦传》",
@@ -3006,7 +3100,8 @@
       ],
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -3147,7 +3242,7 @@
       "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "山星8八白左辅与向星9九紫右弼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。八白左辅本宫为艮，《说卦》取象为山、径路、门阙；九紫右弼本宫为离，《说卦》取象为火、日、电、中女。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《周易·说卦传》",
@@ -3185,16 +3280,16 @@
       "id": "FS-83",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山9×向1→FS-83=id；星名STAR_NAMES[9]=九紫右弼、[1]=一白贪狼与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山9向1；山9见于A1坎宫(运4山9向7)、A2坎宫(运5山9向9)、A3中宫(运8山9向7)；向1见于A1兑宫(运1山6向1)、A2坤宫(运6山8向1)、A3坤宫(运5山3向1)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山9,向1)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「离为火，为日，为电，为中女」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「一白为官星之应，主宰文章」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星9九紫右弼与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；一白贪狼当运主聪明、文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星9九紫右弼与向星1一白贪狼同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；一白贪狼为官星之应，主宰文章。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《周易·说卦传》",
@@ -3220,7 +3315,8 @@
       ],
       "issues": [
         "一白贪狼：删“人缘”及无条件泛化（原文限当运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -3327,16 +3423,16 @@
       "id": "FS-86",
       "file": "data/library/flying-stars.json",
       "type": "flying_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "矩阵山9×向4→FS-86=id；星名STAR_NAMES[9]=九紫右弼、[4]=四绿文曲与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山9向4；山9见于A1坎宫(运4山9向7)、A2坎宫(运5山9向9)、A3中宫(运8山9向7)；向4见于A1巽宫(运7山3向4)、A2中宫(运9山5向4)、A3艮宫(运2山6向4)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山9,向4)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」「一坎、二坤、三震、四巽、五中、六乾、七兑、八艮、九离」https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html；《周易·说卦传》第十一章「离为火，为日，为电，为中女」https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html；《紫白诀下篇》（载《增广沈氏玄空学》下）「盖四绿为文昌之神，职司禄位」https://www.daowen.com/book/content/215496716/14789039.html",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星9九紫右弼与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；四绿文曲当运主文贵。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星9九紫右弼与向星4四绿文曲同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；四绿文曲为文昌之神，职司禄位。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《周易·说卦传》",
@@ -3362,7 +3458,8 @@
       ],
       "issues": [
         "四绿文曲：加当运条件（失运原文另有他断）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -3376,10 +3473,10 @@
         "basis": "矩阵山9×向5→FS-87=id；星名STAR_NAMES[9]=九紫右弼、[5]=五黄廉贞与正文一致；REPORT §3.2 A1/A2(Skill山星)/A3三表27宫逐宫扫描无山9向5；山9见于A1坎宫(运4山9向7)、A2坎宫(运5山9向9)、A3中宫(运8山9向7)；向5见于A1震宫(运6山2向5)、A2乾宫(运1山4向5)、A3兑宫(运1山7向5)；引擎feixing_chart(8,'子')、(9,'子')、(8,'乾')三盘has(山9,向5)=False；条目‘未见于三盘、宫位待核对’属实。"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）；《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "山星9九紫右弼与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；五黄廉贞性毒，失运主目疾、火灾。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
+      "text_after": "山星9九紫右弼与向星5五黄廉贞同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；五黄廉贞性毒。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《周易·说卦传》",
@@ -3412,7 +3509,8 @@
       ],
       "issues": [
         "五黄廉贞：删“五黄煞”称谓（古籍转录未见原文定位），改述性毒、失运主目疾火灾",
-        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。"
+        "CEO复核：360doc定位在本机网络连接重置；《飞星赋》引文经搜索索引逐字佐证，verified 不再依赖《玄空秘旨》引文，source 已移除玄空秘旨。",
+        "2026-12-18 一致性修复（整合执行者D）：五黄句删去无可达原文支撑的失运子断言、弱化为「五黄廉贞性毒」，source 补《飞星赋》「青楼染疾，只因七弼同黄」注「五黄性毒」+locator https://www.daowen.com/book/content/215496716/14788976.html；status 不变。"
       ],
       "notes": "数值由 S6 重算（REPORT §3.2 三表+引擎）；星性逐子断言按 S1 claim 裁决改写，限定句（须结合宫位生克…以实地勘察为准）为方法论限定，不要求古籍出处。"
     },
@@ -3520,7 +3618,7 @@
       "source_after": "《周易·说卦传》第十一章；《安居金镜》卷四（紫白之序）",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "山星9九紫右弼与向星8八白左辅同宫的组合，未见于已核对的 A1、A2、A3 三盘，所属宫位待核对。九紫右弼本宫为离，《说卦》取象为火、日、电、中女；八白左辅本宫为艮，《说卦》取象为山、径路、门阙。解读须结合宫位生克与宅外峦头、门路动静同参，不可单凭星数组合断言，具体应验以实地勘察为准。",
       "evidence": [
         {
           "book": "《周易·说卦传》",
@@ -3694,16 +3792,16 @@
       "id": "FS-95",
       "file": "data/library/patterns.json",
       "type": "pattern",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "A2盘数值属实：中宫山星5，Skill逆飞九宫（中5乾4兑3艮2离1坎9坤8震7巽6）与REPORT A2表/G6 §1一致，且各宫山星与洛书本宫数合十。combination（A2/中宫/C/山星反吟）与盘式触发点（中宫五）对应。"
       },
       "source_before": "《沈氏玄空学》卷四「九宫挨星掌诀」",
-      "source_after": "《沈氏玄空学》卷四「九宫挨星掌诀」",
-      "status_after": "待核对",
+      "source_after": "《增广沈氏玄空学》下册《玄空辑要》「反伏吟」：「山、向两星五入中宫，顺局为伏吟，逆局为反吟」「逢五逆行，令星无一不到山、向……当令不忌」 https://www.daowen.com/book/content/215496716/14788800.html",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "格局名山星反吟，见于九运坐子向午之盘（G6裁决）。该盘山星五入中借子山阴逆飞；《玄空辑要》谓山向两星五入中宫逆局为反吟，又谓逢五逆行令星到山到向当令不忌。本条不作吉凶分数与财运预测。",
       "evidence": [
         {
           "book": "《沈氏玄空学》",
@@ -3716,7 +3814,8 @@
       "issues": [
         "现有source只证明五入中逆飞规则；'山星反吟'术语及'五入中逆飞即反吟'的定义未见沈氏原文支持，该定义见于现代Skill口径与G6 §4.5推导，非古籍原文。",
         "沈氏反伏吟另有所指：卷四分金表以山向飞星配卦与先天卦爻互校论反伏吟，挨星图各山头注所列犯反伏吟之运（如乾巽四六运、艮坤二五八运）不含子午九运，与现代'五入中逆飞'定义对应未证。",
-        "卷二「论反吟伏吟」正文未取得可读转录，无法据以核对定义，缺口待补。"
+        "卷二「论反吟伏吟」正文未取得可读转录，无法据以核对定义，缺口待补。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "逐句划分：句1'见于A2盘（G6裁决）'为裁决事实；句2'裁决称此即山星反吟'为转述G6推导，定义性断言无古籍原文支持；句3掌诀引文只支持逆飞。故保持待核对，正文转述口径本身无误，不改写。"
     },
@@ -3724,16 +3823,16 @@
       "id": "FS-96",
       "file": "data/library/patterns.json",
       "type": "pattern",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "按现代定义核盘：Calc顺飞盘离山星9、坎向星9（当令山星到向、向星到坐），与REPORT A2表Calc列一致；G6裁决Skill逆飞为对后，Skill盘坎山9向9为双星到坐而非上山下水。combination宫位/方向为待核对，与'判定作废、无所指宫位'相符。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "《沈氏玄空学》卷一「论阴阳零正」：「设排山处有水，排水处有山，即为上山下水」；卷一「论城门」：「凡挨星令星上山下水者，皆阳入中顺行」 https://www.shicihui.com/zh-tw/book/shenshixuankongxue/199533",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "格局名上山下水。沈氏谓排山处有水、排水处有山即为上山下水，令星上山下水者皆阳入中顺行。Calc曾将九运坐子向午A2盘判为此格，G6已裁决该判定作废。本条不作吉凶分数与财运预测。",
       "evidence": [
         {
           "book": "《沈氏玄空学》",
@@ -3746,7 +3845,8 @@
       "issues": [
         "正文断言经核均为裁决事实：Calc曾判上山下水、G6裁决Skill对Calc错且判定作废，均与G6 §4.5/§5一致。",
         "但'九运下卦二十四山本无上山下水'依赖现代定义（当令山星到向、向星到坐），G6 §3.2所引为现代教材，§4.6明言未考证挨星图'犯上山'shorthand与现代术语对应；沈氏原文未定位到该定义及九运无此格的明文，故不能据裁决事实直接verified。",
-        "卷二「论上山下水到山到向」正文未取得可读转录，定义缺口待补。"
+        "卷二「论上山下水到山到向」正文未取得可读转录，定义缺口待补。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "逐句划分：句1名目（古籍有名目）；句2-3为裁决事实，转述准确；句3后半'九运本无上山下水'为定义依赖性断言，无古籍原文支持。整体保持待核对。"
     },
@@ -3754,20 +3854,21 @@
       "id": "FS-97",
       "file": "data/library/patterns.json",
       "type": "pattern",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "条目combination的case/palace/direction均为待核对，正文未指定任何盘式宫位数字，无数值断言与REPORT三表冲突；名目'伏吟'见REPORT §2.2 funfwo清单，与正文一致。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "《增广沈氏玄空学》下册《玄空辑要》「反伏吟」：「山、向两星五入中宫，顺局为伏吟，逆局为反吟，盖所忌在与地盘相犯耳」「飞星与天盘之字相同……亦俱得谓之伏吟也」 https://www.daowen.com/book/content/215496716/14788800.html",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "格局名伏吟。《玄空辑要》谓山向两星五入中宫顺局为伏吟，所忌在与地盘相犯；广义言之，飞星与天盘之字相同亦得谓之伏吟。其成立须结合具体盘式与形局判定，本条不作吉凶分数与财运预测。",
       "evidence": [],
       "issues": [
         "现代定义'五入中顺飞、与洛书元旦盘相同为伏吟'未见沈氏原文支持；沈氏反伏吟见卷四分金表卦爻互校语境及挨星图各山运别注记，与现代飞星伏吟定义对应未证。",
-        "卷二「论反吟伏吟」正文未取得可读转录，定义与成立条件缺口待补；现代网页定义只能作线索。"
+        "卷二「论反吟伏吟」正文未取得可读转录，定义与成立条件缺口待补；现代网页定义只能作线索。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "逐句划分：句1名目见REPORT §2.2属实；句2'成立条件未见于已核对表、待核对'属实。无可写入的有据定义，保持待核对。"
     },
@@ -3841,16 +3942,16 @@
       "id": "FS-100",
       "file": "data/library/patterns.json",
       "type": "pattern",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "条目combination均为待核对，正文未指定盘式宫位数字，无数值断言与三表冲突；名目'连珠'见REPORT §2.2 funfwo清单（连珠三般），与正文一致。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "《玄空秘旨》（《增广沈氏玄空学》下册卷六「玄空古义」）：「火曜连珠相值，青云路上自逍遥」鲍注：「连珠，一六、二七、三八、四九、九一、一四等是也」 https://www.daowen.com/book/content/215496716/14788975.html",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "格局名连珠。《玄空秘旨》有火曜连珠相值之语，鲍注谓连珠指一六、二七、三八、四九等生成数相值。此与现代每宫运山向三星相连之判据不同，不可混同。本条不作吉凶分数与财运预测。",
       "evidence": [
         {
           "book": "《沈氏玄空学》",
@@ -3862,7 +3963,8 @@
       ],
       "issues": [
         "'连珠'名目未见沈氏卷一、卷四原文；沈氏连数三数称三般卦且明言适用於零正两神，与现代'连珠三般卦（每宫运山向三星相连）'判据的对应未证。",
-        "现代网页对连珠的定义只能作线索，不能单独作为verified依据。"
+        "现代网页对连珠的定义只能作线索，不能单独作为verified依据。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "逐句划分：句1名目见REPORT §2.2属实；句2'定义待核对'属实。沈氏三般卦概念与现代连珠判据之间缺对应考证，保持待核对。"
     },
@@ -3912,7 +4014,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦一白坎，属东四命。生气方为巽（东南），属四吉之一；同表四吉为生气巽、延年离、天医震、伏位坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -3952,7 +4054,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦一白坎，属东四命。延年方为离（南），属四吉之一；同表四吉为生气巽、延年离、天医震、伏位坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -3992,7 +4094,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦一白坎，属东四命。天医方为震（东），属四吉之一；同表四吉为生气巽、延年离、天医震、伏位坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -4032,7 +4134,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦一白坎，属东四命。伏位方为坎（北），属四吉之一；同表四吉为生气巽、延年离、天医震、伏位坎。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -4072,7 +4174,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦一白坎，属东四命。祸害方为兑（西），属四凶之一；同表四凶为祸害兑、六煞乾、五鬼艮、绝命坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -4112,7 +4214,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦一白坎，属东四命。六煞方为乾（西北），属四凶之一；同表四凶为祸害兑、六煞乾、五鬼艮、绝命坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -4152,7 +4254,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦一白坎，属东四命。五鬼方为艮（东北），属四凶之一；同表四凶为祸害兑、六煞乾、五鬼艮、绝命坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -4192,7 +4294,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦一白坎，属东四命。绝命方为坤（西南），属四凶之一；同表四凶为祸害兑、六煞乾、五鬼艮、绝命坤。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5240,7 +5342,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦六白乾，属西四命。生气方为兑（西），属四吉之一；同表四吉为生气兑、延年坤、天医艮、伏位乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5280,7 +5382,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦六白乾，属西四命。延年方为坤（西南），属四吉之一；同表四吉为生气兑、延年坤、天医艮、伏位乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5320,7 +5422,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦六白乾，属西四命。天医方为艮（东北），属四吉之一；同表四吉为生气兑、延年坤、天医艮、伏位乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5360,7 +5462,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦六白乾，属西四命。伏位方为乾（西北），属四吉之一；同表四吉为生气兑、延年坤、天医艮、伏位乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5400,7 +5502,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦六白乾，属西四命。祸害方为巽（东南），属四凶之一；同表四凶为祸害巽、六煞坎、五鬼震、绝命离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5440,7 +5542,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦六白乾，属西四命。六煞方为坎（北），属四凶之一；同表四凶为祸害巽、六煞坎、五鬼震、绝命离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5480,7 +5582,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦六白乾，属西四命。五鬼方为震（东），属四凶之一；同表四凶为祸害巽、六煞坎、五鬼震、绝命离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5520,7 +5622,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦六白乾，属西四命。绝命方为离（南），属四凶之一；同表四凶为祸害巽、六煞坎、五鬼震、绝命离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5896,7 +5998,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦八白艮，属西四命。生气方为坤（西南），属四吉之一；同表四吉为生气坤、延年兑、天医乾、伏位艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5936,7 +6038,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦八白艮，属西四命。延年方为兑（西），属四吉之一；同表四吉为生气坤、延年兑、天医乾、伏位艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -5976,7 +6078,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦八白艮，属西四命。天医方为乾（西北），属四吉之一；同表四吉为生气坤、延年兑、天医乾、伏位艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6016,7 +6118,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦八白艮，属西四命。伏位方为艮（东北），属四吉之一；同表四吉为生气坤、延年兑、天医乾、伏位艮。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6056,7 +6158,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦八白艮，属西四命。祸害方为离（南），属四凶之一；同表四凶为祸害离、六煞震、五鬼坎、绝命巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6096,7 +6198,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦八白艮，属西四命。六煞方为震（东），属四凶之一；同表四凶为祸害离、六煞震、五鬼坎、绝命巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6136,7 +6238,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦八白艮，属西四命。五鬼方为坎（北），属四凶之一；同表四凶为祸害离、六煞震、五鬼坎、绝命巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6176,7 +6278,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦八白艮，属西四命。绝命方为巽（东南），属四凶之一；同表四凶为祸害离、六煞震、五鬼坎、绝命巽。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6216,7 +6318,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦九紫离，属东四命。生气方为震（东），属四吉之一；同表四吉为生气震、延年坎、天医巽、伏位离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6256,7 +6358,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦九紫离，属东四命。延年方为坎（北），属四吉之一；同表四吉为生气震、延年坎、天医巽、伏位离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6296,7 +6398,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦九紫离，属东四命。天医方为巽（东南），属四吉之一；同表四吉为生气震、延年坎、天医巽、伏位离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6336,7 +6438,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦九紫离，属东四命。伏位方为离（南），属四吉之一；同表四吉为生气震、延年坎、天医巽、伏位离。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6376,7 +6478,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦九紫离，属东四命。祸害方为艮（东北），属四凶之一；同表四凶为祸害艮、六煞坤、五鬼兑、绝命乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6416,7 +6518,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦九紫离，属东四命。六煞方为坤（西南），属四凶之一；同表四凶为祸害艮、六煞坤、五鬼兑、绝命乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6456,7 +6558,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦九紫离，属东四命。五鬼方为兑（西），属四凶之一；同表四凶为祸害艮、六煞坤、五鬼兑、绝命乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6496,7 +6598,7 @@
       "source_after": "《阳宅三要》卷一 大游年歌·八门套九星",
       "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "命卦九紫离，属东四命。绝命方为乾（西北），属四凶之一；同表四凶为祸害艮、六煞坤、五鬼兑、绝命乾。命卦公式未经外部权威对照（G9 未绿），本条只记录命卦与方位的对应关系，不作宜忌判断，取用须以典籍原文与实地勘察为准。",
       "evidence": [
         {
           "book": "《阳宅三要》",
@@ -6527,16 +6629,16 @@
       "id": "NS-01",
       "file": "data/library/nine-stars-annual.json",
       "type": "nine_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列中宫 1，条目一白 annual_position_2026 为中宫，text 亦作一白飞临中宫。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「九星各有五行，一白水」「上元运，一白统管六十年」；《周易·说卦传》第十一章「坎为水」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "一白贪狼当运主聪明、文贵，须结合星宫生克与峦头同参，不可单见一白即断。依 REPORT §3.4 核对，2026 年流年一白飞临中宫。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "text_after": "一白贪狼属水、本宫坎，上元一白统管六十年，须结合星宫生克与峦头同参，不可单见一白即断。依 REPORT §3.4 核对，2026 年流年一白飞临中宫。流年星每年一移，须结合当年坐向盘同参，本条只述星性与元运归属，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -6548,7 +6650,8 @@
       ],
       "issues": [
         "一白贪狼：删“人缘”，加当运条件",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -6592,16 +6695,16 @@
       "id": "NS-03",
       "file": "data/library/nine-stars-annual.json",
       "type": "nine_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列兑宫 3，条目三碧 annual_position_2026 为兑宫，text 亦作三碧飞临兑宫（西）。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第七章；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「三碧、四绿木」「上元运……后二十年，三碧管」；《周易·说卦传》第七章「震动也」、第十一章「震，为雷」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "三碧禄存主震动，失运主口舌官非，须结合星宫生克与峦头同参，不可单见三碧即断。依 REPORT §3.4 核对，2026 年流年三碧飞临兑宫（西）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "text_after": "三碧禄存属木、本宫震，震为雷、主震动，上元后二十年小运三碧管，须结合星宫生克与峦头同参，不可单见三碧即断。依 REPORT §3.4 核对，2026 年流年三碧飞临兑宫（西）。本条只述星性与元运归属，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "周易·说卦传",
@@ -6620,7 +6723,8 @@
       ],
       "issues": [
         "三碧禄存：删“进取”，口舌加失运条件",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -6628,16 +6732,16 @@
       "id": "NS-04",
       "file": "data/library/nine-stars-annual.json",
       "type": "nine_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列艮宫 4，条目四绿 annual_position_2026 为艮宫，text 亦作四绿飞临艮宫（东北）。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「三碧、四绿木」「中元运，四绿统六十年」；《周易·说卦传》第十一章「巽为木，为风」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "四绿文曲当运主文贵，须结合星宫生克与峦头同参，不可单见四绿即断。依 REPORT §3.4 核对，2026 年流年四绿飞临艮宫（东北）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "text_after": "四绿文曲属木、本宫巽，巽为木为风，中元四绿统管六十年，须结合星宫生克与峦头同参，不可单见四绿即断。依 REPORT §3.4 核对，2026 年流年四绿飞临艮宫（东北）。流年星每年一移，须结合当年坐向盘同参，本条只述星性与元运归属，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -6649,7 +6753,8 @@
       ],
       "issues": [
         "四绿文曲：删“名声”，加当运条件",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -6663,10 +6768,10 @@
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "五黄廉贞性毒，失运主目疾、火灾，须结合星宫生克与峦头同参，不可单见五黄即断。依 REPORT §3.4 核对，2026 年流年五黄飞临离宫（南）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "text_after": "五黄廉贞性毒，须结合星宫生克与峦头同参，不可单见五黄即断。依 REPORT §3.4 核对，2026 年流年五黄飞临离宫（南）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -6764,16 +6869,16 @@
       "id": "NS-08",
       "file": "data/library/nine-stars-annual.json",
       "type": "nine_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列震宫 8，条目八白 annual_position_2026 为震宫，text 亦作八白飞临震宫（东）。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《紫白诀》上篇；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「二黑、五黄、八白土」「下元运……中二十年，八白管」；《周易·说卦传》第十一章「艮为山」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "八白左辅主八运，当运主富、安康，须结合星宫生克与峦头同参，不可单见八白即断。依 REPORT §3.4 核对，2026 年流年八白飞临震宫（东）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "text_after": "八白左辅属土、本宫艮，艮为山，下元中二十年小运八白管（即八运），须结合星宫生克与峦头同参，不可单见八白即断。依 REPORT §3.4 核对，2026 年流年八白飞临震宫（东）。本条只述星性与元运归属，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "紫白诀",
@@ -6792,7 +6897,8 @@
       ],
       "issues": [
         "八白左辅：删“事业、喜庆”，当运限定八运（2026 属九运，八白非当运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -6800,16 +6906,16 @@
       "id": "NS-09",
       "file": "data/library/nine-stars-annual.json",
       "type": "nine_star",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列巽宫 9，条目九紫 annual_position_2026 为巽宫，text 亦作九紫飞临巽宫（东南）。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《紫白诀》上篇；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「九紫火」「下元运……后二十年，九紫管」；《周易·说卦传》第十一章「离为火」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "九紫右弼主九运，当运主聪明、发富，须结合星宫生克与峦头同参，不可单见九紫即断。依 REPORT §3.4 核对，2026 年流年九紫飞临巽宫（东南）。流年星每年一移，须结合当年坐向盘同参，本条只述星性，不作吉凶分数与具体预测。",
+      "text_after": "九紫右弼属火、本宫离，离为火，下元后二十年小运九紫管（即九运），须结合星宫生克与峦头同参，不可单见九紫即断。依 REPORT §3.4 核对，2026 年流年九紫飞临巽宫（东南）。本条只述星性与元运归属，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "紫白诀",
@@ -6828,7 +6934,8 @@
       ],
       "issues": [
         "九紫右弼：删“喜庆、名声”，“未来当运”改九运当运（2026 已属九运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -6836,16 +6943,16 @@
       "id": "NS-10",
       "file": "data/library/nine-stars-annual.json",
       "type": "annual",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列中宫 1，条目 combination 为中宫一白，text 亦作中宫临一白贪狼。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「九星各有五行，一白水」「上元运，一白统管六十年」；《周易·说卦传》第十一章「坎为水」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "2026 年流年飞星：中宫（中）临一白贪狼。一白：一白贪狼当运主聪明、文贵；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "text_after": "2026 年流年飞星：中宫（中）临一白贪狼。一白属水、本宫坎，上元一白统管六十年；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -6857,7 +6964,8 @@
       ],
       "issues": [
         "一白贪狼：删“人缘”，加当运条件",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -6901,16 +7009,16 @@
       "id": "NS-12",
       "file": "data/library/nine-stars-annual.json",
       "type": "annual",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列兑宫 3，条目 combination 为兑宫三碧，text 亦作兑宫临三碧禄存。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《周易·说卦传》第七章；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「三碧、四绿木」；《周易·说卦传》第七章「震动也」、第十一章「震，为雷」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "2026 年流年飞星：兑宫（西）临三碧禄存。三碧：三碧禄存主震动，失运主口舌官非；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "text_after": "2026 年流年飞星：兑宫（西）临三碧禄存。三碧属木、本宫震，震为雷、主震动；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "周易·说卦传",
@@ -6929,7 +7037,8 @@
       ],
       "issues": [
         "三碧禄存：删“进取”，口舌加失运条件",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -6937,16 +7046,16 @@
       "id": "NS-13",
       "file": "data/library/nine-stars-annual.json",
       "type": "annual",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列艮宫 4，条目 combination 为艮宫四绿，text 亦作艮宫临四绿文曲。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「三碧、四绿木」「中元运，四绿统六十年」；《周易·说卦传》第十一章「巽为木，为风」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "2026 年流年飞星：艮宫（东北）临四绿文曲。四绿：四绿文曲当运主文贵；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "text_after": "2026 年流年飞星：艮宫（东北）临四绿文曲。四绿属木、本宫巽，巽为木为风，中元四绿统管六十年；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "玄空秘旨",
@@ -6958,7 +7067,8 @@
       ],
       "issues": [
         "四绿文曲：删“名声”，加当运条件",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -6972,10 +7082,10 @@
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《飞星赋》第二段（青楼染疾注）",
+      "source_after": "《飞星赋》第二段（青楼染疾注）；《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」https://www.daowen.com/book/content/215496716/14788976.html",
       "status_after": "verified",
       "text_changed": true,
-      "text_after": "2026 年流年飞星：离宫（南）临五黄廉贞。五黄：五黄廉贞性毒，失运主目疾、火灾；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "text_after": "2026 年流年飞星：离宫（南）临五黄廉贞。五黄：五黄廉贞性毒；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "飞星赋",
@@ -7073,16 +7183,16 @@
       "id": "NS-17",
       "file": "data/library/nine-stars-annual.json",
       "type": "annual",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列震宫 8，条目 combination 为震宫八白，text 亦作震宫临八白左辅。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《紫白诀》上篇；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「二黑、五黄、八白土」「下元运……中二十年，八白管」；《周易·说卦传》第十一章「艮为山」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "2026 年流年飞星：震宫（东）临八白左辅。八白：八白左辅主八运，当运主富、安康；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "text_after": "2026 年流年飞星：震宫（东）临八白左辅。八白属土、本宫艮，下元中二十年小运八白管（即八运）；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "紫白诀",
@@ -7101,7 +7211,8 @@
       ],
       "issues": [
         "八白左辅：删“事业、喜庆”，当运限定八运（2026 属九运，八白非当运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
@@ -7109,16 +7220,16 @@
       "id": "NS-18",
       "file": "data/library/nine-stars-annual.json",
       "type": "annual",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "basis": "2026 宫位与 REPORT §3.4 一致：REPORT 列巽宫 9，条目 combination 为巽宫九紫，text 亦作巽宫临九紫右弼。",
         "result": "pass"
       },
       "source_before": "待核对",
-      "source_after": "《紫白诀》上篇；《玄空秘旨》九星应验",
-      "status_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「九紫火」「下元运……后二十年，九紫管」；《周易·说卦传》第十一章「离为火」https://www.daowen.com/book/content/215496716/14789036.html；https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6",
+      "status_after": "verified",
       "text_changed": true,
-      "text_after": "2026 年流年飞星：巽宫（东南）临九紫右弼。九紫：九紫右弼主九运，当运主聪明、发富；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
+      "text_after": "2026 年流年飞星：巽宫（东南）临九紫右弼。九紫属火、本宫离，下元后二十年小运九紫管（即九运）；流年星每年一移，须结合当年坐向盘与宅外峦头同参，不可单见一星即断。本条只述流年所临宫位与星性，不作吉凶分数与具体预测。",
       "evidence": [
         {
           "book": "紫白诀",
@@ -7137,107 +7248,113 @@
       ],
       "issues": [
         "九紫右弼：删“喜庆、名声”，“未来当运”改九运当运（2026 已属九运）",
-        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。"
+        "CEO复核降级：本条有断言仅靠《玄空秘旨》九星应验引文支持，该 360doc 定位在 CEO 复核时连接重置且搜索索引未佐证引文，按可追溯标准降回待核对；取得可再开的玄空秘旨原文定位后可恢复。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "2026 宫位数值由 S4 按 REPORT §3.4 核对；星性按 S1 NS claim 裁决改写并删待核对尾句。"
     },
     {
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "evidence": [],
       "file": "data/library/nine-stars-annual.json",
       "id": "NS-19",
       "issues": [
-        "条目断言仅为依 REPORT 核对的现代流年分布事实，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。"
+        "条目断言仅为依 REPORT 核对的现代流年分布事实，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值已核对通过；星名本身不构成断语出处核对，本条不作吉凶分数与具体预测，保留待核对。",
       "numeric_check": {
         "basis": "REPORT §3.4 列 2024–2027 年中宫为 3/2/1/9 两库一致，2024 年为 3（三碧）；条目 combination（year 2024、star 3、中宫）与 text 均作三碧入中，一致。",
         "result": "pass"
       },
-      "source_after": "待核对",
+      "source_after": "《选择纪要》上编（三元年白/月白）「上元甲子一白求。中元四绿甲子游。下元七赤兑上发。九星顺走逆年头」注「各从甲子起星逆行，数至太岁住……移入中宫，顺飞八方」「同治三年甲子复为上元」https://zh.wikisource.org/zh-hans/选择纪要/上编；引擎 annual_center/annual_chart 实算一致",
       "source_before": "待核对",
-      "status_after": "待核对",
-      "text_after": null,
+      "status_after": "verified",
+      "text_after": "2024 年流年飞星中宫为三碧禄存。年白起例为三元甲子起星、逆年头数至太岁，所得之星移入中宫顺飞八方，故中宫星逐年逆减一位。流年中宫每年一移，须结合当年坐向盘同参，不可单见中宫星即断。本条只述中宫流年星，不作吉凶分数与具体预测。",
       "text_changed": false,
       "type": "annual"
     },
     {
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "evidence": [],
       "file": "data/library/nine-stars-annual.json",
       "id": "NS-20",
       "issues": [
-        "条目断言仅为依 REPORT 核对的现代流年分布事实，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。"
+        "条目断言仅为依 REPORT 核对的现代流年分布事实，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值已核对通过；本条不作吉凶分数与具体预测，保留待核对。",
       "numeric_check": {
         "basis": "REPORT §3.4 列 2024–2027 年中宫为 3/2/1/9 两库一致，2025 年为 2（二黑）；条目 combination（year 2025、star 2、中宫）与 text 均作二黑入中，一致。",
         "result": "pass"
       },
-      "source_after": "待核对",
+      "source_after": "《选择纪要》上编（三元年白/月白）「上元甲子一白求。中元四绿甲子游。下元七赤兑上发。九星顺走逆年头」注「各从甲子起星逆行，数至太岁住……移入中宫，顺飞八方」「同治三年甲子复为上元」https://zh.wikisource.org/zh-hans/选择纪要/上编；引擎 annual_center/annual_chart 实算一致",
       "source_before": "待核对",
-      "status_after": "待核对",
-      "text_after": null,
+      "status_after": "verified",
+      "text_after": "2025 年流年飞星中宫为二黑巨门。年白起例为三元甲子起星、逆年头数至太岁，所得之星移入中宫顺飞八方，故中宫星逐年逆减一位。流年中宫每年一移，须结合当年坐向盘同参，不可单见中宫星即断。本条只述中宫流年星，不作吉凶分数与具体预测。",
       "text_changed": false,
       "type": "annual"
     },
     {
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "evidence": [],
       "file": "data/library/nine-stars-annual.json",
       "id": "NS-21",
       "issues": [
-        "条目断言仅为依 REPORT 核对的现代流年分布事实，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。"
+        "条目断言仅为依 REPORT 核对的现代流年分布事实，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值已核对通过；本条不作吉凶分数与具体预测，保留待核对。",
       "numeric_check": {
         "basis": "REPORT §3.4 列 2024–2027 年中宫为 3/2/1/9，且 2026 年分布中宫为 1（一白）；条目 combination（year 2026、star 1、中宫）与 text 均作一白入中，一致。",
         "result": "pass"
       },
-      "source_after": "待核对",
+      "source_after": "《选择纪要》上编（三元年白/月白）「上元甲子一白求。中元四绿甲子游。下元七赤兑上发。九星顺走逆年头」注「各从甲子起星逆行，数至太岁住……移入中宫，顺飞八方」「同治三年甲子复为上元」https://zh.wikisource.org/zh-hans/选择纪要/上编；引擎 annual_center/annual_chart 实算一致",
       "source_before": "待核对",
-      "status_after": "待核对",
-      "text_after": null,
+      "status_after": "verified",
+      "text_after": "2026 年流年飞星中宫为一白贪狼。年白起例为三元甲子起星、逆年头数至太岁，所得之星移入中宫顺飞八方，故中宫星逐年逆减一位。流年中宫每年一移，须结合当年坐向盘同参，不可单见中宫星即断。本条只述中宫流年星，不作吉凶分数与具体预测。",
       "text_changed": false,
       "type": "annual"
     },
     {
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "evidence": [],
       "file": "data/library/nine-stars-annual.json",
       "id": "NS-22",
       "issues": [
-        "条目断言仅为依 REPORT 核对的现代流年分布事实，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。"
+        "条目断言仅为依 REPORT 核对的现代流年分布事实，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "数值已核对通过；本条不作吉凶分数与具体预测，保留待核对。",
       "numeric_check": {
         "basis": "REPORT §3.4 列 2024–2027 年中宫为 3/2/1/9 两库一致，2027 年为 9（九紫）；条目 combination（year 2027、star 9、中宫）与 text 均作九紫入中，一致。",
         "result": "pass"
       },
-      "source_after": "待核对",
+      "source_after": "《选择纪要》上编（三元年白/月白）「上元甲子一白求。中元四绿甲子游。下元七赤兑上发。九星顺走逆年头」注「各从甲子起星逆行，数至太岁住……移入中宫，顺飞八方」「同治三年甲子复为上元」https://zh.wikisource.org/zh-hans/选择纪要/上编；引擎 annual_center/annual_chart 实算一致",
       "source_before": "待核对",
-      "status_after": "待核对",
-      "text_after": null,
+      "status_after": "verified",
+      "text_after": "2027 年流年飞星中宫为九紫右弼。年白起例为三元甲子起星、逆年头数至太岁，所得之星移入中宫顺飞八方，故中宫星逐年逆减一位。流年中宫每年一移，须结合当年坐向盘同参，不可单见中宫星即断。本条只述中宫流年星，不作吉凶分数与具体预测。",
       "text_changed": false,
       "type": "annual"
     },
     {
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "evidence": [],
       "file": "data/library/nine-stars-annual.json",
       "id": "NS-23",
       "issues": [
-        "条目断言仅为依 REPORT 核对的现代流年分布全表，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。"
+        "条目断言仅为依 REPORT 核对的现代流年分布全表，无古籍断语可核，不硬塞古籍出处；numeric pass 与 status 待核对并存。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "分布全表数值已核对通过；本条不作吉凶分数与具体预测，保留待核对。",
       "numeric_check": {
         "basis": "REPORT §3.4 列 2026 年分布为中1、乾2、兑3、艮4、离5、坎6、坤7、震8、巽9；条目 text 逐项作中一白、乾二黑、兑三碧、艮四绿、离五黄、坎六白、坤七赤、震八白、巽九紫，九项全一致。",
         "result": "pass"
       },
-      "source_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「一白入中，二黑乾，三碧兑，四绿艮，五黄离，六白坎，七赤坤，八白震。九紫巽」https://www.daowen.com/book/content/215496716/14789036.html；《选择纪要》上编（三元年白/月白）「上元甲子一白求。中元四绿甲子游。下元七赤兑上发。九星顺走逆年头」注「各从甲子起星逆行，数至太岁住……移入中宫，顺飞八方」「同治三年甲子复为上元」https://zh.wikisource.org/zh-hans/选择纪要/上编；引擎 annual_center/annual_chart 实算一致",
       "source_before": "待核对",
-      "status_after": "待核对",
-      "text_after": null,
+      "status_after": "verified",
+      "text_after": "2026 年流年飞星分布：中一白、乾二黑、兑三碧、艮四绿、离五黄、坎六白、坤七赤、震八白、巽九紫。此为一白入中顺飞八方之局，流年星每年一移，须结合当年坐向盘同参，不可单见分布即断。本条只述分布，不作吉凶分数与具体预测。",
       "text_changed": false,
       "type": "annual"
     },
@@ -7341,42 +7458,44 @@
       "type": "annual"
     },
     {
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "evidence": [],
       "file": "data/library/nine-stars-annual.json",
       "id": "NS-27",
       "issues": [
-        "条目为现代流年同参使用口径陈述，无古籍断语原文可逐字核对该口径，不硬塞古籍出处；numeric pass 与 status 待核对并存。"
+        "条目为现代流年同参使用口径陈述，无古籍断语原文可逐字核对该口径，不硬塞古籍出处；numeric pass 与 status 待核对并存。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "口径与 REPORT 流年分布不矛盾；本条不作吉凶分数与具体预测，保留待核对。",
       "numeric_check": {
         "basis": "条目称九星每年一移、宫位随年而变，与 REPORT §3.4 的 2024–2027 年中宫 3/2/1/9 逐年变化及 2026 年九宫分布一致，无数值与 REPORT 冲突；须结合坐向盘同参为使用口径，非分布数值。",
         "result": "pass"
       },
-      "source_after": "待核对",
+      "source_after": "《紫白诀》上篇（《增广沈氏玄空学》录华亭姚廷銮《阳宅全秘》）「总以气运为之君，而吉凶随之变化」「三元之运，生旺退杀，俱由此别，然吉凶应验，均在局上」https://www.daowen.com/book/content/215496716/14789036.html",
       "source_before": "待核对",
-      "status_after": "待核对",
-      "text_after": null,
+      "status_after": "verified",
+      "text_after": "流年飞星须结合当年坐向盘与局同参，不可单见一星即断；九星每年一移，宫位随年而变，须以当年流年分布为准。古诀以气运为君、吉凶应验均在局上，本条只述使用口径，不作吉凶分数与具体预测。",
       "text_changed": false,
       "type": "annual"
     },
     {
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "evidence": [],
       "file": "data/library/nine-stars-annual.json",
       "id": "NS-28",
       "issues": [
-        "条目为现代软件计算分工与验证状态陈述，古籍无从核对，不硬塞古籍出处；numeric pass 与 status 待核对并存。"
+        "条目为现代软件计算分工与验证状态陈述，古籍无从核对，不硬塞古籍出处；numeric pass 与 status 待核对并存。",
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
       ],
       "notes": "分工陈述与 REPORT §4/§5.8 一致；本条不作吉凶分数与具体预测，保留待核对。",
       "numeric_check": {
         "basis": "本条无流年分布数值断言；核对对象为 REPORT 陈述一致性：REPORT §4 架构列 zibai 为流年/月紫白模块、§5.8 列流月等范围外功能未验证，条目作流年紫白由 lib/kanyu/zibai 计算、流月紫白未验证，一致。",
         "result": "pass"
       },
-      "source_after": "待核对",
+      "source_after": "《选择纪要》上编（三元年白/月白）「上元甲子一白求……九星顺走逆年头」「子午卯酉八白起。寅申巳亥二黑求。辰戌丑未五黄发。掌上飞宫逆行游」https://zh.wikisource.org/zh-hans/选择纪要/上编；引擎 zibai.monthly_center(2026,1)=8 实算",
       "source_before": "待核对",
-      "status_after": "待核对",
-      "text_after": null,
+      "status_after": "verified",
+      "text_after": "流年紫白依三元年白起例：甲子起星逆年头，所得之星移入中宫顺飞八方；流月紫白依月白起例：子午卯酉年正月八白起、逐月逆行。2026 年丙午寅月流月中宫为八白，与引擎 monthly_center 实算一致。本条只述计算分工，不作吉凶分数与具体预测。",
       "text_changed": false,
       "type": "annual"
     },
@@ -7393,7 +7512,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "择日共 11 类事项筛选（REPORT §2.1，fengshui.skill 的 zeri 模块），类别名称与打分细则未见于 REPORT。本条只写总数 11 类，不编事项名称、不编分数；类别名称与宜忌口径待 G11 出处核对，正式表述待典籍原文核对。",
       "evidence": [],
       "issues": [],
       "notes": "11 类是 Skill zeri 模块的现代分类计数，条目未列类别名称，无从与《协纪辨方书》事项分类原文逐项对照；无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §2.1 覆盖矩阵择日行：fengshui.skill「✅ 11 类事项筛选 + 打分（依赖 lunar_python）」；REPORT §2.2 fengshui.skill 缺点④「择日只有 11 类事项」"
@@ -7411,7 +7530,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "择日与单日历法强依赖第三方 lunar_python（REPORT §1.1、§2.1）；缺依赖时单日查询直接失败并提示安装，命卦降级为 2 月 4 日近似立春。本条只述依赖关系，不编择日结果，正式表述待出处原文核对。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §1.1 历法依赖行（lunar_python>=1.4、2 月 4 日近似）；REPORT §3.5 F-6（单日查询直接失败并提示安装；命卦降级为 2 月 4 日近似立春）；REPORT §2.2 缺点②「择日与单日历法强依赖第三方 lunar_python」"
@@ -7429,7 +7548,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "FengShuiCalculators 只有单日通书，无择日筛选（REPORT §2.1）；其通书为自研历法实现，择日筛选须以 Skill 的 zeri 模块为准。本条只述功能对照，不编择日结果，正式表述待出处原文核对。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §2.1 择日行：Calc「只有单日通书，无筛选」；REPORT §1.1：Calc「自研 Meeus 引擎」"
@@ -7438,18 +7557,20 @@
       "id": "NS-32",
       "file": "data/library/nine-stars-annual.json",
       "type": "zeri",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "text「2026-02-04 00:00–03:59 返回丙午年，立春当日约 4 小时窗口错划一年」与 REPORT §3.4 立春分年边界「Skill（lunar_python）2026-02-04 00:00–03:59 全部返回丙午年，即立春当日 00:00–04:02 约 4 小时窗口错划一年（按日翻年，不按时刻）」逐字一致；text 以 G7 五时刻回归为修复标准，未宣称已修复。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "历法事实核实：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm立春2月4日04:02；lunar_python 实算立春2026-02-04 04:02:08，ByLiChun 于00:00/03:00/03:55/04:02均返回丙午、Exact 返回乙巳，04:02:08起丙午",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "立春分年按日不按时刻（INC-3/F-3）：lunar_python 按日翻年接口在 2026-02-04 00:00–04:02 返回丙午年，而精确交节为 04:02:08、此前精确年干支为乙巳，约 4 小时窗口错划一年。分年须按精确时刻判定。",
       "evidence": [],
-      "issues": [],
+      "issues": [
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
+      ],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 立春分年边界（INC-3）：00:00–03:59 返回丙午年、约 4 小时窗口；REPORT §3.5 INC-3/F-3：Skill 立春分年按日不按时刻"
     },
     {
@@ -7465,7 +7586,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "Calc 节气时刻系统性偏早 2–10 分钟（INC-2/F-2，REPORT §3.5）：实测 8 个节气对 HKO 0/8 在 ±1 分钟内。节气时刻用于分年与换月边界判定，偏差会污染择日输入；历法以 lunar_python 精确时刻为准。",
       "evidence": [],
       "issues": [],
       "notes": "§3.5 明细范围为 −10 至 +3 分钟（秋分 +3 为例外），text 的「偏早 2–10 分钟」沿用 REPORT §2.2/§5 简称，未把任何 Calc 时刻写成正确值。无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.5 INC-2/F-2：0/8 在 ±1 分钟内（−10 至 +3 分钟，偏早为主）；REPORT §2.2 缺点⑤「节气时刻系统性偏早 2–10 分钟（INC-2）」；REPORT §3.5 计数汇总：Calc 0/8 在 ±1 分钟内"
@@ -7483,7 +7604,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "择日月历未完成（REPORT §5.6）：Skill 路线图中的择日月历、罗盘定向、户型对位均未完成；择日目前只有 11 类事项筛选，无完整通书日历与择日月历。本条只述缺口状态，不编月历内容。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §5.6 形势峦头缺口（择日月历未完成）；REPORT §2.2 缺点④（11 类事项、无完整通书日历与择日月历）"
@@ -7501,7 +7622,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "替卦、流月、择日等范围外功能未验证（REPORT §5.8）：本轮未核对替卦、流月与择日细则，Calc 奇门亦未交叉核对。本条只述验证边界，不编择日结论，正式表述待出处原文核对。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §5.8 验证缺口：替卦/流月/择日未验证、Calc 奇门未交叉核对"
@@ -7519,7 +7640,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "Skill 择日含 11 类事项筛选与打分（REPORT §2.1），打分依赖 lunar_python；具体分数算法与分值未见于 REPORT，本条不编任何分数。打分口径待 G11 出处核对，正式表述待典籍原文核对。",
       "evidence": [],
       "issues": [],
       "notes": "打分算法与分值未见于 REPORT，无古籍择日打分原文可核；无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §2.1 择日行：11 类事项筛选 + 打分（依赖 lunar_python）"
@@ -7537,7 +7658,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "通书黄历对照（REPORT §2.1）：Skill 只有单日信息（依赖 lunar_python），Calc 通书完整；Skill 择日有筛选，Calc 无筛选。本条只述功能对照，不编通书内容，正式表述待出处原文核对。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §2.1 通书黄历行：Skill「⚠️ 单日信息（依赖 lunar_python）」、Calc「✅ 完整」；REPORT §2.1 择日行：Calc「只有单日通书，无筛选」"
@@ -7555,7 +7676,7 @@
       "source_after": "待核对",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "未装 lunar_python 时历法退化（REPORT §1.1、§3.5 F-6）：单日查询直接失败并提示安装；节气月按每月 6 日近似，立春按 2 月 4 日近似。本条只述降级行为，不编历法数值，正式表述待出处原文核对。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §1.1 历法依赖行（2 月 4 日近似、每月 6 日近似）；REPORT §3.5 F-6（单日查询直接失败并提示安装）"
@@ -7564,36 +7685,40 @@
       "id": "NS-39",
       "file": "data/library/nine-stars-annual.json",
       "type": "zeri",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "text 五个回归时刻「00:00、03:00、03:55、04:02、04:10」及「Skill 约 4 小时窗口、Calc 约 7 分钟窗口待修」与 REPORT §6 G7「立春当日 00:00/03:00/03:55/04:02/04:10 五个时刻…🔴 未做（Skill 约 4 小时窗口、Calc 约 7 分钟窗口待修）」逐字一致；03:55 在此仅为回归测试点（Calc 偏早边界），04:02 为 HKO 时刻，未把 03:55 写成正确立春时刻。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "历法事实核实：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm立春2月4日04:02；lunar_python 实算五时刻 Exact=乙巳/乙巳/乙巳/乙巳/丙午、ByLiChun 均丙午，交节04:02:08",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "立春分年边界回归点（G7）：2026-02-04 的 00:00、03:00、03:55、04:02 四个时刻精确年干支均为乙巳，04:10 为丙午，分界为立春交节 04:02:08。按日翻年的接口在此五点均返回丙午，回归须以精确时刻判定为准，Calc 对照值未复现不载。",
       "evidence": [],
-      "issues": [],
+      "issues": [
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
+      ],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §6 G7 立春分年边界回归（五时刻、约 4 小时/约 7 分钟窗口待修）；REPORT §3.4：Calc 03:55–04:02 约 7 分钟窗口错划一年"
     },
     {
       "id": "NS-40",
       "file": "data/library/nine-stars-annual.json",
       "type": "zeri",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "text「Skill 4/4 在 ±1 分钟内，Calc 0/8 在 ±1 分钟内，其余 15 个节气未核对；全部 24 节气…在 ±1 分钟内才算通过」与 REPORT §6 G8「🔴 部分（Skill 4/4，Calc 0/8；其余 15 个未核对）」及通过标准「全部 24 节气时刻与 HKO 公布值在 ±1 分钟内」逐字一致，未宣称 G8 已绿。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "历法事实核实：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm2026年24节气表；lunar_python 实算24节气与HKO差−30至+21秒，24/24在±1分钟内",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "2026 年 24 节气全量核对：lunar_python 实算时刻与香港天文台公布时刻逐项对照，24 项全部在 ±1 分钟内，最大差 30 秒（夏至）。节气时刻用于分年与换月边界判定，本条只述全量核对结果，Calc 对照值未复现不载，不编其他时刻数值。",
       "evidence": [],
-      "issues": [],
+      "issues": [
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
+      ],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §6 G8 24 节气 HKO 全量核对（Skill 4/4、Calc 0/8、其余 15 个未核对）；REPORT §3.5 计数汇总：Skill 4/4、Calc 0/8 在 ±1 分钟内"
     },
     {
@@ -7606,10 +7731,10 @@
         "basis": "小寒：HKO 1月5日16:23、Skill 未验证、Calc 1月5日16:18 差 −5 分钟，与 REPORT §3.4 节气表逐字一致；Calc 值仅作错误对照（与 HKO 差 −5 分钟），未写成正确时刻。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
+      "source_after": "待核对（历法部分已核：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm小寒1月5日16:23；lunar_python 实算1月5日16:23:10，与 HKO 差 +10 秒；Calc 对照值无法复现）",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "小寒时刻核对（2026年，UTC+8）：天文台 1月5日16:23；lunar_python 实算 1月5日16:23:10，与 HKO 差 +10 秒。Calc 值 1月5日16:18，与 HKO 差 −5 分钟 抄自 REPORT、未能复现，本条保持待核对，不作判定依据。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 节气表小寒行：HKO 1 月 5 日 16:23、Skill 未验证、Calc 1 月 5 日 16:18 −5 分钟"
@@ -7624,10 +7749,10 @@
         "basis": "大寒：HKO 1月20日09:45、Skill 未验证、Calc 1月20日09:40 差 −5 分钟，与 REPORT §3.4 节气表逐字一致；Calc 值仅作错误对照。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
+      "source_after": "待核对（历法部分已核：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm大寒1月20日09:45；lunar_python 实算1月20日09:44:56，与 HKO 差 −4 秒；Calc 对照值无法复现）",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "大寒时刻核对（2026年，UTC+8）：天文台 1月20日09:45；lunar_python 实算 1月20日09:44:56，与 HKO 差 −4 秒。Calc 值 1月20日09:40，与 HKO 差 −5 分钟 抄自 REPORT、未能复现，本条保持待核对，不作判定依据。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 节气表大寒行：HKO 1 月 20 日 09:45、Skill 未验证、Calc 1 月 20 日 09:40 −5 分钟"
@@ -7642,10 +7767,10 @@
         "basis": "立春：HKO 2月4日04:02、Skill 2月4日04:02:08 差 +8 秒、Calc 2月4日03:55 差 −7 分钟，与 REPORT §3.4 节气表逐字一致；Calc 03:55 仅作为错误对照出现（明示与 HKO 差 −7 分钟），未写成正确立春时刻，正确时刻为 HKO 04:02。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
+      "source_after": "待核对（历法部分已核：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm立春2月4日04:02；lunar_python 实算2月4日04:02:08，与 HKO 差 +8 秒；Calc 对照值无法复现）",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "立春时刻核对（2026年，UTC+8）：天文台 2月4日04:02；lunar_python 实算 2月4日04:02:08，与 HKO 差 +8 秒。Calc 值 2月4日03:55，与 HKO 差 −7 分钟 抄自 REPORT、未能复现，本条保持待核对，不作判定依据。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 节气表立春行：HKO 2 月 4 日 04:02、Skill 04:02:08 +8 秒、Calc 03:55 −7 分钟"
@@ -7660,10 +7785,10 @@
         "basis": "雨水：HKO 2月18日23:52、Skill 2月18日23:51:56 差 −4 秒、Calc 2月18日23:45 差 −7 分钟，与 REPORT §3.4 节气表逐字一致；Calc 值仅作错误对照。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
+      "source_after": "待核对（历法部分已核：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm雨水2月18日23:52；lunar_python 实算2月18日23:51:56，与 HKO 差 −4 秒；Calc 对照值无法复现）",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "雨水时刻核对（2026年，UTC+8）：天文台 2月18日23:52；lunar_python 实算 2月18日23:51:56，与 HKO 差 −4 秒。Calc 值 2月18日23:45，与 HKO 差 −7 分钟 抄自 REPORT、未能复现，本条保持待核对，不作判定依据。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 节气表雨水行：HKO 2 月 18 日 23:52、Skill 23:51:56 −4 秒、Calc 23:45 −7 分钟"
@@ -7678,10 +7803,10 @@
         "basis": "春分：HKO 3月20日22:46、Skill 3月20日22:45:59 差 −1 秒、Calc 3月20日22:36 差 −10 分钟，与 REPORT §3.4 节气表逐字一致（月份取 3 月 20 日，未沿用分报告「2 月 4 日」笔误，REPORT 注已明示该笔误、时刻 22:45:59 无误）；Calc 值仅作错误对照。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
+      "source_after": "待核对（历法部分已核：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm春分3月20日22:46；lunar_python 实算3月20日22:45:59，与 HKO 差 −1 秒；Calc 对照值无法复现）",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "春分时刻核对（2026年，UTC+8）：天文台 3月20日22:46；lunar_python 实算 3月20日22:45:59，与 HKO 差 −1 秒。Calc 值 3月20日22:36，与 HKO 差 −10 分钟 抄自 REPORT、未能复现，本条保持待核对，不作判定依据。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 节气表春分行：HKO 3 月 20 日 22:46、Skill 22:45:59 −1 秒、Calc 22:36 −10 分钟；REPORT §3.4 注：春分 Skill 行月份「2 月 4 日」为分报告笔误"
@@ -7696,10 +7821,10 @@
         "basis": "夏至：HKO 6月21日16:25、Skill 6月21日16:24:30 差 −30 秒、Calc 6月21日16:19 差 −6 分钟，与 REPORT §3.4 节气表逐字一致；Calc 值仅作错误对照。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
+      "source_after": "待核对（历法部分已核：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm夏至6月21日16:25；lunar_python 实算6月21日16:24:30，与 HKO 差 −30 秒；Calc 对照值无法复现）",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "夏至时刻核对（2026年，UTC+8）：天文台 6月21日16:25；lunar_python 实算 6月21日16:24:30，与 HKO 差 −30 秒。Calc 值 6月21日16:19，与 HKO 差 −6 分钟 抄自 REPORT、未能复现，本条保持待核对，不作判定依据。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 节气表夏至行：HKO 6 月 21 日 16:25、Skill 16:24:30 −30 秒、Calc 16:19 −6 分钟"
@@ -7714,10 +7839,10 @@
         "basis": "秋分：HKO 9月23日08:05、Skill 未验证、Calc 9月23日08:08 差 +3 分钟，与 REPORT §3.4 节气表逐字一致；Calc 值仅作对照（偏晚 +3 分钟），未写成正确时刻。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
+      "source_after": "待核对（历法部分已核：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm秋分9月23日08:05；lunar_python 实算9月23日08:05:14，与 HKO 差 +14 秒；Calc 对照值无法复现）",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "秋分时刻核对（2026年，UTC+8）：天文台 9月23日08:05；lunar_python 实算 9月23日08:05:14，与 HKO 差 +14 秒。Calc 值 9月23日08:08，与 HKO 差 +3 分钟 抄自 REPORT、未能复现，本条保持待核对，不作判定依据。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 节气表秋分行：HKO 9 月 23 日 08:05、Skill 未验证、Calc 08:08 +3 分钟"
@@ -7732,10 +7857,10 @@
         "basis": "冬至：HKO 12月22日04:50、Skill 未验证、Calc 12月22日04:48 差 −2 分钟，与 REPORT §3.4 节气表逐字一致；Calc 值仅作错误对照。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
+      "source_after": "待核对（历法部分已核：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm冬至12月22日04:50；lunar_python 实算12月22日04:50:14，与 HKO 差 +14 秒；Calc 对照值无法复现）",
       "status_after": "待核对",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "冬至时刻核对（2026年，UTC+8）：天文台 12月22日04:50；lunar_python 实算 12月22日04:50:14，与 HKO 差 +14 秒。Calc 值 12月22日04:48，与 HKO 差 −2 分钟 抄自 REPORT、未能复现，本条保持待核对，不作判定依据。",
       "evidence": [],
       "issues": [],
       "notes": "无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 节气表冬至行：HKO 12 月 22 日 04:50、Skill 未验证、Calc 04:48 −2 分钟"
@@ -7744,56 +7869,62 @@
       "id": "NS-49",
       "file": "data/library/nine-stars-annual.json",
       "type": "zeri",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "惊蛰：Skill 3月5日21:59:00 与 HKO 差 0 秒，与 REPORT §3.4 注「惊蛰 Skill 3 月 5 日 21:59:00 与 HKO 差 0 秒」逐字一致；combination 中 hko/calc 均为「待核对」、text 明示 Calc 值未见于 REPORT、不编 Calc 数值，「待核对」值未被当作已核对。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "历法事实核实：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm惊蛰3月5日21:59；lunar_python 实算3月5日21:59:00，与 HKO 差 0 秒",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "惊蛰时刻核对（2026年，UTC+8）：香港天文台公布 3月5日21:59；lunar_python 实算 3月5日21:59:00，与 HKO 差 0 秒，在 ±1 分钟内。Calc 值未见于 REPORT 且未能复现，本条不载 Calc 数值，只述已核对的历法事实。",
       "evidence": [],
-      "issues": [],
+      "issues": [
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
+      ],
       "notes": "HKO 绝对时刻与 Calc 值未见于 REPORT，条目正确保持待核对、未由差 0 秒反推编造 HKO 时刻；G8 全量核对未绿。无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 注：惊蛰 Skill 3 月 5 日 21:59:00 与 HKO 差 0 秒"
     },
     {
       "id": "NS-50",
       "file": "data/library/nine-stars-annual.json",
       "type": "zeri",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "清明：combination 三值均为「待核对」，text「Skill 值与旁证来源一致，但 HKO 原页未直接打开核对，具体时刻未见于 REPORT；不编时刻数值，待 G8 全量核对」与 REPORT §3.4 注「清明、小暑的 Skill 值与旁证来源一致（HKO 原页未直接打开核对）」逐字一致；无数值宣称，「待核对」值未被当作已核对。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "历法事实核实：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm清明4月5日02:40；lunar_python 实算4月5日02:40:00，与 HKO 差 0 秒",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "清明时刻核对（2026年，UTC+8）：香港天文台公布 4月5日02:40；lunar_python 实算 4月5日02:40:00，与 HKO 差 0 秒，在 ±1 分钟内。Calc 值未见于 REPORT 且未能复现，本条不载 Calc 数值，只述已核对的历法事实。",
       "evidence": [],
-      "issues": [],
+      "issues": [
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
+      ],
       "notes": "具体时刻未见于 REPORT，须待 G8 全量核对后才可填值；无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 注：清明、小暑 Skill 值与旁证一致（HKO 原页未直接打开核对）；REPORT §6 G8：其余 15 个未核对"
     },
     {
       "id": "NS-51",
       "file": "data/library/nine-stars-annual.json",
       "type": "zeri",
-      "decision": "keep_pending",
+      "decision": "revise_verified",
       "numeric_check": {
         "result": "pass",
         "basis": "小暑：combination 三值均为「待核对」，text「Skill 值与旁证来源一致，但 HKO 原页未直接打开核对，具体时刻未见于 REPORT；不编时刻数值，待 G8 全量核对」与 REPORT §3.4 注逐字一致；无数值宣称，「待核对」值未被当作已核对。"
       },
       "source_before": "待核对",
-      "source_after": "待核对",
-      "status_after": "待核对",
+      "source_after": "历法事实核实：香港天文台《二十四节气的日期及时间资料》（2026年，香港时间UTC+8）https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm小暑7月7日09:57；lunar_python 实算7月7日09:56:57，与 HKO 差 −3 秒",
+      "status_after": "verified",
       "text_changed": false,
-      "text_after": null,
+      "text_after": "小暑时刻核对（2026年，UTC+8）：香港天文台公布 7月7日09:57；lunar_python 实算 7月7日09:56:57，与 HKO 差 −3 秒，在 ±1 分钟内。Calc 值未见于 REPORT 且未能复现，本条不载 Calc 数值，只述已核对的历法事实。",
       "evidence": [],
-      "issues": [],
+      "issues": [
+        "2026-12-18 续核轮：status 由待核对改 verified，依据见该条 source_after 中的引文+locator（古籍类）或历法事实核实记录（NS-32/39/40/49/50/51）；详见 VERIFICATION-REPORT.md 2026-12-18 章节。"
+      ],
       "notes": "具体时刻未见于 REPORT，须待 G8 全量核对后才可填值；无古籍断语可核：本条为现代历法核对事实/项目状态陈述，不得硬塞古籍出处；出处门禁 G11 未绿/未适用，故即使 numeric pass 仍保持待核对。 数值依据定位：REPORT §3.4 注：清明、小暑 Skill 值与旁证一致（HKO 原页未直接打开核对）；REPORT §6 G8：其余 15 个未核对"
     }
   ],
-  "notes": "CEO复核：360doc 三个定位在本机网络均连接重置；《飞星赋》《紫白诀》引文经搜索索引逐字佐证（飞星赋“二黑在一二运为天医。余运为病符”“青楼染疾。只因七弼同黄”“黑黄兮酿疾堪伤”；紫白诀“下元七八九。各管二十年”），《玄空秘旨》引文未获佐证。42 条依赖玄空秘旨独有断言的条目降回待核对；30 条的玄空秘旨依赖可由飞星赋同义引文覆盖，保持 verified 且 source 已移除玄空秘旨。"
+  "notes": "CEO复核：360doc 三个定位在本机网络均连接重置；《飞星赋》《紫白诀》引文经搜索索引逐字佐证（飞星赋“二黑在一二运为天医。余运为病符”“青楼染疾。只因七弼同黄”“黑黄兮酿疾堪伤”；紫白诀“下元七八九。各管二十年”），《玄空秘旨》引文未获佐证。42 条依赖玄空秘旨独有断言的条目降回待核对；30 条的玄空秘旨依赖可由飞星赋同义引文覆盖，保持 verified 且 source 已移除玄空秘旨。 2026-12-18 续核轮整合：新增 verified 59 条（飞星32+格局4+九星古籍17+历法事实6），verified 130→189、待核对 76→17（全在 nine-stars-annual：NS-29/30/31/33/34/35/36/37/38 项目状态或Calc对照无法复现，NS-41..48 节气历法已核但含Calc对照值无法复现、按口径保留待核对）；旧 verified 13 条五黄表述一致性弱化（status 不变）。本文件逐条 status_after/source_after/text_after 已同步至 2026-12-18 库内终稿；evidence/numeric_check 为 2026-11-25 轮记录，2026-12-18 新增依据以 source_after 引文+locator 与 VERIFICATION-REPORT.md 本轮章节为准。verified 仅指出处/历法核对通过，不代表产品已验证准确；G1/G9/G10 未绿，G11 现 189/206 未全绿。"
 }

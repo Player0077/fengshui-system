@@ -10,7 +10,7 @@
  *  - data/presets.json         A1/A2/A3 预置算例期望值（REPORT §3.2 三表）
  *  - data/library/*.json       data/library/ 四个断语 JSON 的逐字节副本
  *                              （来源：~/workspace/fengshui-system-staging/data/library/；
- *                               共 206 条，verified 130 / 待核对 76，本层不改其内容）
+ *                               共 206 条，verified 189 / 待核对 17（2026-12-18），本层不改其内容）
  * 断语匹配规则（以 combination 为准，不现编断语）：
  *  - flying_star：combination.mountain_star == 山星 且 facing_star == 向星
  *  - pattern：combination.pattern 与引擎格局名对应（见 matchPatterns 的映射注）；

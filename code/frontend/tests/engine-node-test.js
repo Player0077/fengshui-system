@@ -14,7 +14,7 @@
  *  3. 回归：216 盘全扫有效性、山星五入中 24 组顺逆、替卦抛错、命卦 4 例、
  *     流年 2024–2027、立春秒级边界、节气月、度数→山、九宫北上/南上序。
  *  4. 数据：data/library/ 前端副本与 ../../data/library/ 原件内容一致，
- *     计数 206 / verified 130 / 待核对 76 不变；罗盘 24 山中心度/宫位核查。
+ *     计数 206 / verified 189 / 待核对 17（2026-12-18 续核轮）；罗盘 24 山中心度/宫位核查。
  * 退出码：全部通过 0，任一失败 1。
  *
  * 节气表复核：js/engine.js 内嵌节气表由 Python 引擎 almanac.solar_terms
@@ -203,7 +203,7 @@ for (const n of libNames) {
   pending += d.entries.filter((e) => e.status === '待核对').length;
 }
 check('前端断语副本与 data/library/ 原件逐字节一致', copiesOk);
-check('断语计数 206 / verified 130 / 待核对 76', total === 206 && verified === 130 && pending === 76,
+check('断语计数 206 / verified 189 / 待核对 17', total === 206 && verified === 189 && pending === 17,
   '实际 ' + total + '/' + verified + '/' + pending);
 const mtns = engine.mountains24();
 let compassOk = mtns.length === 24;

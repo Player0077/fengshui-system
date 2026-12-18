@@ -301,7 +301,7 @@ test.describe('形势峦头', () => {
 
   /* 地图采样：Leaflet CDN 在测试环境可能被拦，用 route 拦截 CDN 返回本地 stub
    * （只实现 js/map.js 用到的 L.map / tileLayer / circleMarker 最小面），
-   * 瓦片请求直接 abort；OpenTopoData 用 route 返回固定高程（100 + 序号，中心点 112）。 */
+   * 瓦片请求直接 abort；OpenTopoData 用 route 返回固定高程（100 + 序号；9×9=81 点，中心序号 40 → 140，最高 180，最低 100，高差 80）。 */
   const LEAFLET_STUB = `
 window.L = {
   map: function (id) {
@@ -372,14 +372,16 @@ window.__terrainStubTileError = function () {
     await page.evaluate(() => window.__terrainStubClick(40.04, 116.21));
     await expect(page.locator('#terrain-coords')).toContainText('40.040000');
     await expect(page.locator('#terrain-coords')).toContainText('116.210000');
-    await expect(page.locator('#terrain-elevation')).toContainText('112.0');
-    await expect(page.locator('#terrain-stats')).toContainText('最高 124.0');
+    await expect(page.locator('#terrain-elevation')).toContainText('140.0 米');
+    await expect(page.locator('#terrain-stats')).toContainText('最高 180.0');
     await expect(page.locator('#terrain-stats')).toContainText('最低 100.0');
-    await expect(page.locator('#terrain-stats')).toContainText('高差 24.0');
+    await expect(page.locator('#terrain-stats')).toContainText('高差 80.0');
+    await expect(page.locator('#terrain-stats')).toContainText('平均 140.0');
     await expect(page.locator('#terrain-heatmap')).toBeVisible();
     await expect(page.locator('#terrain-heatmap')).toHaveAttribute('data-rendered', 'true');
     await expect(page.locator('#terrain-profile')).toHaveAttribute('data-rendered', 'true');
-    await expect(page.locator('#terrain-basis-ridge')).toContainText('112.0');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('周边最高 180.0 米');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('高差 80.0 米');
     await expect(page.locator('#terrain-conclusion-ridge')).toContainText('疑似，须人工复核');
     await expect(page.locator('#terrain-basis-jiexue')).toContainText('结穴须人工复核');
     await page.evaluate(() => window.__terrainStubClick(40.05, 116.22));
@@ -421,8 +423,9 @@ window.__terrainStubTileError = function () {
     await page.locator('#terrain-lat').fill('40.040000');
     await page.locator('#terrain-lng').fill('116.210000');
     await page.getByRole('button', { name: '定位查看地形' }).click();
-    await expect(page.locator('#terrain-elevation')).toContainText('112.0');
-    await expect(page.locator('#terrain-basis-ridge')).toContainText('112.0');
+    await expect(page.locator('#terrain-elevation')).toContainText('140.0 米');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('周边最高 180.0 米');
+    await expect(page.locator('#terrain-basis-ridge')).toContainText('高差 80.0 米');
   });
 });
 

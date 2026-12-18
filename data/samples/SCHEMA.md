@@ -172,3 +172,7 @@
 verified 仅指该条断语出处原文核对通过，不代表产品已验证准确；G9 命卦外部对照、G1 许可证澄清仍未绿，
 G11 全量出处未满。逐条判定与证据定位见 `../library/verification-results.json` 与 `../library/VERIFICATION-REPORT.md`。
 样本 10 条 status 未改（仍为 `sample`）。
+
+## 续核轮记录（2026-12-18）
+
+新增 verified 59 条（飞星 32 + 格局 4 + 九星古籍 17 + 历法事实 6），现 189 条 verified、17 条待核对（G11 现 189/206，未全绿）；字段定义不变。详见 `../library/VERIFICATION-REPORT.md` 2026-12-18 章节。

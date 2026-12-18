@@ -11,7 +11,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-se
 button,input,select{font-family:var(--font-sans)}
 h1,h2,h3{font-family:var(--font-serif);line-height:var(--line-height-heading)}
 h1{font-size:var(--font-size-h1);margin:8px 0}h2{font-size:var(--font-size-h2);margin:0 0 8px}h3{font-size:var(--font-size-h3);margin:0 0 6px}
-p{margin:6px 0}.small{font-size:var(--font-size-small);color:var(--ink-soft)}.caption{font-size:var(--font-size-caption);color:var(--ink-soft)}
+p{margin:6px 0}.small{font-size:var(--font-size-small);color:var(--ink-soft);overflow-wrap:anywhere}.caption{font-size:var(--font-size-caption);color:var(--ink-soft)}
 a{color:var(--cinnabar)}
 :focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
 button{font-size:var(--font-size-base);cursor:pointer;min-height:44px}
@@ -82,7 +82,14 @@ th{background:var(--tint-gold)}
 #terrain-map{height:360px;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:var(--card)}
 #terrain-map .leaflet-container{font-family:var(--font-sans)}
 .terrain-canvas{max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--on-light)}
-#terrain-heatmap{width:250px}
+#terrain-heatmap{width:270px}
+.terrain-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.terrain-analysis-list{margin:6px 0;padding-left:20px}
+.terrain-analysis-list li{margin:6px 0}
+.terrain-sectors-table{table-layout:fixed;margin:8px 0}
+.terrain-sectors-table th,.terrain-sectors-table td{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#terrain-copy-status{align-self:center}
+@media(max-width:639px){.terrain-controls{grid-template-columns:1fr}}
 .check-row{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .check-row label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0}
 .check-row input{width:20px;height:20px;accent-color:var(--cinnabar);flex:none}

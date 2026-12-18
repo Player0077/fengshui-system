@@ -5,7 +5,7 @@
 > 断语由 `data/library/` 四文件前端副本按 combination 匹配；A1/A2/A3 自检面板在仓库前端。
 > 地图页已补 OpenStreetMap 底图 + OpenTopoData 高程采样（免 key）。
 > 门禁未全绿——G4/G5/G7/G8 已绿、G6 已裁决（Skill 对、Calc 错），
-> G1（Calc 许可证）、G9（命卦外部对照）、G10（罗盘接入验证）、G11（出处 130/206）仍未全绿，
+> G1（Calc 许可证）、G9（命卦外部对照）、G10（罗盘接入验证）、G11（出处 189/206，2026-12-18）仍未全绿，
 > 不得对外宣称“已验证准确”。支付未接，价格 `[价格待定]`。
 
 ## 规范来源
@@ -85,11 +85,11 @@ npm install          # 只装 playwright-core（用本机已缓存的 Chromium�
 npm test             # 启动本地静态服务 + 跑 E2E 冒烟
 ```
 
-本轮结果（2026-11-26）：Node 对照 PASS 35 / FAIL 0；Playwright E2E 28 passed。详见 `TEST-REPORT.md`。
+本轮结果（2026-12-18 复测）：Node 对照 PASS 35 / FAIL 0；Playwright E2E 28 passed（首跑窄屏溢出系新 source 长 URL 不可断行，已修 `.small{overflow-wrap:anywhere}`）。详见 `TEST-REPORT.md` 与 `../../data/library/VERIFICATION-REPORT.md` 2026-12-18 章节。
 
 ## 已知未做（按原型留档）
 
 - P2-2：形势页 MODULE_PLAN §3.3 方位关注点未随切换器联动进 9 项文案。
 - 支付未接通（价格 [价格待定]）；HTTP 后端未接（前端用 JS 引擎本地计算）。
-- 门禁未全绿：G1、G9、G10、G11 仍未全绿（G11 为 130 verified / 76 待核对），不得宣称已验证准确。
+- 门禁未全绿：G1、G9、G10、G11 仍未全绿（G11 为 189 verified / 17 待核对，2026-12-18），不得宣称已验证准确。
 - 形势页理气上下文仍为 A1/A3 演示盘切换，不随自定义盘联动；地图采样结论一律待人工复核。

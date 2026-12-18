@@ -224,7 +224,7 @@
 <div class="card"><p class="small">断语来自断语库匹配；待核对条目带「待核对」标记</p><h2>免费区</h2><p id="report-summary"></p>
 <h3>格局断语</h3><div id="report-patterns"></div>
 <h3>逐宫解读</h3><div id="report-palaces"></div></div>
-<div class="card"><h2>吉凶与建议</h2><p>本页只展示断语库匹配条目，不作吉凶分数与具体建议；断语出处核查 G11 未全绿（130 verified / 76 待核对）。</p></div>
+<div class="card"><h2>吉凶与建议</h2><p>本页只展示断语库匹配条目，不作吉凶分数与具体建议；断语出处核查 G11 未全绿（189 verified / 17 待核对，2026-12-18）。</p></div>
 <div class="card"><p class="small">UI 展示 · 不实现支付</p><h2>解锁完整解读</h2>
 <p>一次付费解锁一盘</p>
 <p>[价格待定]</p>
@@ -238,8 +238,8 @@
 <section class="page" id="page-terrain" aria-labelledby="h-ter">
 <a class="backlink" href="#/home">‹ 返回总览</a>
 <h1 id="h-ter">形势峦头</h1>
-<p class="demo">地图与高程为真实接口采样（OpenStreetMap 底图 / OpenTopoData 高程）；峦头结论一律待人工复核。</p>
-<div class="warn">30 米级高程采样只看大势、看不了小区级结穴；本页不自动判定龙脉吉凶。核查清单「依据」栏为落点采样实测值，「结论」一律待人工复核，不编造具体山水事实。</div>
+<p class="demo">个人使用工具：点击地图标记地点，自动分析周边高度、地形与山脉形势。地图与高程为真实接口采样（OpenStreetMap 底图 / OpenTopoData SRTM 30m 级高程）；峦头结论一律待人工复核。</p>
+<div class="warn">高程为 SRTM 30m 级地表模型值（非实测地面高程），只看大势、看不了小区级结穴；本页不自动判定龙脉吉凶，龙脉只标「疑似，须人工复核」。核查清单「依据」栏为标记点采样实测值，「结论」一律待人工复核，不编造具体山水事实。</div>
 <div class="card"><h2>当前演示盘</h2>
 <div class="seg" role="group" aria-label="演示盘切换器" id="terrain-seg"><!-- 由数据层渲染（仅 A1 / A3，不含 A2） --></div>
 <p id="terrain-ctx-title"><strong>当前演示盘：A1 · 八运坐子向午</strong></p>
@@ -253,22 +253,32 @@
 <input type="text" id="terrain-lat" placeholder="例如 40.040000" inputmode="decimal" autocomplete="off">
 <label for="terrain-lng">经度</label>
 <input type="text" id="terrain-lng" placeholder="例如 116.210000" inputmode="decimal" autocomplete="off">
-<div class="btnrow"><button type="button" class="btn" id="btn-terrain-locate">定位查看地形</button></div>
-<p class="small">点击地图落点，或填写经纬度后点「定位查看地形」；地址栏不发送、不转坐标。</p></div>
-<div class="card"><h2>地图与高程采样</h2>
-<div id="terrain-map" role="application" aria-label="地图：点击落点采样高程"></div>
+<div class="terrain-controls">
+<div><label for="terrain-radius">分析半径</label>
+<select id="terrain-radius"><option value="1000">1km</option><option value="3000" selected>3km</option><option value="5000">5km</option></select></div>
+<div><label for="terrain-sitting">坐向（四象口径）</label>
+<select id="terrain-sitting"><option value="0" selected>坐北向南（默认）</option><option value="45">坐东北向西南</option><option value="90">坐东向西</option><option value="135">坐东南向西北</option><option value="180">坐南向北</option><option value="225">坐西南向东北</option><option value="270">坐西向东</option><option value="315">坐西北向东南</option></select></div>
+</div>
+<div class="btnrow"><button type="button" class="btn" id="btn-terrain-locate">定位查看地形</button><button type="button" class="btn secondary" id="btn-terrain-copy">复制坐标</button><span class="small" id="terrain-copy-status" aria-live="polite"></span></div>
+<p class="small">点击地图标记地点，或填写经纬度后点「定位查看地形」；地址栏不发送、不转坐标。标记后地址栏链接会带上坐标（如 #/terrain?lat=40.040000&amp;lng=116.210000），打开链接自动定位标记。四象默认坐北向南口径（后玄武=北、前朱雀=南、左青龙=东、右白虎=西），可在上方改坐向。</p></div>
+<div class="card"><h2>地图标记与地形分析</h2>
+<div id="terrain-map" role="application" aria-label="地图：点击标记地点采样高程"></div>
 <p class="small" id="terrain-map-status" aria-live="polite">地图加载中…</p>
-<p>落点坐标：<span id="terrain-coords">尚未落点</span></p>
-<p>落点高程：<span id="terrain-elevation">尚未采样（点击地图落点后采样）</span></p>
+<p>标记坐标：<span id="terrain-coords">尚未标记</span></p>
+<p>标记点高程：<span id="terrain-elevation">尚未采样（点击地图标记后采样）</span></p>
 <p class="small" id="terrain-stats" aria-live="polite"></p>
-<h3>周边高程热力小图（5×5，间距约 250 米）</h3>
-<canvas id="terrain-heatmap" class="terrain-canvas" width="250" height="250" data-rendered="false" role="img" aria-label="周边高程热力小图：尚未采样"></canvas>
-<p class="small">北上南下，中心格为落点；颜色由低（蓝）到高（红）。</p>
-<h3>东西向剖面（过落点）</h3>
+<h3>形势分析（最高/最低方位、坡度坡向、疑似脊线、四象）</h3>
+<div id="terrain-analysis"><p class="small">尚未采样：标记地点后自动生成。坡度/坡向为标记点中心差分估算；脊线走向为高程加权 PCA 主轴，只标疑似。</p></div>
+<h3>八方平均高程（扇区均值与标记点高低）</h3>
+<table class="terrain-sectors-table" aria-label="八方平均高程表"><thead><tr><th>方位</th><th>平均高程</th><th>相对标记点</th><th>高低</th><th>采样点数</th></tr></thead><tbody id="terrain-sectors"></tbody></table>
+<h3>周边高程热力小图（9×9，间距随分析半径）</h3>
+<canvas id="terrain-heatmap" class="terrain-canvas" width="270" height="270" data-rendered="false" role="img" aria-label="周边高程热力小图：尚未采样"></canvas>
+<p class="small">北上南下，中心格为标记点；颜色由低（蓝）到高（红）。</p>
+<h3>东西向剖面（过标记点）</h3>
 <canvas id="terrain-profile" class="terrain-canvas" width="500" height="160" data-rendered="false" role="img" aria-label="东西向高程剖面：尚未采样"></canvas>
-<p class="small">底图 © OpenStreetMap contributors；高程 OpenTopoData SRTM 30m（免 key 公共接口）。高程接口失败时明示暂不可用，不编造数值。</p></div>
+<p class="small">数据来源：底图 © OpenStreetMap contributors；高程 OpenTopoData SRTM 30m 级（免 key 公共接口，地表模型值）。个人使用；高程接口失败时明示暂不可用，不编造数值。</p></div>
 <div class="card"><h2>峦头核查清单（9 项）</h2>
-<p class="small">「依据」栏由落点采样自动填入实测值；「结论」一律待人工复核，龙脉只标「疑似，须人工复核」。</p>
+<p class="small">「依据」栏由标记点采样自动填入实测值（形势分析口径）；「结论」一律待人工复核，龙脉只标「疑似，须人工复核」，判断类只给地形依据、不下吉凶断语。</p>
 <div id="terrain-items"><!-- 9 子项由数据层渲染 --></div>
 </div>
 <div class="card"><h2>人工复核</h2>
@@ -280,8 +290,8 @@
 </div>
 <p class="small">勾选仅记录本页复核状态，不写后端；未经复核的走向只标「疑似」，不进正式报告。</p></div>
 <div class="card"><h2>数据来源</h2>
-<table class="terrain-sources-table" aria-label="数据来源与免费额度"><thead><tr><th>来源</th><th>免费额度</th><th>用途</th></tr></thead><tbody id="terrain-sources"><!-- 由数据层渲染 --></tbody></table>
-<p class="warn">坐标系提示：本页底图与高程均为 WGS-84；高德（可选，需 key）为 GCJ-02，混用时须服务端换算，直接叠会偏几百米。</p></div>
+<table class="terrain-sources-table" aria-label="数据来源说明"><thead><tr><th>来源</th><th>说明</th><th>用途</th></tr></thead><tbody id="terrain-sources"><!-- 由数据层渲染 --></tbody></table>
+<p class="warn">坐标系提示：本页底图与高程均为 WGS-84；与 GCJ-02 坐标（如高德）混用时须换算，直接叠会偏几百米。本页为个人使用，数据来源 OpenStreetMap + SRTM 30m 级高程（地表模型值）。</p></div>
 <div class="btnrow"><a class="btn ghost" href="#/flying-stars">返回九宫盘</a><a class="btn ghost" href="#/report">查看解读报告</a></div>
 </section>
 </main>

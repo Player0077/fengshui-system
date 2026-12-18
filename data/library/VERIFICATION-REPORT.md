@@ -394,3 +394,143 @@
 - 数值漂移检查：numeric_check 206 全 pass 且 A1/A2/A3 引擎逐宫复核 0 不符；本轮未改引擎数值口径。
 - 改动文件：data/library/flying-stars.json、patterns.json、bazhai.json、nine-stars-annual.json、verification-results.json（新增）、VERIFICATION-REPORT.md（新增）、data/README.md、data/samples/SCHEMA.md、README.md。未推 GitHub，未碰用户 PC。
 
+
+---
+
+## 2026-12-18 续核轮整合（执行者 D）
+
+本章为 2026-12-18 三组续核（飞星 / 格局 / 九星流年择日）的整合记录，覆盖上方
+2026-11-25 轮的计数结论；上方逐条表与缺口清单为该轮历史记录，不再代表现状。
+现状以本章 + `verification-results.json`（已同步逐条 status）+ 四库 JSON 为准。
+
+### 总览：189 verified / 17 待核对（G11 现 189/206，未全绿）
+
+| 库文件 | 总数 | verified | 待核对 |
+|---|---:|---:|---:|
+| flying-stars.json（飞星） | 81 | 81 | 0 |
+| patterns.json（格局） | 10 | 10 | 0 |
+| bazhai.json（八宅） | 64 | 64 | 0 |
+| nine-stars-annual.json（九星/流年/择日） | 51 | 34 | 17 |
+| 合计 | 206 | 189 | 17 |
+
+按 type：flying_star 81/81、pattern 10/10、bazhai 64/64、nine_star 9/9、
+annual 19/19、zeri 6/23（待核对 17 条全为 zeri 类）。
+本轮新增 verified 59 条（130 → 189）：飞星 32 + 格局 4 + 九星古籍 17 + 历法事实 6。
+verified 仅指出处/历法核对通过，不代表产品已验证准确；G1（Calc 许可证）、
+G9（命卦外部对照）、G10（罗盘接入验证）仍未绿，G11 现 189/206 未全绿，
+不得对外宣称已验证准确，价格仍为 `[价格待定]`。八宅 64 条「命卦公式未经外部
+权威对照（G9 未绿）」限定句保留未动。
+
+### 三组核对要点
+
+- **飞星 32 条全 verified**（FS-11–20、23、29、32、38–47、50、56、59、65、68、
+  74、77、83、86）：一白/四绿星性改据《紫白诀下篇》（载《增广沈氏玄空学》下）
+  「盖四绿为文昌之神，职司禄位；一白为官星之应，主宰文章」，替代旧《玄空秘旨》
+  引文；locator https://www.daowen.com/book/content/215496716/14789039.html
+  总监已亲核。一白/四绿/五黄主张已弱化至可达原文可支撑范围（删「当运主聪明、
+  文贵」类及五黄失运子断言，五黄只保留《飞星赋》注「五黄性毒」）。
+- **格局 4 条全 verified**（FS-95 反吟、FS-96 上山下水、FS-97 伏吟、FS-100 连珠）：
+  - FS-95 反吟据《玄空辑要》「逆局为反吟」（「山、向两星五入中宫，顺局为伏吟，
+    逆局为反吟」）。**异说标注**：另一转录本沈氏按语称五入中逆排「不作反吟论」；
+    本条按《玄空辑要》明文 + G6 称谓取反吟，异说在此明示，不掩盖分歧。
+  - FS-100 连珠按《玄空秘旨》古义：鲍注谓连珠指一六、二七、三八、四九等生成数
+    相值。**判据切割**：此与现代「每宫运/山/向三星相连」的连珠判据不同；
+    产品不得引用本条判定现代连珠，条目正文已明示「不可混同」。
+- **九星组新增 verified 23 条**：古籍类 17 条（NS-01/03/04/08/09/10/12/13/17/18/
+  19/20/21/22/23/27/28，星性断言弱化至《紫白诀》上篇 /《周易·说卦传》/
+  《选择纪要》上编可达原文范围）+ 历法事实类 6 条（NS-32/39/40/49/50/51）。
+  历法事实类以香港天文台 2026 节气表 + lunar_python 实算核对：2026 年 24 节气
+  实算与 HKO 差 −30 ~ +21 秒，24/24 在 ±1 分钟内（NS-40）。
+  **口径区分**：历法事实类 verified 指天文台公布时刻与实算对照通过，是历法事实
+  核实，不是古籍出处核对；与古籍 verified 分开计数、分开表述，不得混称
+  「古籍已核」。NS-32/39 另核立春分年须按精确时刻（2026-02-04 04:02:08），
+  按日翻年接口约 4 小时窗口错划。
+
+### 一致性修复：旧 verified 13 条五黄表述弱化
+
+飞星旧 verified 中 13 条（FS-24、33、48、49、51、52、53、54、55、60、69、78、87）
+原含「五黄廉贞性毒，失运主目疾、火灾」表述，与本轮新核口径不一致（可达原文
+只有《飞星赋》注「五黄性毒」）。已逐条弱化为「五黄廉贞性毒」，source 补
+《飞星赋》（载《增广沈氏玄空学》下）「青楼染疾，只因七弼同黄」注「五黄性毒」
++ locator https://www.daowen.com/book/content/215496716/14788976.html；
+text 修复后 95–126 字（仍在 80–150 内），8 字段、status 不变，其余旧 verified
+条目未动（脚本断言逐条比对）。
+**遗留标注（已修复）**：nine-stars-annual 旧 verified NS-05、NS-14 原含同一
+「失运主目疾、火灾」表述，经总监裁决与本轮 13 条同法处理：已弱化为
+「五黄廉贞性毒」，source 补《飞星赋》（载《增广沈氏玄空学》下）
+「青楼染疾，只因七弼同黄」注「五黄性毒」
++ locator https://www.daowen.com/book/content/215496716/14788976.html；
+text 修复后 NS-05 102 字、NS-14 91 字（仍在 80–150 内），8 字段、
+status 仍 verified，其余条目未动；前端副本与 verification-results
+（source_after/text_after）已同步。
+
+### 待核对 17 条逐条卡点（全在 nine-stars-annual.json）
+
+项目状态 / Calc 对照无法复现 9 条（无古籍出处可核、对照值无法复现，不改 status）：
+
+| id | 主题 | 卡点 |
+|---|---|---|
+| NS-29 | 择日事项总数 | 11 类事项名称与打分细则未见于 REPORT，无出处可核 |
+| NS-30 | 择日历法依赖 | 项目依赖关系陈述，无古籍出处 |
+| NS-31 | Calc 单日通书对照 | Calc 功能对照无法复现核实 |
+| NS-33 | Calc 节气系统性偏早 | Calc 偏差对照值无法复现 |
+| NS-34 | 择日月历未完成 | 项目缺口状态陈述，无出处可核 |
+| NS-35 | 范围外功能未验证 | 验证边界陈述，无出处可核 |
+| NS-36 | 择日打分机制 | 打分算法与分值未见于 REPORT |
+| NS-37 | 通书黄历对照 | Calc 功能对照无法复现核实 |
+| NS-38 | 缺历法依赖时退化 | 项目降级行为陈述，无出处可核 |
+
+节气历法已核、但含 Calc 对照值无法复现 8 条（历法部分已核：HKO + lunar_python；
+因条目含无法复现的 Calc 对照值，按口径保留待核对，不改 status）：
+
+| id | 节气 | HKO（2026，UTC+8） | lunar_python 实算 | 差 |
+|---|---|---|---|---|
+| NS-41 | 小寒 | 1月5日16:23 | 1月5日16:23:10 | +10 秒 |
+| NS-42 | 大寒 | 1月20日09:45 | 1月20日09:44:56 | −4 秒 |
+| NS-43 | 立春 | 2月4日04:02 | 2月4日04:02:08 | +8 秒 |
+| NS-44 | 雨水 | 2月18日23:52 | 2月18日23:51:56 | −4 秒 |
+| NS-45 | 春分 | 3月20日22:46 | 3月20日22:45:59 | −1 秒 |
+| NS-46 | 夏至 | 6月21日16:25 | 6月21日16:24:30 | −30 秒 |
+| NS-47 | 秋分 | 9月23日08:05 | 9月23日08:05:14 | +14 秒 |
+| NS-48 | 冬至 | 12月22日04:50 | 12月22日04:50:14 | +14 秒 |
+
+### locator 清单（source 内 URL，2026-12-18 现状）
+
+| locator | 引用条目数 | 对应原文 |
+|---|---:|---|
+| https://www.daowen.com/book/content/215496716/14789039.html | 34 | 《紫白诀下篇》（总监已亲核） |
+| https://www.daowen.com/book/content/215496716/14788976.html | 23 | 《飞星赋》（含本轮 13 条 + NS-05/14 补引） |
+| https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/90b563d9cb41.html | 20 | 《沈氏玄空学》卷四「九宫挨星掌诀」 |
+| https://www.diancangwang.cn/xuanxuewushu/e516eba21525/5181495f0c7f.html | 16 | 《周易·说卦传》 |
+| https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm | 14 | 香港天文台 2026 节气表（历法事实类 + NS-41~48） |
+| https://www.daowen.com/book/content/215496716/14789036.html | 12 | 《紫白诀》上篇 |
+| https://www.shidianguji.com/book/HY3207/chapter/1kvpphngo8dv6 | 10 | 《周易·说卦传》 |
+| https://zh.wikisource.org/zh-hans/选择纪要/上编 | 6 | 《选择纪要》上编 |
+| https://www.daowen.com/book/content/215496716/14788800.html | 2 | 《玄空辑要》「反伏吟」（FS-95/97） |
+| https://www.shicihui.com/zh-tw/book/shenshixuankongxue/199533 | 1 | 《沈氏玄空学》卷一（FS-96） |
+| https://www.daowen.com/book/content/215496716/14788975.html | 1 | 《玄空秘旨》鲍注（FS-100） |
+
+出处抽查统计（脚本实测）：206 条中 source 含 URL 82 条、含「」引文 87 条、
+两者皆含 68 条（飞星 45/81、格局 4/10、九星 19/51；八宅 64 条 source 为
+《阳宅三要》卷一篇章标注、无 URL，引文定位见 2026-11-25 章节抽查清单）。
+其余 verified 条目 source 为篇章级标注（2026-11-25 轮已核），本轮未动。
+
+### 前端副本同步与测试（2026-12-18 实测）
+
+- `code/frontend/data/library/` 四个 JSON 已与 `data/library/` 原件逐字节一致
+  （sha256 逐文件核对相同：flying-stars e661c42c…、patterns 04f4f077…、
+  bazhai 73f4df69…、nine-stars-annual 28a16776…）。
+- 数据校验：206 条、ID 唯一、每条恰 8 字段、text 84–144 字（80–150 内）、
+  计数 189/17、前端副本 sha256 一致、verification-results 逐条 status 同步
+  0 不符——全过。
+- 引擎 pytest（code/engine）：80 passed。terrain pytest（code/terrain，
+  其自带 .venv）：43 passed。
+- 前端 Node 对照（engine-node-test.js，计数断言同步为 189/17）：PASS 35 / FAIL 0。
+- 前端 Playwright E2E（e2e.spec.js）：28 passed。首跑 3 项失败：地图采样 2 项
+  重跑通过（时序抖动）；390px 飞星页横向溢出 98px 为本轮新 source 长 URL
+  不可断行所致，已修 `css/app.css` `.small{overflow-wrap:anywhere}` 后全量复测
+  28 passed。
+- XSS 审计：前端 js/html 无 innerHTML / insertAdjacentHTML / document.write /
+  outerHTML 危险插入（innerHTML 仅出现在 map.js 注释中），本轮无新增。
+- 本轮未推送 GitHub，未碰用户 PC。备份：
+  `~/workspace/fengshui-system-backup-20261218-library76.tar.gz`（整合前）。
