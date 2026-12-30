@@ -176,3 +176,9 @@ EOF
    FengShuiCompass 作罗盘渲染 + 参考 Calc 产品形态做前端），断语库从公版古籍逐条自建。
    （骨架与断语库 206 条已先行搭建，2026-12-18 续核轮后 189 条 verified、17 条待核对，不得冒充产品已验证准确。）
 5. 交付前按 `docs/REPORT.md` §6 门禁逐项重验，全绿才交付。
+
+## 语言版本 / Languages
+
+[English](README.en.md) | 简体中文
+
+> Actively developed and maintained. 本项目仍在开发维护中（actively developed and maintained），功能与计算可能随完善而调整。
